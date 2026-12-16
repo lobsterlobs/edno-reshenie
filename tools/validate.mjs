@@ -86,7 +86,7 @@ for (const c of chapters) {
 // ---------- сглобеният сайт ----------
 const siteDir = path.resolve(ROOT, args.site || 'dist');
 // Фрази, които не трябва да се виждат публично (служебни бележки).
-const SERVICE = [/Работна версия/i, /Работен вариант/i, /работен текст/i, /Проверено на/i, /проверени на/i, /предстои експертна проверка/i, /Прототип/];
+const SERVICE = [/Работна версия/i, /Работен вариант/i, /работен текст/i, /Проверено на/i, /проверени на/i, /предстои експертна проверка/i, /Прототип/, /предстои да бъдат създадени/i];
 if (fs.existsSync(siteDir)) {
   const files = [];
   const walk = (d, rel) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.isDirectory()) walk(path.join(d, e.name), rel + e.name + '/'); else files.push(rel + e.name); } };
