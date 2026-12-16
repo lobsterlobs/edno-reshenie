@@ -1,0 +1,44 @@
+{
+  "route": "pomogni-na-priyatel/resursi-za-pomosht/",
+  "section": "pomogni-na-priyatel",
+  "navCurrent": "pomogni-na-priyatel",
+  "tabCurrent": "pomogni-na-priyatel",
+  "meta": {
+    "title": "Ресурси за помощ | ЕДНО РЕШЕНИЕ",
+    "description": "Към кого можеш да се обърнеш за помощ. При спешен случай: 112.",
+    "canonical": "/pomogni-na-priyatel/resursi-za-pomosht/",
+    "ogType": "website",
+    "ogTitle": "Ресурси за помощ",
+    "ogImage": "/og/pomogni-na-priyatel-resursi-za-pomosht.jpg",
+    "ogImageAlt": "Ресурси за помощ - ЕДНО РЕШЕНИЕ"
+  },
+  "ld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Начало",
+          "item": "https://ednoreshenie.bg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Помогни на приятел",
+          "item": "https://ednoreshenie.bg/pomogni-na-priyatel/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ресурси за помощ",
+          "item": "https://ednoreshenie.bg/pomogni-na-priyatel/resursi-za-pomosht/"
+        }
+      ]
+    }
+  ],
+  "script": "core",
+  "mainFile": "pages/pomogni-na-priyatel--resursi-za-pomosht.html",
+  "links": "root"
+}

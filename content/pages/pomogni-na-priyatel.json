@@ -1,0 +1,38 @@
+{
+  "route": "pomogni-na-priyatel/",
+  "section": "pomogni-na-priyatel",
+  "navCurrent": "pomogni-na-priyatel",
+  "tabCurrent": "pomogni-na-priyatel",
+  "meta": {
+    "title": "Помогни на приятел | ЕДНО РЕШЕНИЕ",
+    "description": "Четири стъпки, ако се тревожиш за приятел: разпознай риска, започни разговора, какво да избегнеш и към кого да се обърнеш.",
+    "canonical": "/pomogni-na-priyatel/",
+    "ogType": "website",
+    "ogTitle": "Помогни на приятел",
+    "ogImage": "/og/pomogni-na-priyatel.jpg",
+    "ogImageAlt": "Помогни на приятел - ЕДНО РЕШЕНИЕ"
+  },
+  "ld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Начало",
+          "item": "https://ednoreshenie.bg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Помогни на приятел",
+          "item": "https://ednoreshenie.bg/pomogni-na-priyatel/"
+        }
+      ]
+    }
+  ],
+  "script": "friend",
+  "mainFile": "pages/pomogni-na-priyatel.html",
+  "links": "root"
+}

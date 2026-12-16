@@ -1,0 +1,42 @@
+{
+  "route": "",
+  "section": "home",
+  "navCurrent": null,
+  "tabCurrent": null,
+  "meta": {
+    "title": "ЕДНО РЕШЕНИЕ - Един момент. Един избор. Едно по-добро решение.",
+    "description": "Интерактивни ситуации, отговори от специалисти и практични насоки за млади хора на 15-19 години. Без регистрация и без оценки.",
+    "canonical": "/",
+    "ogType": "website",
+    "ogTitle": "ЕДНО РЕШЕНИЕ - Един момент. Един избор. Едно по-добро решение.",
+    "ogImage": "/og/default.jpg",
+    "ogImageAlt": "ЕДНО РЕШЕНИЕ - ЕДНО РЕШЕНИЕ",
+    "twitterTitle": "ЕДНО РЕШЕНИЕ"
+  },
+  "ld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ЕДНО РЕШЕНИЕ",
+      "url": "https://ednoreshenie.bg/",
+      "description": "Интерактивни ситуации, отговори от специалисти и практични насоки за млади хора на 15-19 години. Без регистрация и без оценки.",
+      "inLanguage": "bg",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Фондация „Център за обществена превенция и развитие“",
+        "url": "https://ednoreshenie.bg",
+        "email": "office@cppd.eu"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Фондация „Център за обществена превенция и развитие“",
+      "url": "https://ednoreshenie.bg",
+      "email": "office@cppd.eu"
+    }
+  ],
+  "script": "home",
+  "mainFile": "pages/home.html",
+  "links": "root"
+}

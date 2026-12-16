@@ -1,0 +1,19 @@
+{
+  "route": "situacii/",
+  "section": "situacii",
+  "navCurrent": "situacii",
+  "tabCurrent": "situacii",
+  "meta": {
+    "title": "Интерактивни ситуации | ЕДНО РЕШЕНИЕ",
+    "description": "Десет ситуации с избор, последствие, обяснение от специалист и по-добро решение. Всяка отнема няколко минути.",
+    "canonical": "/situacii/",
+    "ogType": "website",
+    "ogTitle": "Интерактивни ситуации",
+    "ogImage": "/og/situacii.jpg",
+    "ogImageAlt": "Интерактивни ситуации - ЕДНО РЕШЕНИЕ"
+  },
+  "script": "list-filter",
+  "h1": "Ситуации",
+  "lead": "Избери ситуация. Можеш да минеш всяка колкото пъти искаш, с различен избор. Нищо не се записва.",
+  "generator": "situationsIndex"
+}

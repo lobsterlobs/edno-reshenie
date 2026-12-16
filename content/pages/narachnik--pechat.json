@@ -1,0 +1,48 @@
+{
+  "route": "narachnik/pechat/",
+  "section": "narachnik",
+  "navCurrent": "narachnik",
+  "tabCurrent": null,
+  "meta": {
+    "title": "Целият наръчник за печат и PDF | ЕДНО РЕШЕНИЕ",
+    "description": "Шестте раздела на превантивния наръчник на една страница, удобни за печат и запазване като PDF.",
+    "canonical": "/narachnik/pechat/",
+    "ogType": "website",
+    "ogTitle": "Целият наръчник за печат и PDF",
+    "ogImage": "/og/default.jpg",
+    "ogImageAlt": "Целият наръчник за печат и PDF - ЕДНО РЕШЕНИЕ"
+  },
+  "robotsAlways": true,
+  "ld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Начало",
+          "item": "https://ednoreshenie.bg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Наръчник",
+          "item": "https://ednoreshenie.bg/narachnik/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Целият наръчник за печат и PDF",
+          "item": "https://ednoreshenie.bg/narachnik/pechat/"
+        }
+      ]
+    }
+  ],
+  "script": "handbook",
+  "links": "root",
+  "h1": "Превантивен наръчник „ЕДНО РЕШЕНИЕ“",
+  "lead": "Шестте раздела на една страница, удобни за печат и за запазване като PDF. Съдържанието е същото като в отделните раздели.",
+  "colophon": "Фондация „Център за обществена превенция и развитие“. ЕДНО РЕШЕНИЕ, ednoreshenie.bg. Информацията е с превантивна цел и не заменя консултация със специалист. При спешност: 112.",
+  "generator": "handbookPrint"
+}

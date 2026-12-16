@@ -1,0 +1,38 @@
+{
+  "route": "pravna-informatsiya/",
+  "section": "pravna-informatsiya",
+  "navCurrent": null,
+  "tabCurrent": null,
+  "meta": {
+    "title": "Правна информация | ЕДНО РЕШЕНИЕ",
+    "description": "Поверителност, бисквитки, достъпност и условия за ползване на ednoreshenie.bg, обяснени на разбираем език.",
+    "canonical": "/pravna-informatsiya/",
+    "ogType": "website",
+    "ogTitle": "Правна информация",
+    "ogImage": "/og/pravna-informatsiya.jpg",
+    "ogImageAlt": "Правна информация - ЕДНО РЕШЕНИЕ"
+  },
+  "ld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Начало",
+          "item": "https://ednoreshenie.bg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Правна информация",
+          "item": "https://ednoreshenie.bg/pravna-informatsiya/"
+        }
+      ]
+    }
+  ],
+  "script": "core",
+  "mainFile": "pages/pravna-informatsiya.html",
+  "links": "root"
+}

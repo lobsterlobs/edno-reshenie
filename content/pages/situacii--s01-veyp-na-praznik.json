@@ -1,0 +1,76 @@
+{
+  "route": "situacii/s01-veyp-na-praznik/",
+  "section": "situacii",
+  "navCurrent": "situacii",
+  "tabCurrent": "situacii",
+  "meta": {
+    "title": "Вейпът тръгва от ръка на ръка | ЕДНО РЕШЕНИЕ",
+    "description": "Рожден ден на съученик. Няколко души излизат на терасата и един вейп тръгва от ръка на ръка. Стига до теб. Всички гледат, а някой вече снима стори.",
+    "canonical": "/situacii/s01-veyp-na-praznik/",
+    "ogType": "article",
+    "ogTitle": "Вейпът тръгва от ръка на ръка",
+    "ogImage": "/og/situacii-s01-veyp-na-praznik.jpg",
+    "ogImageAlt": "Вейпът тръгва от ръка на ръка - ЕДНО РЕШЕНИЕ",
+    "modified": "2026-11-14"
+  },
+  "ld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": "Вейпът тръгва от ръка на ръка",
+      "description": "Рожден ден на съученик. Няколко души излизат на терасата и един вейп тръгва от ръка на ръка. Стига до теб. Всички гледат, а някой вече снима стори.",
+      "url": "https://ednoreshenie.bg/situacii/s01-veyp-na-praznik/",
+      "image": "https://ednoreshenie.bg/og/situacii-s01-veyp-na-praznik.jpg",
+      "inLanguage": "bg",
+      "learningResourceType": "Интерактивна ситуация с избор",
+      "interactivityType": "active",
+      "timeRequired": "PT3M",
+      "typicalAgeRange": "15-19",
+      "isAccessibleForFree": true,
+      "about": [
+        "Вейп",
+        "Натиск от връстници"
+      ],
+      "dateModified": "2026-11-14",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Фондация „Център за обществена превенция и развитие“",
+        "url": "https://ednoreshenie.bg",
+        "email": "office@cppd.eu"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ЕДНО РЕШЕНИЕ",
+        "url": "https://ednoreshenie.bg/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Начало",
+          "item": "https://ednoreshenie.bg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ситуации",
+          "item": "https://ednoreshenie.bg/situacii/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Вейпът тръгва от ръка на ръка",
+          "item": "https://ednoreshenie.bg/situacii/s01-veyp-na-praznik/"
+        }
+      ]
+    }
+  ],
+  "script": "scenario-s01",
+  "mainFile": "pages/situacii--s01-veyp-na-praznik.html",
+  "extraHead": "",
+  "links": "root"
+}

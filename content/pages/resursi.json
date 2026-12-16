@@ -1,0 +1,20 @@
+{
+  "route": "resursi/",
+  "section": "resursi",
+  "navCurrent": "resursi",
+  "tabCurrent": null,
+  "meta": {
+    "title": "Ресурсна библиотека | ЕДНО РЕШЕНИЕ",
+    "description": "Всички материали на едно място: ситуации, въпроси, видеа и визуализации, с търсене и филтри.",
+    "canonical": "/resursi/",
+    "ogType": "website",
+    "ogTitle": "Ресурсна библиотека",
+    "ogImage": "/og/resursi.jpg",
+    "ogImageAlt": "Ресурсна библиотека - ЕДНО РЕШЕНИЕ"
+  },
+  "script": "resources",
+  "extraHead": "",
+  "h1": "Ресурси",
+  "lead": "Всичко на едно място. Търси по дума или филтрирай по вид и тема.",
+  "generator": "resourcesIndex"
+}

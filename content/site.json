@@ -1,0 +1,150 @@
+{
+  "name": "ЕДНО РЕШЕНИЕ",
+  "tagline": "Един момент. Един избор. Едно по-добро решение.",
+  "organization": {
+    "name": "Фондация „Център за обществена превенция и развитие“",
+    "email": "office@cppd.eu"
+  },
+  "mainNav": [
+    {
+      "id": "situacii",
+      "route": "situacii/",
+      "label": "Ситуации"
+    },
+    {
+      "id": "pomogni-na-priyatel",
+      "route": "pomogni-na-priyatel/",
+      "label": "Помогни на приятел"
+    },
+    {
+      "id": "vaprosi-i-otgovori",
+      "route": "vaprosi-i-otgovori/",
+      "label": "Въпроси и отговори"
+    },
+    {
+      "id": "video",
+      "route": "video/",
+      "label": "Видео"
+    },
+    {
+      "id": "narachnik",
+      "route": "narachnik/",
+      "label": "Наръчник"
+    },
+    {
+      "id": "resursi",
+      "route": "resursi/",
+      "label": "Ресурси"
+    }
+  ],
+  "helpRoute": "pomogni-na-priyatel/resursi-za-pomosht/",
+  "footer": {
+    "aboutLinks": [
+      {
+        "route": "za-proekta/",
+        "label": "За проекта и финансирането"
+      },
+      {
+        "route": "kontakti/",
+        "label": "Контакти"
+      },
+      {
+        "route": "pravna-informatsiya/",
+        "label": "Правна информация"
+      },
+      {
+        "route": "pomogni-na-priyatel/resursi-za-pomosht/",
+        "label": "Ресурси за помощ"
+      }
+    ],
+    "legal": [
+      "Национална програма за превенция и информираност (2026-2030), Министерство на младежта и спорта. Тематична област 3.",
+      "Съдържанието е информационно и не заменя консултация със специалист. При спешност се обади на 112."
+    ]
+  },
+  "tabbar": [
+    {
+      "id": "situacii",
+      "icon": "situacii",
+      "label": "Ситуации",
+      "route": "situacii/"
+    },
+    {
+      "id": "pomogni-na-priyatel",
+      "icon": "pomogni-na-priyatel",
+      "label": "Приятел",
+      "route": "pomogni-na-priyatel/"
+    },
+    {
+      "id": "video",
+      "icon": "video",
+      "label": "Видео",
+      "route": "video/"
+    },
+    {
+      "id": "more",
+      "icon": "more",
+      "label": "Още",
+      "dialog": "more-panel"
+    }
+  ],
+  "emergency": {
+    "number": "112",
+    "title": "При спешен случай се обади веднага.",
+    "text": "При непосредствена опасност за живота или здравето. Безплатно, денонощно."
+  },
+  "helpLines": [
+    {
+      "tel": "116111",
+      "number": "116 111",
+      "name": "Линия за деца",
+      "note": "Безплатно, анонимно, денонощно"
+    },
+    {
+      "tel": "0888991866",
+      "number": "0888 99 18 66",
+      "name": "Линия за наркотиците, алкохола и хазарта",
+      "note": "Анонимно, делнични дни 10-17 ч."
+    }
+  ],
+  "helpPanelLinks": [
+    {
+      "route": "pomogni-na-priyatel/resursi-za-pomosht/",
+      "label": "Ресурси за помощ",
+      "note": "Към кого можеш да се обърнеш"
+    },
+    {
+      "route": "pomogni-na-priyatel/",
+      "label": "Помогни на приятел",
+      "note": "Четири стъпки, ако се тревожиш за някого"
+    },
+    {
+      "route": "narachnik/podkrepa/",
+      "label": "Как да потърся подкрепа",
+      "note": "Раздел от наръчника"
+    }
+  ],
+  "helpPanelNote": "Сайтът е информационен и не заменя консултация със специалист.",
+  "morePanelLinks": [
+    {
+      "route": "vaprosi-i-otgovori/",
+      "label": "Въпроси и отговори"
+    },
+    {
+      "route": "narachnik/",
+      "label": "Наръчник"
+    },
+    {
+      "route": "resursi/",
+      "label": "Ресурси"
+    },
+    {
+      "route": "za-proekta/",
+      "label": "За проекта"
+    },
+    {
+      "route": "kontakti/",
+      "label": "Контакти"
+    }
+  ]
+}

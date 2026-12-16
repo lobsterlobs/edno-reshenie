@@ -1,0 +1,620 @@
+[
+  {
+    "id": "edno-reshenie-video-01-samo-vednazh",
+    "n": 1,
+    "format": "short",
+    "status": "published",
+    "title": "Само веднъж. Какво толкова?",
+    "description": "Кратка ситуация в петък вечер: „Само веднъж“ звучи безобидно, но натискът винаги започва с малка молба. Видеото показва как да спреш и да решиш сам.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/edno-reshenie-video-01-samo-vednazh.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-01-samo-vednazh.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-01-samo-vednazh",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M44S",
+    "transcript": [
+      "Петък, 23:47",
+      "„Хайде, само веднъж!“",
+      "„Какво толкова?“",
+      "Всички гледат.",
+      "Някой снима.",
+      "Една секунда.",
+      "Три изхода от един и същ момент",
+      "Да.",
+      "Не знам…",
+      "Не, мерси.",
+      "Само веднъж.",
+      "Само на купон.",
+      "Само в междучасието.",
+      "Само сутрин.",
+      "Само…",
+      "Вече не решаваш ти.",
+      "Не знам…",
+      "Тогава решава друг.",
+      "„Всички го правят.“",
+      "78%",
+      "от връстниците ти не са употребявали вейп през последния месец.",
+      "Не, мерси.",
+      "„Не, мерси.“",
+      "„И аз не искам.“",
+      "„Абе, видя ли мача снощи?“",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s02-samo-vednazh"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-02-vsichki-piyat",
+    "n": 2,
+    "format": "short",
+    "status": "published",
+    "title": "Всички пият. А ти?",
+    "description": "„Всички пият“ не значи, че всички искат. Видеото показва как усещането за мнозинство може да е илюзия и че имаш право да кажеш „не“.",
+    "themes": [
+      "alcohol",
+      "pressure"
+    ],
+    "file": "media/video/edno-reshenie-video-02-vsichki-piyat.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-02-vsichki-piyat.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-02-vsichki-piyat",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M44S",
+    "transcript": [
+      "Честит рожден ден, Мира!",
+      "„Хайде на игра!“",
+      "„На когото спре, пие.“",
+      "„Стига бе, всички пият.“",
+      "А ти?",
+      "Ще ме помислят за скучен.",
+      "Само една игра е…",
+      "Утре имам мач.",
+      "Не ми се пие.",
+      "„Пас. Аз съм на сок.“",
+      "„И аз съм на сок от час.“",
+      "„Сериозно? Налей и на мен.“",
+      "„Добре де. Въртиш ти.“",
+      "„На когото спре… пее.“",
+      "„Неее!“",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s03-vsichki-piyat"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-03-samo-para-e",
+    "n": 3,
+    "format": "short",
+    "status": "published",
+    "title": "Само пара е.",
+    "description": "Вейпът често се представя като „само пара“. Видеото напомня, че никотинът води до зависимост, и насърчава да провериш твърденията, преди да решиш.",
+    "themes": [
+      "vape",
+      "tobacco"
+    ],
+    "file": "media/video/edno-reshenie-video-03-samo-para-e.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-03-samo-para-e.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-03-samo-para-e",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M43S",
+    "transcript": [
+      "„Спокойно, само пара е.“",
+      "Я да видим.",
+      "Не е пара. Аерозол е.",
+      "Ситни капчици и частици.",
+      "Какво може да има вътре?",
+      "Зависи от продукта.",
+      "„Без никотин“? Понякога има.",
+      "Никотинът води до зависимост.",
+      "„Само пара е.“",
+      "Питай: какво има вътре?",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s01-veyp-na-praznik"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-04-tova-e-balon",
+    "n": 4,
+    "format": "short",
+    "status": "published",
+    "title": "Това е балон.",
+    "description": "Азотният оксид се продава като „законен“ и безобиден балон. Видеото насочва към информиран избор и напомня, че „законен“ не значи „безопасен“.",
+    "themes": [
+      "n2o"
+    ],
+    "file": "media/video/edno-reshenie-video-04-tova-e-balon.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-04-tova-e-balon.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-04-tova-e-balon",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M43S",
+    "transcript": [
+      "„Това е балон, не е дрога.“",
+      "Законен.",
+      "Евтин.",
+      "Смешен.",
+      "Но вътре няма въздух.",
+      "Газ вместо въздух: по-малко кислород.",
+      "Замайване.",
+      "Губиш равновесие.",
+      "Понякога и припадък.",
+      "Минава за минути.",
+      "Затова изглежда безобидно.",
+      "А при честа употреба?",
+      "Газът изключва витамин B12.",
+      "Нервите страдат.",
+      "Изтръпване на ръце и крака.",
+      "Балонът не казва какво има вътре.",
+      "Можеш да го пуснеш.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s04-rayski-gaz"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-05-estestveno-e",
+    "n": 5,
+    "format": "short",
+    "status": "published",
+    "title": "Естествено е.",
+    "description": "„Естествено“ не означава „безопасно“. Видеото показва, че етикетът не казва нищо за риска и че решението е твое.",
+    "themes": [
+      "drugs"
+    ],
+    "file": "media/video/edno-reshenie-video-05-estestveno-e.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-05-estestveno-e.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-05-estestveno-e",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M43S",
+    "transcript": [
+      "„Спокойно, естествено е.“",
+      "Естествено е откъде идва.",
+      "Не какво има вътре.",
+      "Какво съдържа?",
+      "Как действа?",
+      "Какъв е рискът?",
+      "„Естествено“ не е сред тях.",
+      "„Естествено“ не е отговор.",
+      "Питай трите въпроса.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s06-estestveno-e-bezopasno"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-06-edno-plus-edno",
+    "n": 6,
+    "format": "short",
+    "status": "published",
+    "title": "1 + 1 не е 2",
+    "description": "Комбинирането на вещества не е просто събиране. Видеото показва, че ефектите могат да се усилят непредвидимо и затова рискът е по-голям.",
+    "themes": [
+      "drugs"
+    ],
+    "file": "media/video/edno-reshenie-video-06-edno-plus-edno.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-06-edno-plus-edno.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-06-edno-plus-edno",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M43S",
+    "transcript": [
+      "„Комбинирано е по-яко.“",
+      "Всяко вещество има свой ритъм.",
+      "1 + 1",
+      "Очакваш 2.",
+      "Получаваш това.",
+      "1 + 1 не е 2.",
+      "Две, които забавят:",
+      "дишането се забавя още повече.",
+      "Едно ускорява, друго забавя:",
+      "сърцето се натоварва повече.",
+      "Нещо непознато:",
+      "никой не знае резултата.",
+      "Същата комбинация. Друг човек.",
+      "Друг резултат.",
+      "Не можеш да го пресметнеш.",
+      "Можеш да го подминеш.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s08-smesvane"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-07-ot-poznat-e",
+    "n": 7,
+    "format": "short",
+    "status": "published",
+    "title": "От познат е.",
+    "description": "Информацията от уста на уста се губи и изкривява. Видеото учи да не се доверяваш на „познат казал“ и да питаш надеждни източници.",
+    "themes": [
+      "drugs",
+      "pressure"
+    ],
+    "file": "media/video/edno-reshenie-video-07-ot-poznat-e.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-07-ot-poznat-e.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-07-ot-poznat-e",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M43S",
+    "transcript": [
+      "„Спокойно, от познат е.“",
+      "А той откъде я има?",
+      "Кой я е направил?",
+      "С всяка ръка",
+      "информацията се губи.",
+      "Накрая остава само:",
+      "„от познат е“.",
+      "Отвън: еднакви.",
+      "Вътре: може да е друго.",
+      "Има и фалшиви лекарства, които имитират истински.",
+      "Познаваш човека.",
+      "Но знаеш ли какво ти дава?",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s05-predlozhenie-ot-poznat"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-08-sled-tezhak-den",
+    "n": 8,
+    "format": "short",
+    "status": "published",
+    "title": "След тежък ден",
+    "description": "Тежкият ден се трупа. Видеото показва, че напрежението не се оправя с вещества и че има други, по-безопасни начини и хора, с които да говориш.",
+    "themes": [
+      "emotions"
+    ],
+    "file": "media/video/edno-reshenie-video-08-sled-tezhak-den.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-08-sled-tezhak-den.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-08-sled-tezhak-den",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M43S",
+    "transcript": [
+      "Тежък ден.",
+      "Трупа се.",
+      "„Пийни нещо, ще ти олекне.“",
+      "И олеква.",
+      "За малко.",
+      "После се връщат.",
+      "Понякога с още един.",
+      "Има и друг начин.",
+      "Не изчезват.",
+      "Но вече не ги носиш сам.",
+      "Трудният ден има нужда от подкрепа,",
+      "не от още един проблем.",
+      "Кажи на някого.",
+      "Няма на кого? 116 111 безплатно, денонощно",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s07-sled-tezhak-den"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-09-nikoy-ne-kachva-tova",
+    "n": 9,
+    "format": "short",
+    "status": "published",
+    "title": "Никой не качва това",
+    "description": "В профилите се вижда най-хубавото. Видеото напомня, че усещането „всички го правят“ често идва от подбран образ и не показва реалността.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/edno-reshenie-video-09-nikoy-ne-kachva-tova.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-09-nikoy-ne-kachva-tova.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-09-nikoy-ne-kachva-tova",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M43S",
+    "transcript": [
+      "Виждаш сторито.",
+      "Не виждаш цялата история.",
+      "Извън кадъра:",
+      "15 секунди от цялата вечер.",
+      "Три подред",
+      "и вече изглежда, че всички го правят.",
+      "Виж кой не е в кадъра.",
+      "После реши сам.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "sotsialen-natisk"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-10-koy-pecheli",
+    "n": 10,
+    "format": "short",
+    "status": "published",
+    "title": "Кой печели?",
+    "description": "Кой печели от твоето решение? Видеото те учи да задаваш въпроса, когато нещо се рекламира като „стил“, и да избираш с ясна глава.",
+    "themes": [
+      "tobacco"
+    ],
+    "file": "media/video/edno-reshenie-video-10-koy-pecheli.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-10-koy-pecheli.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-10-koy-pecheli",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M43S",
+    "transcript": [
+      "НОВО!",
+      "СВЕЖО!",
+      "ТВОЯТ СТИЛ!",
+      "Хубава опаковка.",
+      "Я да я разгънем.",
+      "Това ти показват.",
+      "Това не пишат.",
+      "СЗО за вейповете:",
+      "Кой печели?",
+      "Никотинът води до зависимост.",
+      "Искаш още. Купуваш пак.",
+      "Ти плащаш. Друг печели.",
+      "Когато някой ти продава избор,",
+      "попитай кой печели.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "informiran-izbor"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-11-ne-e-sashtiyat",
+    "n": 11,
+    "format": "short",
+    "status": "published",
+    "title": "Не е същият",
+    "description": "Когато приятел се променя, забелязването е първата стъпка. Видеото насърчава да попиташ внимателно и да му покажеш, че си до него.",
+    "themes": [
+      "support"
+    ],
+    "file": "media/video/edno-reshenie-video-11-ne-e-sashtiyat.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-11-ne-e-sashtiyat.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-11-ne-e-sashtiyat",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M44S",
+    "transcript": [
+      "Преди говорехте за всичко.",
+      "Напоследък не е същият.",
+      "Не знаеш какво преживява.",
+      "Не го притискай.",
+      "Попитай как е.",
+      "Изслушай го.",
+      "Понякога подкрепата започва с един разговор.",
+      "Забелязваш промяната.",
+      "Не подминавай човека.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s09-priyatel-v-risk"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-12-kogato-shegata-svarshi",
+    "n": 12,
+    "format": "short",
+    "status": "published",
+    "title": "Когато шегата свърши",
+    "description": "Признаци, че приятел не е добре след алкохол, са причина да не го оставяш сам. Видеото насочва към търсене на помощ и обаждане на 112.",
+    "themes": [
+      "alcohol",
+      "support"
+    ],
+    "file": "media/video/edno-reshenie-video-12-kogato-shegata-svarshi.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-12-kogato-shegata-svarshi.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-12-kogato-shegata-svarshi",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M44S",
+    "transcript": [
+      "В началото всички се смеят.",
+      "После някой спира да отговаря.",
+      "Това вече не е шега.",
+      "Не реагира нормално.",
+      "Не може да бъде събуден.",
+      "Дишането е бавно или неравномерно.",
+      "Не го оставяй сам.",
+      "Остани с него.",
+      "При опасни признаци звънни на 112.",
+      "Диспечерът ще те насочи.",
+      "Да потърсиш помощ е правилното решение.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "riskove"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-13-na-kogo-da-kazha",
+    "n": 13,
+    "format": "short",
+    "status": "published",
+    "title": "На кого да кажа?",
+    "description": "Не е нужно да се справяш сам. Видеото показва, че има възрастни и места, на които можеш да се довериш, и че първата дума е най-трудната.",
+    "themes": [
+      "support"
+    ],
+    "file": "media/video/edno-reshenie-video-13-na-kogo-da-kazha.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-13-na-kogo-da-kazha.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-13-na-kogo-da-kazha",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M44S",
+    "transcript": [
+      "Има нещо, което те тревожи.",
+      "Не знаеш на кого да кажеш.",
+      "Не е нужно да решаваш всичко сам.",
+      "Потърси човек, на когото имаш доверие.",
+      "Родител.",
+      "Учител.",
+      "Училищен психолог.",
+      "Специалист.",
+      "Един разговор не решава всичко.",
+      "Но е първата стъпка.",
+      "Да поискаш помощ е решение.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s10-razgovor-s-vazrasten"
+      }
+    ]
+  },
+  {
+    "id": "edno-reshenie-video-14-ayde-de",
+    "n": 14,
+    "format": "short",
+    "status": "published",
+    "title": "Айде де.",
+    "description": "Натискът понякога е „шега“ за единия и натиск за другия. Видеото показва ситуацията от страната на този, който настоява, и че истинското приятелство уважава избора.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/edno-reshenie-video-14-ayde-de.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-14-ayde-de.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-14-ayde-de",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M44S",
+    "transcript": [
+      "Започва като шега.",
+      "Айде де.",
+      "Само веднъж.",
+      "Какво толкова?",
+      "За теб е шега.",
+      "За другия е натиск.",
+      "Една крачка назад.",
+      "Истинското приятелство",
+      "уважава избора.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "sotsialen-natisk"
+      }
+    ],
+    "metaDescription": "Натискът понякога е „шега“ за единия и натиск за другия. Видеото показва ситуацията от страната на този, който настоява, и че истинското приятелство..."
+  },
+  {
+    "id": "edno-reshenie-video-15-reshi-predi-kupona",
+    "n": 15,
+    "format": "short",
+    "status": "published",
+    "title": "Реши преди купона",
+    "description": "Решението е по-лесно, когато е взето предварително. Видеото предлага три въпроса, които да си зададеш преди излизане.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/edno-reshenie-video-15-reshi-predi-kupona.mp4",
+    "subtitles": "media/subtitles/edno-reshenie-video-15-reshi-predi-kupona.bg.vtt",
+    "width": 1080,
+    "height": 1920,
+    "poster": "img/posters/edno-reshenie-video-15-reshi-predi-kupona",
+    "uploadDate": "2026-11-15",
+    "duration": "PT0M44S",
+    "transcript": [
+      "Купонът е в разгара си.",
+      "Айде, само веднъж.",
+      "Времето спира.",
+      "Върни се преди купона.",
+      "Какво искам?",
+      "Къде са границите ми?",
+      "Как ще реагирам при натиск?",
+      "Решаваш преди купона.",
+      "Най-добрият момент да решиш",
+      "е преди някой да решава вместо теб.",
+      "Не, благодаря.",
+      "Едно решение.",
+      "Твоят избор.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "informiran-izbor"
+      }
+    ]
+  }
+]

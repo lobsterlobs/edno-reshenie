@@ -1,0 +1,405 @@
+{
+  "chapters": [
+    {
+      "slug": "vidove",
+      "n": 1,
+      "title": "Видове психоактивни вещества",
+      "file": "01-vidove.html",
+      "description": "Какво представляват и как действат най-често срещаните вещества.",
+      "updated": "2026-11-13",
+      "readMinutes": 8,
+      "sources": [
+        {
+          "url": "https://www.euda.europa.eu/publications/data-factsheets/espad-2024-key-findings_en",
+          "title": "Key findings from the 2024 European School Survey Project on Alcohol and Other Drugs (ESPAD)",
+          "note": ". EUDA и ESPAD."
+        },
+        {
+          "url": "https://www.nfp-drugs.bg/en/2024-european-school-survey-project-on-alcohol-and-other-drugs-espad/",
+          "title": "2024 European School Survey Project on Alcohol and Other Drugs (ESPAD): данни за България",
+          "note": ". Национален фокусен център за наркотици, НЦОЗА."
+        },
+        {
+          "url": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes",
+          "title": "Tobacco: E-cigarettes (въпроси и отговори)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco",
+          "title": "Tobacco and nicotine (информационен лист)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol",
+          "title": "Alcohol (информационен лист)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://euda.europa.eu/news/2022/11/no-laughing-matter-new-report-shows-rise-recreational-use-nitrous-oxide_en",
+          "title": "No laughing matter: new report shows rise in recreational use of nitrous oxide",
+          "note": ". EUDA (тогава EMCDDA)."
+        },
+        {
+          "url": "https://www.euda.europa.eu/publications/european-drug-report/2025_en",
+          "title": "European Drug Report 2025: Trends and Developments",
+          "note": ". EUDA."
+        },
+        {
+          "url": "https://www.espad.org/sites/default/files/espad-report-2024.pdf",
+          "title": "ESPAD Report 2024: Results from the European School Survey Project on Alcohol and Other Drugs",
+          "note": ". ESPAD Group."
+        },
+        {
+          "url": "https://www.euda.europa.eu/publications/topic-overviews/recreational-nitrous-oxide-use-europe-situation-risks-responses_en",
+          "title": "Recreational nitrous oxide use in Europe: situation, risks, responses",
+          "note": ". EUDA."
+        }
+      ],
+      "related": [
+        {
+          "type": "scenario",
+          "ref": "s04-rayski-gaz"
+        },
+        {
+          "type": "scenario",
+          "ref": "s05-predlozhenie-ot-poznat"
+        },
+        {
+          "type": "qa",
+          "ref": "veyp-samo-para",
+          "via": "index"
+        },
+        {
+          "type": "qa",
+          "ref": "rayski-gaz",
+          "via": "index"
+        }
+      ]
+    },
+    {
+      "slug": "riskove",
+      "n": 2,
+      "title": "Рискове и негативни последствия",
+      "file": "02-riskove.html",
+      "description": "Какво може да се случи веднага и какво се натрупва с времето.",
+      "updated": "2026-11-13",
+      "readMinutes": 7,
+      "sources": [
+        {
+          "url": "https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know",
+          "title": "The Teen Brain: 7 Things to Know",
+          "note": ". National Institute of Mental Health (NIMH), САЩ."
+        },
+        {
+          "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol",
+          "title": "Alcohol (информационен лист)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://www.who.int/azerbaijan/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health",
+          "title": "No level of alcohol consumption is safe for our health",
+          "note": ". Световна здравна организация, Регионално бюро за Европа."
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+          "title": "Alcohol poisoning",
+          "note": ". NHS, Обединено кралство."
+        },
+        {
+          "url": "https://www.euda.europa.eu/publications/european-drug-report/2025_en",
+          "title": "European Drug Report 2025: Trends and Developments",
+          "note": ". EUDA."
+        },
+        {
+          "url": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes",
+          "title": "Tobacco: E-cigarettes (въпроси и отговори)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://euda.europa.eu/news/2022/11/no-laughing-matter-new-report-shows-rise-recreational-use-nitrous-oxide_en",
+          "title": "No laughing matter: new report shows rise in recreational use of nitrous oxide",
+          "note": ". EUDA (тогава EMCDDA)."
+        },
+        {
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=235620",
+          "title": "Закон за изменение и допълнение на Закона за тютюна, тютюневите и свързаните с тях изделия, ДВ бр. 54 от 4.07.2025 г.",
+          "note": ". Държавен вестник."
+        },
+        {
+          "url": "https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco",
+          "title": "Tobacco and nicotine (информационен лист)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=236209",
+          "title": "Закон за изменение и допълнение на Наказателния кодекс, ДВ бр. 61 от 29.07.2025 г. (§ 20, нова ал. 3 на чл. 193)",
+          "note": ". Държавен вестник."
+        },
+        {
+          "url": "https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/drugs-brain",
+          "title": "Drugs, Brains, and Behavior: The Science of Addiction",
+          "note": ". National Institute on Drug Abuse (NIDA), САЩ."
+        },
+        {
+          "url": "https://www.resus.org.uk/library/2025-resuscitation-guidelines/first-aid-guidelines",
+          "title": "European Resuscitation Council Guidelines 2025 (Adult Basic Life Support; First Aid), в резюмето на Resuscitation Council UK",
+          "note": ". Европейски съвет по ресусцитация (ERC); Resuscitation Council UK."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10935323/",
+          "title": "Cardiovascular Risks of Simultaneous Use of Alcohol and Cocaine: A Systematic Review (van Amsterdam, Gresnigt, van den Brink), J Clin Med 2024;13(5):1475",
+          "note": ". Journal of Clinical Medicine."
+        },
+        {
+          "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-serious-risks-and-death-when-combining-opioid-pain-or",
+          "title": "FDA Drug Safety Communication: FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines (31.08.2016)",
+          "note": ". U.S. Food and Drug Administration (FDA)."
+        },
+        {
+          "url": "https://nida.nih.gov/publications/drugfacts/understanding-drug-use-addiction",
+          "title": "Drugs, Brains, and Behavior: Understanding Drug Use and Addiction (DrugFacts)",
+          "note": ". National Institute on Drug Abuse (NIDA), САЩ."
+        },
+        {
+          "url": "https://www.nidirect.gov.uk/articles/mixing-alcohol-other-drugs",
+          "title": "Mixing alcohol with other drugs",
+          "note": ". nidirect (правителствен портал на Северна Ирландия)."
+        },
+        {
+          "url": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
+          "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly (31.01.2025)",
+          "note": ". Centers for Disease Control and Prevention (CDC), САЩ."
+        }
+      ],
+      "related": [
+        {
+          "type": "scenario",
+          "ref": "s02-samo-vednazh"
+        },
+        {
+          "type": "scenario",
+          "ref": "s03-vsichki-piyat"
+        },
+        {
+          "type": "scenario",
+          "ref": "s08-smesvane"
+        },
+        {
+          "type": "qa",
+          "ref": "edna-tsigara",
+          "via": "index"
+        },
+        {
+          "type": "qa",
+          "ref": "alkohol-otravyane",
+          "via": "index"
+        },
+        {
+          "type": "qa",
+          "ref": "smesvane",
+          "via": "index"
+        }
+      ]
+    },
+    {
+      "slug": "zashtitni-faktori",
+      "n": 3,
+      "title": "Защитни фактори",
+      "file": "03-zashtitni-faktori.html",
+      "description": "Кое помага да се справяш, без да посягаш към вещества.",
+      "updated": "2026-11-13",
+      "readMinutes": 7,
+      "sources": [
+        {
+          "url": "https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know",
+          "title": "The Teen Brain: 7 Things to Know",
+          "note": ". National Institute of Mental Health (NIMH), САЩ."
+        },
+        {
+          "url": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity",
+          "title": "Physical activity (информационен лист)",
+          "note": ". Световна здравна организация, Регионално бюро за Европа."
+        },
+        {
+          "url": "https://www.who.int/publications/i/item/international-standards-for-drug-use-prevention-second-edition-2018",
+          "title": "International Standards for Drug Use Prevention, Second Edition",
+          "note": ". UNODC и Световна здравна организация."
+        },
+        {
+          "url": "https://www.euda.europa.eu/publications/data-factsheets/espad-2024-key-findings_en",
+          "title": "Key findings from the 2024 European School Survey Project on Alcohol and Other Drugs (ESPAD)",
+          "note": ". EUDA и ESPAD."
+        },
+        {
+          "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+          "title": "Physical activity (информационен лист, 4 ноември 2026)",
+          "note": ". Световна здравна организация."
+        }
+      ],
+      "related": [
+        {
+          "type": "scenario",
+          "ref": "s07-sled-tezhak-den"
+        },
+        {
+          "type": "qa",
+          "ref": "stres",
+          "via": "index"
+        }
+      ]
+    },
+    {
+      "slug": "sotsialen-natisk",
+      "n": 4,
+      "title": "Социален натиск",
+      "file": "04-sotsialen-natisk.html",
+      "description": "Как да разпознаеш натиска и как да откажеш, без да губиш приятели.",
+      "updated": "2026-11-13",
+      "readMinutes": 6,
+      "sources": [
+        {
+          "url": "https://www.euda.europa.eu/publications/data-factsheets/espad-2024-key-findings_en",
+          "title": "Key findings from the 2024 European School Survey Project on Alcohol and Other Drugs (ESPAD)",
+          "note": ". EUDA и ESPAD."
+        },
+        {
+          "url": "https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know",
+          "title": "The Teen Brain: 7 Things to Know",
+          "note": ". National Institute of Mental Health (NIMH), САЩ."
+        },
+        {
+          "url": "https://www.who.int/publications/i/item/international-standards-for-drug-use-prevention-second-edition-2018",
+          "title": "International Standards for Drug Use Prevention, Second Edition",
+          "note": ". UNODC и Световна здравна организация."
+        }
+      ],
+      "related": [
+        {
+          "type": "scenario",
+          "ref": "s01-veyp-na-praznik"
+        },
+        {
+          "type": "qa",
+          "ref": "kak-da-otkazha",
+          "via": "index"
+        }
+      ]
+    },
+    {
+      "slug": "informiran-izbor",
+      "n": 5,
+      "title": "Информиран избор",
+      "file": "05-informiran-izbor.html",
+      "description": "Как да проверяваш твърдения и да решаваш с ясна глава.",
+      "updated": "2026-11-13",
+      "readMinutes": 6,
+      "sources": [
+        {
+          "url": "https://www.euda.europa.eu/publications/european-drug-report/2025_en",
+          "title": "European Drug Report 2025: Trends and Developments",
+          "note": ". EUDA."
+        },
+        {
+          "url": "https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes",
+          "title": "Tobacco: E-cigarettes (въпроси и отговори)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://www.euda.europa.eu/publications/data-factsheets/espad-2024-key-findings_en",
+          "title": "Key findings from the 2024 European School Survey Project on Alcohol and Other Drugs (ESPAD)",
+          "note": ". EUDA и ESPAD."
+        },
+        {
+          "url": "https://www.who.int/news-room/fact-sheets/detail/alcohol",
+          "title": "Alcohol (информационен лист)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://euda.europa.eu/news/2022/11/no-laughing-matter-new-report-shows-rise-recreational-use-nitrous-oxide_en",
+          "title": "No laughing matter: new report shows rise in recreational use of nitrous oxide",
+          "note": ". EUDA (тогава EMCDDA)."
+        },
+        {
+          "url": "https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco",
+          "title": "Tobacco and nicotine (информационен лист)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know",
+          "title": "The Teen Brain: 7 Things to Know",
+          "note": ". National Institute of Mental Health (NIMH), САЩ."
+        }
+      ],
+      "related": [
+        {
+          "type": "scenario",
+          "ref": "s06-estestveno-e-bezopasno"
+        },
+        {
+          "type": "qa",
+          "ref": "estestveno",
+          "via": "index"
+        }
+      ]
+    },
+    {
+      "slug": "podkrepa",
+      "n": 6,
+      "title": "Търсене на подкрепа",
+      "file": "06-podkrepa.html",
+      "description": "Кога, от кого и как да поискаш помощ за себе си или за приятел.",
+      "updated": "2026-11-13",
+      "readMinutes": 7,
+      "sources": [
+        {
+          "url": "https://www.bta.bg/bg/news/bulgaria/oficial-messages/414855",
+          "title": "Държавна агенция за закрила на детето: Национална телефонна линия за деца 116 111 (официално съобщение, 27.02.2023)",
+          "note": ". ДАЗД, чрез БТА."
+        },
+        {
+          "url": "https://childhelplineinternational.org/bulgaria-national-telephone-line-for-children-116-111/",
+          "title": "Bulgaria: National Telephone Line for Children 116 111",
+          "note": ". Child Helpline International."
+        },
+        {
+          "url": "https://www.drugsinfo-bg.org/vrazki/",
+          "title": "Национална информационна линия за наркотиците, алкохола и хазарта: връзки",
+          "note": ". Асоциация „Солидарност“."
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+          "title": "Alcohol poisoning",
+          "note": ". NHS, Обединено кралство."
+        },
+        {
+          "url": "https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know",
+          "title": "The Teen Brain: 7 Things to Know",
+          "note": ". National Institute of Mental Health (NIMH), САЩ."
+        }
+      ],
+      "related": [
+        {
+          "type": "scenario",
+          "ref": "s09-priyatel-v-risk"
+        },
+        {
+          "type": "scenario",
+          "ref": "s10-razgovor-s-vazrasten"
+        },
+        {
+          "type": "qa",
+          "ref": "na-kogo-da-kazha",
+          "via": "index"
+        },
+        {
+          "type": "friend",
+          "ref": "pomogni-na-priyatel"
+        },
+        {
+          "type": "help",
+          "ref": "resursi-za-pomosht"
+        }
+      ]
+    }
+  ]
+}

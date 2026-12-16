@@ -1,0 +1,170 @@
+<main id="main" tabindex="-1">
+<article class="scenario" data-scenario="s01" data-title="Вейпът тръгва от ръка на ръка">
+  <div class="wrap wrap--narrow">
+    <nav class="crumbs" aria-label="Път"><a href="/situacii/">Всички ситуации</a></nav>
+    <header class="scenario__head">
+      <p class="scenario__meta">Вейп, Натиск от връстници</p>
+      <h1>Вейпът тръгва от ръка на ръка</h1>
+      
+    </header>
+
+    <ol class="progress" aria-label="Етапи на ситуацията">
+      <li data-step="situation" aria-current="step"><span>Ситуация</span></li>
+      <li data-step="choice"><span>Избор</span></li>
+      <li data-step="consequence"><span>Последствие</span></li>
+      <li data-step="expert"><span>Обяснение</span></li>
+      <li data-step="better"><span>По-добро решение</span></li>
+    </ol>
+
+    <div class="sx" data-sx="vape-circle" data-sx-data="{&quot;targets&quot;:{&quot;a&quot;:&quot;Дръпвам веднъж&quot;,&quot;b&quot;:&quot;„Не, мерси“ и подавам&quot;,&quot;c&quot;:&quot;Прибирам се вътре&quot;},&quot;captions&quot;:{&quot;situation&quot;:&quot;Стига до теб. Всички гледат.&quot;,&quot;c_a&quot;:&quot;„Само този път.“&quot;,&quot;c_b_pause&quot;:&quot;Секунда мълчание…&quot;,&quot;c_b&quot;:&quot;Разговорът продължава.&quot;,&quot;c_c&quot;:&quot;Въпросът ще дойде пак.&quot;,&quot;expert&quot;:&quot;Не е „само пара“, а аерозол.&quot;,&quot;better&quot;:&quot;„Не, мерси.“&quot;},&quot;parts&quot;:[&quot;никотин&quot;,&quot;ароматизатори&quot;,&quot;други химични вещества&quot;],&quot;picked&quot;:&quot;Избра: {x}.&quot;}" hidden>
+      <canvas role="img" aria-label="Жива сцена: тераса вечер, седем кръга в кръг. Светла точка минава от човек на човек и стига до теб. Един от кръговете снима с телефон."></canvas>
+      <p class="sx__hint">Плъзни светлата точка към един от трите кръга или избери от списъка отдолу.</p>
+      <p class="sx__status" data-sx-status role="status"></p>
+    </div>
+    <div class="stage-area" aria-live="polite">
+      <section class="stage" data-stage="situation" aria-labelledby="st-situation" tabindex="-1">
+        <h2 id="st-situation" class="stage__label">Ситуацията</h2>
+        <img class="stage__art" src="/assets/img/scenarios/s01.svg" alt="Абстрактна илюстрация: група кръгове един до друг и един отделен кръг с точка в средата." width="800" height="400">
+        <p class="stage__text">Рожден ден на съученик. Няколко души излизат на терасата и един вейп тръгва от ръка на ръка. Стига до теб. Всички гледат, а някой вече снима стори.</p>
+        <figure class="quote">
+          <blockquote><p>„Айде де, това е само пара с вкус на манго.“</p></blockquote>
+          <figcaption>съученик</figcaption>
+        </figure>
+        <noscript>
+          <div class="notice">
+            <p>Интерактивната част на ситуацията работи с JavaScript. Без него можеш да прочетеш свързания раздел от наръчника.</p>
+            <p><a href="/narachnik/sotsialen-natisk/">Към наръчника</a></p>
+          </div>
+        </noscript>
+        <div class="stage__actions">
+          <button type="button" class="btn btn--signal" data-go="choice">Продължи</button>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="choice" data-node="root" aria-labelledby="st-choice" tabindex="-1" hidden>
+        <h2 id="st-choice" class="stage__label">Изборът</h2>
+        <fieldset class="choices" data-choices="root">
+          <legend>Какво би направил ти?</legend>
+          <label class="choice"><input type="radio" name="s01-root" value="c_a" data-branch="0"><span>Дръпвам веднъж, за да не изглеждам странно.</span></label>
+          <label class="choice"><input type="radio" name="s01-root" value="c_b" data-branch="1"><span>Казвам „не, мерси“ и го подавам нататък.</span></label>
+          <label class="choice"><input type="radio" name="s01-root" value="c_c" data-branch="2"><span>Измислям оправдание и се прибирам вътре.</span></label>
+        </fieldset>
+        <div class="stage__actions">
+          <button type="button" class="btn btn--signal" data-confirm disabled>Виж последствието</button>
+          <button type="button" class="btn btn--ghost" data-back>Назад</button>
+        </div>
+      </section>
+
+      <section class="stage stage--risk" data-stage="consequence" data-node="c_a" aria-labelledby="st-c_a" tabindex="-1" hidden>
+        <h2 id="st-c_a" class="stage__label">Какво може да последва</h2>
+        <p class="tone tone--risk">По-рисков път</p>
+        <p class="stage__text" data-consequence-text>Моментът минава и никой не коментира. Следващия път обаче ще е по-трудно да откажеш, защото вече веднъж си казал „да“. При много хора редовната употреба започва точно така: не с решение, а с поредица от „само този път“.</p>
+        
+        <div class="stage__actions">
+          <button type="button" class="btn btn--signal" data-go="expert">Защо е така?</button>
+          <button type="button" class="btn btn--ghost" data-retry>Избери друго</button>
+        </div>
+      </section>
+
+      <section class="stage stage--protective" data-stage="consequence" data-node="c_b" aria-labelledby="st-c_b" tabindex="-1" hidden>
+        <h2 id="st-c_b" class="stage__label">Какво може да последва</h2>
+        <p class="tone tone--protective">По-защитен път</p>
+        <p class="stage__text" data-consequence-text>Секунда неловко мълчание, после вейпът продължава нататък и разговорът се връща към друго. Повечето хора забравят за отказа ти много по-бързо, отколкото ти се струва в момента.</p>
+        
+        <div class="stage__actions">
+          <button type="button" class="btn btn--signal" data-go="expert">Защо е така?</button>
+          <button type="button" class="btn btn--ghost" data-retry>Избери друго</button>
+        </div>
+      </section>
+
+      <section class="stage stage--mixed" data-stage="consequence" data-node="c_c" aria-labelledby="st-c_c" tabindex="-1" hidden>
+        <h2 id="st-c_c" class="stage__label">Какво може да последва</h2>
+        <p class="tone tone--mixed">Смесен резултат</p>
+        <p class="stage__text" data-consequence-text>Измъкваш се от ситуацията и това е напълно валиден ход. Оправданието обаче работи веднъж. Въпросът ще дойде пак и ще е по-лесно, ако имаш готов отговор, който не зависи от извинение.</p>
+        
+        <div class="stage__actions">
+          <button type="button" class="btn btn--signal" data-go="expert">Защо е така?</button>
+          <button type="button" class="btn btn--ghost" data-retry>Избери друго</button>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="expert" aria-labelledby="st-expert" tabindex="-1" hidden>
+        <h2 id="st-expert" class="stage__label">Какво казват здравните източници?</h2>
+        <p class="stage__text">Много вейпове съдържат никотин, а някои, обявени като „без никотин“, също се оказват с никотин. Никотинът води до силна зависимост и вреди на здравето. Това, което се вдишва, не е „само пара“, а аерозол с никотин и други токсични вещества. При децата и тийнейджърите никотинът вреди на развитието на мозъка. А „всички го правят“ не е вярно: 3 от 4 ученици на 15-16 години в България не са вейпвали през последния месец.</p>
+        <details class="sources"><summary>Източници</summary><ol><li><a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes" rel="noopener" target="_blank">Tobacco: E-cigarettes (въпроси и отговори)</a><span>Световна здравна организация, 2024</span></li><li><a href="https://www.espad.org/sites/default/files/espad-report-2024.pdf" rel="noopener" target="_blank">ESPAD Report 2024 (данни за България)</a><span>ESPAD, 2024</span></li></ol></details>
+        <nav class="related" aria-label="Свързани материали"><h3 class="related__title">Свързани материали</h3><ul class="link-list link-list--compact"><li><a href="/narachnik/sotsialen-natisk/" data-related="handbook"><span>Наръчник</span><strong>Социален натиск</strong></a></li><li><a href="/vaprosi-i-otgovori/#q-veyp-samo-para" data-related="qa"><span>Въпрос</span><strong>Вярно ли е, че вейпът е „само пара“?</strong></a></li></ul></nav>
+        <div class="stage__actions">
+          <button type="button" class="btn btn--signal" data-go="better">Към по-доброто решение</button>
+          <button type="button" class="btn btn--ghost" data-back>Назад</button>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="better" aria-labelledby="st-better" tabindex="-1" hidden>
+        <h2 id="st-better" class="stage__label">По-добро решение</h2>
+        <p class="stage__text stage__text--strong">Кратък и спокоен отказ, без обяснения, работи най-добре. Не дължиш причина на никого.</p>
+        <ul class="actions-list"><li>Кажи „Не, мерси“ и подай нататък, без да прекъсваш разговора.</li><li>Смени темата или застани до някого, който също не участва.</li><li>Ако натискът продължава, това говори за ситуацията, не за теб. Можеш да си тръгнеш.</li></ul>
+
+        <section class="path" aria-labelledby="path-title">
+          <h3 id="path-title">Твоят път</h3>
+          <svg class="path__map" viewBox="0 0 320 80" width="320" height="80" aria-hidden="true" focusable="false">
+            <path class="path__line" d="M20 40H90"/>
+            <path class="path__branch" data-branch="0" d="M90 40C125 40 125 14 160 14S195 40 230 40"/>
+            <path class="path__branch" data-branch="1" d="M90 40H230"/>
+            <path class="path__branch" data-branch="2" d="M90 40C125 40 125 66 160 66S195 40 230 40"/>
+            <path class="path__line" d="M230 40H300"/>
+            <circle class="path__node" cx="20" cy="40" r="6"/>
+            <circle class="path__ring" cx="90" cy="40" r="9"/>
+            <circle class="path__node" cx="230" cy="40" r="6"/>
+            <circle class="path__end" cx="300" cy="40" r="8"/>
+          </svg>
+          <dl class="path__list">
+            <div><dt>Избра</dt><dd data-path="choice"></dd></div>
+            <div><dt>Това може да доведе до</dt><dd data-path="consequence"></dd></div>
+            <div><dt>По-доброто решение</dt><dd>Кратък и спокоен отказ, без обяснения, работи най-добре. Не дължиш причина на никого.</dd></div>
+          </dl>
+          <p class="path__note">Пътят ти се вижда само тук и сега. Не се записва и не се изпраща никъде. Няма верни и грешни отговори, няма точки.</p>
+        </section>
+
+        <aside class="help-inline">
+  <h3>Трябва ти помощ?</h3>
+  <p>При спешен случай се обади на <a href="tel:112"><strong>112</strong></a>. За всичко останало виж към кого можеш да се обърнеш.</p>
+  <a class="btn btn--ghost" href="/pomogni-na-priyatel/resursi-za-pomosht/" data-dialog-open="help-panel">Помощ</a>
+</aside>
+
+        <div class="stage__actions">
+          <button type="button" class="btn btn--signal" data-retry>Опитай друг избор</button>
+          <a class="btn btn--ink" href="/situacii/s02-samo-vednazh/">Следваща ситуация</a>
+          <button type="button" class="btn btn--ghost" data-copy-link data-share-url="/situacii/s01-veyp-na-praznik/">Копирай връзката</button>
+          <button type="button" class="btn btn--ghost" data-share="native" data-share-title="Вейпът тръгва от ръка на ръка" data-share-url="/situacii/s01-veyp-na-praznik/">Сподели</button>
+        </div>
+        <p class="share-status" data-share-status role="status"></p>
+      </section>
+    </div>
+  </div>
+</article>
+
+<section class="band band--mist">
+  <div class="wrap">
+    <h2>Още ситуации</h2>
+    <div class="grid grid--3"><a class="card card--scenario" href="/situacii/s02-samo-vednazh/" data-item data-a="tobacco pressure" data-search="„само веднъж“ зад училището тютюн, натиск от връстници">
+  <img src="/assets/img/scenarios/s02-preview.webp" alt="" width="800" height="400" loading="lazy">
+  <span class="card__kicker">Ситуация 2</span>
+  <strong class="card__title">„Само веднъж“ зад училището</strong>
+  <span class="card__meta">Тютюн, Натиск от връстници</span>
+</a>
+<a class="card card--scenario" href="/situacii/s08-smesvane/" data-item data-a="drugs alcohol pressure" data-search="„комбинирано е по-яко“ наркотични и други вещества, алкохол, натиск от връстници">
+  <img src="/assets/img/scenarios/s08-preview.webp" alt="" width="800" height="400" loading="lazy">
+  <span class="card__kicker">Ситуация 8</span>
+  <strong class="card__title">„Комбинирано е по-яко“</strong>
+  <span class="card__meta">Наркотични и други вещества, Алкохол, Натиск от връстници</span>
+</a>
+<a class="card card--scenario" href="/situacii/s03-vsichki-piyat/" data-item data-a="alcohol pressure" data-search="„всички пият“ алкохол, натиск от връстници">
+  <img src="/assets/img/scenarios/s03-preview.webp" alt="" width="800" height="400" loading="lazy">
+  <span class="card__kicker">Ситуация 3</span>
+  <strong class="card__title">„Всички пият“</strong>
+  <span class="card__meta">Алкохол, Натиск от връстници</span>
+</a></div>
+  </div>
+</section>
+
+</main>

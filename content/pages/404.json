@@ -1,0 +1,24 @@
+{
+  "route": "404/",
+  "outFile": "404.html",
+  "productionOnly": true,
+  "searchable": false,
+  "section": "404",
+  "navCurrent": null,
+  "tabCurrent": null,
+  "meta": {
+    "title": "Страницата не е намерена | ЕДНО РЕШЕНИЕ",
+    "description": "Страницата, която търсиш, не съществува или е преместена.",
+    "canonical": "/404.html",
+    "ogType": "website",
+    "ogTitle": "Страницата не е намерена",
+    "ogImage": "/og/default.jpg",
+    "ogImageAlt": "ЕДНО РЕШЕНИЕ"
+  },
+  "robotsAlways": true,
+  "ld": [],
+  "script": "core",
+  "mainFile": "pages/404.html",
+  "links": "absolute",
+  "_note": "Възстановена наново техническа страница (оригиналният текст не е запазен). Адресите в нея са абсолютни, защото сървърът я показва на произволен адрес."
+}

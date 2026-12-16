@@ -1,0 +1,21 @@
+{
+  "name": "edno-reshenie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ЕДНО РЕШЕНИЕ - статичен сайт за превенция (НППИ 2026-2030, ММС, Тематична област 3)",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:preview": "node tools/build.mjs --preview",
+    "build:drafts": "node tools/build.mjs --drafts --out=dist-drafts",
+    "check": "node tools/build.mjs && node tools/validate.mjs",
+    "compare": "node tools/build.mjs --preview && node tools/compare.mjs",
+    "pdf": "node tools/build.mjs --preview && node tools/pdf.mjs",
+    "png": "node tools/visuals-png.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.48.2"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "route": "za-proekta/",
+  "section": "za-proekta",
+  "navCurrent": null,
+  "tabCurrent": null,
+  "meta": {
+    "title": "За проекта и финансирането | ЕДНО РЕШЕНИЕ",
+    "description": "Какво е ЕДНО РЕШЕНИЕ, как работи механизмът в пет стъпки, кой стои зад проекта и по коя програма се изпълнява.",
+    "canonical": "/za-proekta/",
+    "ogType": "website",
+    "ogTitle": "За проекта и финансирането",
+    "ogImage": "/og/za-proekta.jpg",
+    "ogImageAlt": "За проекта и финансирането - ЕДНО РЕШЕНИЕ"
+  },
+  "ld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Начало",
+          "item": "https://ednoreshenie.bg/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "За проекта и финансирането",
+          "item": "https://ednoreshenie.bg/za-proekta/"
+        }
+      ]
+    }
+  ],
+  "script": "core",
+  "mainFile": "pages/za-proekta.html",
+  "links": "root"
+}

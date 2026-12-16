@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-preview/
+dist-drafts/
+.DS_Store
+*.log
+# MASTER видеофайловете не се пазят в хранилището (виж docs/VIDEO.md)
+masters/
