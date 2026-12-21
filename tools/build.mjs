@@ -11,6 +11,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderPage } from '../src/templates/layout.mjs';
 import { collectPages } from '../src/templates/pages.mjs';
+import { sitemap, robots, llms, standaloneHead, enrichLd } from '../src/templates/seo.mjs';
+import { statsSetup } from '../src/templates/stats.mjs';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => {
@@ -56,6 +59,24 @@ function script(name) {
 
 const ctx = { cfg, site, mode, css, link, asset, script, prefix, prefixOf, root: ROOT, readJSON, drafts: !!args.drafts };
 
+// Production: CSS като отделен файл с хеш в името; шрифтовете - отделни woff2 (кеш за целия сайт).
+let prodCss = null;
+if (mode === 'production') {
+  prodCss = cssSrc.replace(/url\("\.\.\/fonts\/([a-z0-9-]+\.woff2)"\)/g, (_, f) => `url("../fonts/${f}")`);
+  const h = crypto.createHash('sha256').update(prodCss).digest('hex').slice(0, 10);
+  ctx.cssFile = `css/site.${h}.css`;
+  // Кирилските подмножества се зареждат предварително (основният текст е на български).
+  ctx.fontPreload = fs.readdirSync(path.join(ROOT, 'src/fonts')).filter((f) => f.includes('cyrillic'));
+  // CSP: добавя адреса на статистиката, ако е включена.
+  const st = cfg.analytics || {};
+  if (cfg.csp && st.enabled && st.endpoint) {
+    const origin = new URL(st.endpoint).origin;
+    cfg.csp = cfg.csp.replace("connect-src 'self'", `connect-src 'self' ${origin}`);
+  }
+  statsSetup(ctx);
+  ctx.enrich = (page) => enrichLd(ctx, { ...page, ld: [] });
+}
+
 // ---------- изход ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -80,10 +101,26 @@ function cleanLinks(html) {
 }
 
 const { pages, extraFiles } = collectPages(ctx);
+
+// Самостоятелните страници (ситуации s02-s10) имат собствен HTML: в production им се добавят
+// описание, canonical, Open Graph и JSON-LD в <head>; robots следва site.config.json. Тялото не се пипа.
+function rawHeadSeo(page, html) {
+  const m = standaloneHead(ctx, page);
+  if (!m) return html;
+  page.seoMeta = true;
+  page.meta = { canonical: m.canonical };
+  html = html.replace(/<meta name="robots"[^>]*>\s*/g, '');
+  const robotsTag = cfg.indexing ? '' : '<meta name="robots" content="noindex, nofollow">\n';
+  const lds = (m.ld || []).concat(ctx.enrich ? ctx.enrich(page) : []);
+  const block = robotsTag + m.tags.join('\n') + '\n' + lds.map((l) => `<script type="application/ld+json">${JSON.stringify(l)}</script>`).join('\n') + '\n'
+    + (ctx.statsTag ? ctx.statsTag(page) + '\n' : '');
+  return html.replace(/<\/head>/, block + '</head>');
+}
 let count = 0;
 for (const page of pages) {
   let html = page.raw ?? renderPage(ctx, page);
   html = page.raw ? cleanLinks(html) : html;
+  if (page.raw && mode === 'production') html = rawHeadSeo(page, html);
   const file = page.outFile || page.route + 'index.html';
   write(file, html);
   if (page.route === '' && mode === 'preview') write('nachalo.html', html);
@@ -93,11 +130,13 @@ for (const [rel, data] of extraFiles) write(rel, data);
 
 // ---------- технически файлове (само production) ----------
 if (mode === 'production') {
-  const urls = pages.filter((p) => !p.robotsAlways && !p.outFile).map((p) => `${cfg.siteUrl}/${p.route}`);
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-  write('robots.txt', cfg.indexing
-    ? `User-agent: *\nAllow: /\n\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`
-    : `# Сайтът още не е публикуван официално (site.config.json -> indexing: false).\nUser-agent: *\nDisallow: /\n`);
+  write('sitemap.xml', sitemap(ctx, pages.filter((p) => !p.raw || p.seoMeta)));
+  write('robots.txt', robots(ctx));
+  for (const [f, txt] of Object.entries(llms(ctx, pages))) write(f, txt);
+  write(ctx.cfg.assetDir + '/' + ctx.cssFile, prodCss);
+  copyDir(path.join(ROOT, 'src/fonts'), path.join(OUT, cfg.assetDir, 'fonts'));
+  copyDir(path.join(ROOT, 'public/og'), path.join(OUT, 'og'));
+  if (ctx.statsFiles) for (const [rel, data] of ctx.statsFiles) write(rel, data);
   write('.nojekyll', '');
 }
 

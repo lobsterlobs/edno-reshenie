@@ -6,6 +6,25 @@
   "_notes": {
     "indexing": "false = всички страници са noindex, nofollow (както сега). true = страниците се индексират, освен тези с robotsAlways.",
     "csp": "Политиката е възстановена наново (оригиналната не е запазена в частния линк). В режим preview не се вмъква.",
-    "assetDir": "Папката с версия на изображенията. Запазена е същата като в частния линк, за да не се променят адресите."
+    "assetDir": "Папката с версия на изображенията. Запазена е същата като в частния линк, за да не се променят адресите.",
+    "analytics": "Статистика без бисквитки. enabled=true и endpoint=адреса на услугата (напр. https://stats.ednoreshenie.bg) я включват в production. Броят се само посещения на домейните от domains. Виж docs/STATISTIKA.md.",
+    "verification": "Кодове за потвърждение от Google Search Console (google) и Bing Webmaster Tools (bing). Празно = не се извежда.",
+    "seo": "aiCrawlers: allow = AI търсачките (ChatGPT, Claude, Perplexity, Gemini и др.) могат да четат сайта; disallow = забранени. Важи само при indexing=true."
+  },
+  "analytics": {
+    "enabled": false,
+    "endpoint": "",
+    "domains": [
+      "ednoreshenie.bg",
+      "www.ednoreshenie.bg"
+    ],
+    "publicCounter": true
+  },
+  "verification": {
+    "google": "",
+    "bing": ""
+  },
+  "seo": {
+    "aiCrawlers": "allow"
   }
 }

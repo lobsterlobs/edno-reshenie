@@ -1,0 +1,109 @@
+/* ЕДНО РЕШЕНИЕ - статистика без бисквитки.
+ * Не ползва бисквитки, не записва нищо в браузъра на посетителя, не създава идентификатори
+ * и не събира цифрови отпечатъци. Изпраща само обобщаеми събития:
+ *   pv  - разглеждане на страница (адрес, дали е начало на посещение, домейн на източника, вид устройство)
+ *   en  - ангажирано разглеждане (поне 30 s видима страница или превъртане до края)
+ *   vs  - стартирано видео;  vc - видео, изгледано поне 90%
+ * Работи само на домейните от data-domains (работната версия и тестовете не се броят).
+ * Изключване на собствения браузър (за екипа): отвори сайта с ?er-stats=off (включване: ?er-stats=on).
+ */
+(function () {
+  'use strict';
+  var me = document.currentScript;
+  if (!me || !window.fetch) return;
+  var EP = (me.getAttribute('data-endpoint') || '').replace(/\/$/, '');
+  var DOMAINS = (me.getAttribute('data-domains') || '').split(',');
+  var host = location.hostname;
+  var counter = document.querySelector('[data-stats-counter]');
+
+  // Публичният брояч във футъра (само показване, без никакво събиране на данни).
+  function showCounter() {
+    if (!counter || !EP) return;
+    fetch(EP + '/public', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || typeof j.visits !== 'number' || j.visits < 1) return;
+      var out = counter.querySelector('[data-stats-total]');
+      if (out) out.textContent = j.visits.toLocaleString('bg-BG');
+      counter.hidden = false;
+    }).catch(function () {});
+  }
+  if (DOMAINS.indexOf(host) === -1) return;            // работна версия, localhost, тестове
+  showCounter();
+
+  // Изключване на браузъра на екипа (по желание, само на собствените устройства).
+  try {
+    var q = new URLSearchParams(location.search).get('er-stats');
+    if (q === 'off') localStorage.setItem('er-stats-off', '1');
+    if (q === 'on') localStorage.removeItem('er-stats-off');
+    if (localStorage.getItem('er-stats-off') === '1') return;
+  } catch (e) { /* без достъп до хранилище - продължава нормално */ }
+  if (navigator.webdriver) return;                     // автоматизирани браузъри и тестове
+
+  var path = location.pathname.replace(/index\.html$/, '');
+  function send(o) {
+    o.p = o.p || path;
+    var body = JSON.stringify(o);
+    if (navigator.sendBeacon && navigator.sendBeacon(EP + '/e', new Blob([body], { type: 'text/plain' }))) return;
+    fetch(EP + '/e', { method: 'POST', body: body, keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+  }
+
+  function device() {
+    var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    var w = Math.min(screen.width, screen.height);
+    return coarse ? (w < 600 ? 'mobile' : 'tablet') : 'desktop';
+  }
+  function navType() {
+    try { var n = performance.getEntriesByType('navigation')[0]; return n ? n.type : 'navigate'; } catch (e) { return 'navigate'; }
+  }
+
+  function start() {
+    // Начало на посещение = дошъл отвън (търсачка, социална мрежа, директно), а не от друга страница на сайта.
+    var ref = '', entry = 1;
+    try { if (document.referrer) ref = new URL(document.referrer).hostname; } catch (e) {}
+    if (ref === host) entry = 0;
+    var nt = navType();
+    if (nt === 'reload' || nt === 'back_forward') entry = 0;
+    var src = '';
+    try { var u = new URLSearchParams(location.search); src = u.get('utm_source') || u.get('ref') || ''; } catch (e) {}
+    send({ t: 'pv', e: entry, r: entry ? ref : '', s: entry ? src.slice(0, 40) : '', d: device() });
+
+    // Ангажираност: 30 s видимо време или превъртане до края на страницата.
+    var shown = 0, last = Date.now(), done = false;
+    function tick() {
+      if (done) return;
+      if (document.visibilityState === 'visible') shown += Date.now() - last;
+      last = Date.now();
+      if (shown >= 30000) engaged();
+    }
+    function engaged() { if (done) return; done = true; send({ t: 'en' }); }
+    var timer = setInterval(function () { tick(); if (done) clearInterval(timer); }, 2000);
+    document.addEventListener('visibilitychange', function () { last = Date.now(); });
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      if (h.scrollHeight > h.clientHeight * 1.5 && h.scrollTop + h.clientHeight >= h.scrollHeight - 40 && shown > 8000) engaged();
+    }, { passive: true });
+
+    // Видео: събитията на <video> не се разпространяват нагоре, затова се слушат във фазата на прихващане.
+    if (!window.WeakSet) return;
+    var started = new WeakSet(), finished = new WeakSet();
+    function vid(el) {
+      var box = el.closest && el.closest('[data-video-file]');
+      var f = (box && box.getAttribute('data-video-file')) || el.currentSrc || el.src || '';
+      return f.split('/').pop().replace(/\.(mp4|webm|m3u8)(\?.*)?$/, '').slice(0, 80);
+    }
+    document.addEventListener('play', function (ev) {
+      var el = ev.target; if (!el || el.tagName !== 'VIDEO' || started.has(el)) return;
+      started.add(el); send({ t: 'vs', v: vid(el), d: device() });
+    }, true);
+    function maybeDone(ev) {
+      var el = ev.target; if (!el || el.tagName !== 'VIDEO' || finished.has(el) || !started.has(el)) return;
+      if (ev.type === 'ended' || (el.duration && el.currentTime / el.duration >= 0.9)) {
+        finished.add(el); send({ t: 'vc', v: vid(el) }); engaged();
+      }
+    }
+    document.addEventListener('timeupdate', maybeDone, true);
+    document.addEventListener('ended', maybeDone, true);
+  }
+
+  if (document.prerendering) document.addEventListener('prerenderingchange', start, { once: true });
+  else start();
+})();

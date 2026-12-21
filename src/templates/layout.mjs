@@ -1,6 +1,7 @@
 // Обща рамка на всяка страница: <head>, хедър, футър, долна навигация (таббар), панели „Помощ“ и „Още“.
 // Всички стойности идват от content/site.json и от записа на страницата.
 import { esc, attr } from './util.mjs';
+import { enrichLd } from './seo.mjs';
 
 const NAV_ICONS = {
   situacii: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 12h5m0 0c3 0 3-6 7-6h6M8 12c3 0 3 6 7 6h6M8 12h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -53,11 +54,21 @@ function head(ctx, page) {
   ].join('\n') + '\n';
   // Слот за CSP: в режим „преглед“ остава празен ред (както в частния линк).
   out += (ctx.mode === 'preview' || !cfg.csp ? '' : `<meta http-equiv="Content-Security-Policy" content="${attr(cfg.csp)}">`) + '\n\n';
-  out += `<style>${ctx.css}</style>\n`;
+  if (ctx.mode === 'production') {
+    // Production: стиловете и шрифтовете са отделни файлове (кешират се веднъж за целия сайт).
+    for (const f of ctx.fontPreload) out += `<link rel="preload" href="${ctx.asset(page, 'fonts/' + f)}" as="font" type="font/woff2" crossorigin>\n`;
+    out += `<link rel="stylesheet" href="${ctx.asset(page, ctx.cssFile)}">\n`;
+    const v = cfg.verification || {};
+    if (v.google) out += `<meta name="google-site-verification" content="${attr(v.google)}">\n`;
+    if (v.bing) out += `<meta name="msvalidate.01" content="${attr(v.bing)}">\n`;
+    out += `<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">\n`;
+  } else out += `<style>${ctx.css}</style>\n`;
   out += `<link rel="icon" href="${ctx.asset(page, 'img/favicon.svg')}" type="image/svg+xml">\n`;
-  for (const ld of page.ld || []) out += `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`;
+  const lds = ctx.mode === 'production' ? enrichLd(ctx, page) : (page.ld || []);
+  for (const ld of lds) out += `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`;
   // Някои страници имат допълнителен слот в <head> (празен в момента).
   if (page.extraHead !== undefined) out += page.extraHead + '\n';
+  if (ctx.statsTag) out += ctx.statsTag(page) + '\n';
   out += '\n\n</head>\n';
   return out;
 }
@@ -115,7 +126,7 @@ ${list(f.aboutLinks)}
   </div>
   <div class="wrap site-footer__legal">
 ${f.legal.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
-  </div>
+${ctx.counterHtml || ''}  </div>
 </footer>
 `;
 }

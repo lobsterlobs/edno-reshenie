@@ -182,13 +182,21 @@ export function playerHtml(ctx, d, page, v) {
     </div>
     <p class="player__privacy">Видеото се зарежда едва след като натиснеш „Пусни“. Не се изпращат данни към външни услуги.</p>`;
 }
+// Видео-отговор от „Отговори от специалисти“: страницата на видеото автоматично сочи към текстовия отговор.
+function withQa(d, v) {
+  const q = d.qa.find((x) => x.video === v.id);
+  if (!q || (v.related || []).some((r) => r.type === 'qa' && r.ref === q.id)) return v.related;
+  return [{ type: 'qa', ref: q.id, label: 'Отговор в текст' }, ...(v.related || [])];
+}
 export function videoPage(ctx, d, v, idx) {
   const page = {
     route: `video/${v.id}/`, section: 'video', navCurrent: 'video', tabCurrent: 'video', script: 'video',
     meta: {
       title: pageTitle(ctx, v.title), description: v.metaDescription || v.description, canonical: `/video/${v.id}/`,
-      ogType: 'video.other', ogTitle: v.title, ogImage: `/${ctx.cfg.assetDir}/${v.poster}-2x.webp`,
-      ogImageAlt: `Кадър от видеото „${v.title}“`, ogImageSize: false,
+      ogType: 'video.other', ogTitle: v.title,
+      // Production: JPG 1200x630 (tools/og.mjs) - WebP не се показва навсякъде при споделяне.
+      ogImage: ctx.mode === 'production' ? `/og/video-${v.id}.jpg` : `/${ctx.cfg.assetDir}/${v.poster}-2x.webp`,
+      ogImageAlt: `Кадър от видеото „${v.title}“`, ogImageSize: ctx.mode === 'production' ? undefined : false,
     },
   };
   const total = d.videos.filter((x) => x.format === v.format).length;
@@ -215,7 +223,7 @@ export function videoPage(ctx, d, v, idx) {
       ${v.body || ''}
     </div>
     <details class="transcript"><summary>Текст от видеото</summary><ol>${v.transcript.map((t) => `<li>${t}</li>`).join('')}</ol></details>
-    ${relatedNav(ctx, d, page, v.related, { label: 'Свързани материали' })}
+    ${relatedNav(ctx, d, page, withQa(d, v), { label: 'Свързани материали' })}
     ${pager(ctx, page, sameFormat[i - 1], sameFormat[i + 1], 'Други видеа', 'video-nav', 'Предишно', 'Следващо', (x) => `video/${x.id}/`, (x) => x.title, true)}
     ${shareBox(ctx, page, v.title, 'btn--ink')}
   </div>
@@ -321,6 +329,11 @@ export function qaPage(ctx, d, q, i) {
 
 // ---------- Ресурси ----------
 const visName = (v) => v.name || v.title;
+// Реалните размери на изображението (за да няма „подскачане“ при зареждане). CSS-ът определя видимия формат.
+function dims(rel) {
+  const m = rel.match(/scenarios\/.*-preview\.webp$/) ? [1200, 600] : rel.match(/posters\/.*-2x\.webp$/) ? [720, 1280] : null;
+  return m ? ` width="${m[0]}" height="${m[1]}"` : '';
+}
 export function resourcesIndex(ctx, d, page) {
   const A = (r) => ctx.asset(page, r);
   const vis = d.visuals.map((v) => `<figure class="card card--visual" id="${v.id}" data-item data-a="visual" data-b="${v.themes.join(' ')}" data-search="${lower(visName(v) + ' ' + stripTags(v.text) + ' ' + themeLabels(d, v.themes))}">
@@ -331,7 +344,7 @@ export function resourcesIndex(ctx, d, page) {
   <span class="card__meta">${themeLabels(d, v.themes)}</span>
   <span class="card__downloads"><a class="card__download" href="${A(`img/visuals/${v.file}.svg`)}" download>SVG (векторен)</a><a class="card__download" href="${A(`img/visuals/png/${v.file}.png`)}" download>PNG</a></span></figcaption>
 </figure>`);
-  const res = (route, kind, themes, search, shot, kicker, title, meta) => `<a class="card card--res" href="${ctx.link(page, route)}" data-item data-a="${kind}" data-b="${themes.join(' ')}" data-search="${lower(search)}">${shot ? `<span class="card__shot"><img src="${A(shot)}" alt="" loading="lazy"></span>` : ''}<span class="card__kicker">${kicker}</span><strong class="card__title">${title}</strong><span class="card__meta">${meta}</span></a>`;
+  const res = (route, kind, themes, search, shot, kicker, title, meta) => `<a class="card card--res" href="${ctx.link(page, route)}" data-item data-a="${kind}" data-b="${themes.join(' ')}" data-search="${lower(search)}">${shot ? `<span class="card__shot"><img src="${A(shot)}" alt=""${ctx.mode === 'production' ? dims(shot) : ''} loading="lazy"></span>` : ''}<span class="card__kicker">${kicker}</span><strong class="card__title">${title}</strong><span class="card__meta">${meta}</span></a>`;
   const sc = d.scenarios.map((s) => res(`situacii/${s.slug}/`, 'scenario', s.themes, `${s.title} ${s.summary} ${themeLabels(d, s.themes)}`, `img/scenarios/${s.id}-preview.webp`, 'Ситуация', s.title, themeLabels(d, s.themes)));
   const vi = d.videos.map((v) => res(`video/${v.id}/`, 'video', v.themes, `${v.title} ${v.description} ${themeLabels(d, v.themes)}`, `${v.poster}-2x.webp`, d.format[v.format].label, v.title, themeLabels(d, v.themes)));
   const qa = d.qa.map((q) => res(`vaprosi-i-otgovori/#q-${q.id}`, 'qa', q.themes, `${q.question} ${stripTags(q.answer)} ${themeLabels(d, q.themes)}`, null, 'Въпрос', q.question, d.topic[q.topic]));
