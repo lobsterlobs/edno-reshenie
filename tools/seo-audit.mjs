@@ -8,7 +8,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST = path.resolve(process.argv[2] || 'dist');
+const cfgOverride = process.argv.includes('--indexing=true');
 const cfg = JSON.parse(fs.readFileSync(path.resolve(DIST, '..', 'site.config.json'), 'utf8'));
+if (cfgOverride) cfg.indexing = true;
 const errors = [], warns = [];
 const E = (f, m) => errors.push(`${f}: ${m}`);
 const Wn = (f, m) => warns.push(`${f}: ${m}`);

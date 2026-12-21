@@ -6,3 +6,7 @@ dist-drafts/
 *.log
 # MASTER видеофайловете не се пазят в хранилището (виж docs/VIDEO.md)
 masters/
+dist-statstest/
+dist-live/
+stats/wrangler.toml
+stats-dev.sqlite

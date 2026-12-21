@@ -1,0 +1,23 @@
+# Cloudflare Worker за статистиката. Копирай като stats/wrangler.toml и попълни database_id.
+# Безплатният план Workers Free е достатъчен за начало (виж docs/STATISTIKA.md за лимитите).
+name = "ednoreshenie-stats"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Адресът на услугата. Ако домейнът ednoreshenie.bg е в Cloudflare - собствен поддомейн:
+# routes = [{ pattern = "stats.ednoreshenie.bg", custom_domain = true }]
+# Иначе работи и на адреса *.workers.dev, който Cloudflare дава.
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://ednoreshenie.bg,https://www.ednoreshenie.bg"
+SITE_URL = "https://ednoreshenie.bg"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ednoreshenie-stats"
+database_id = "ПОПЪЛНИ-СЛЕД-wrangler-d1-create"
+
+# Тайни (не се пишат тук):
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put SESSION_SECRET     (дълъг случаен низ, напр. openssl rand -hex 32)

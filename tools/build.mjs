@@ -25,6 +25,10 @@ const OUT = path.resolve(ROOT, args.out || (mode === 'preview' ? 'dist-preview' 
 
 const readJSON = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const cfg = readJSON('site.config.json');
+// Проверка как ще изглежда официалната версия, без да се променя site.config.json: --indexing=true
+if (args.indexing !== undefined) cfg.indexing = args.indexing === true || args.indexing === 'true';
+// Само за локален тест на статистиката: --stats-test=http://localhost:8788 (броят се посещенията на localhost).
+if (args['stats-test']) cfg.analytics = { ...(cfg.analytics || {}), enabled: true, endpoint: args['stats-test'], domains: ['localhost', '127.0.0.1'] };
 const site = readJSON('content/site.json');
 
 // ---------- помощни функции за адреси ----------
@@ -136,7 +140,14 @@ if (mode === 'production') {
   write(ctx.cfg.assetDir + '/' + ctx.cssFile, prodCss);
   copyDir(path.join(ROOT, 'src/fonts'), path.join(OUT, cfg.assetDir, 'fonts'));
   copyDir(path.join(ROOT, 'public/og'), path.join(OUT, 'og'));
-  if (ctx.statsFiles) for (const [rel, data] of ctx.statsFiles) write(rel, data);
+  if (ctx.statsFiles) {
+    for (const [rel, data] of ctx.statsFiles) write(rel, data);
+    // Заглавия за админ панела на статистиката (адрес -> заглавие; видео -> заглавие). Само публично съдържание.
+    const t = {};
+    for (const p of pages) { const tt = p.meta?.ogTitle || (p.raw && (p.raw.match(/<title>([^<|]+)/) || [])[1]?.trim()); if (tt) t['/' + p.route] = tt; }
+    for (const v of ctx.data.videos) t['video:' + v.id] = v.title;
+    write('stats-titles.json', JSON.stringify(t));
+  }
   write('.nojekyll', '');
 }
 

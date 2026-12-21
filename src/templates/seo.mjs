@@ -237,7 +237,7 @@ export function robots(ctx) {
   const ai = cfg.seo?.aiCrawlers ?? 'allow';
   const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bingbot'];
   const rule = ai === 'allow' ? 'Allow: /' : 'Disallow: /';
-  return `# ${ctx.site.name} - ${cfg.siteUrl}\n# Съдържанието е публично и свободно за цитиране с посочване на източника.\n\nUser-agent: *\nAllow: /\nDisallow: /search-index.json\n\n# Търсачки и AI системи (изрично, за яснота)\n${bots.map((b) => `User-agent: ${b}`).join('\n')}\n${rule}\n\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`;
+  return `# ${ctx.site.name} - ${cfg.siteUrl}\n# Съдържанието е публично и свободно за цитиране с посочване на източника.\n\nUser-agent: *\nAllow: /\nDisallow: /search-index.json\n\n# Търсачки и AI системи (изрично, за яснота)\n${bots.map((b) => `User-agent: ${b}`).join("\n")}\n${rule}${ai === "allow" ? "\nDisallow: /search-index.json" : ""}\n\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`;
 }
 
 // llms.txt (предложен стандарт, llmstxt.org) + llms-full.txt с пълния текст.
