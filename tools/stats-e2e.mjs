@@ -23,6 +23,14 @@ r = await fetch(`${ST}/admin/login`, { method: 'POST', body: new URLSearchParams
 cookie = (r.headers.get('set-cookie') || '').split(';')[0];
 ok('вход с парола -> сесийна бисквитка (HttpOnly, SameSite=Strict)', r.status === 303 && /HttpOnly/.test(r.headers.get('set-cookie')) && /SameSite=Strict/.test(r.headers.get('set-cookie')));
 
+// лимит на грешните пароли: важи само за адреса, който греши
+const tryPw = (ip, password) => fetch(`${ST}/admin/login`, { method: 'POST', headers: { 'CF-Connecting-IP': ip }, body: new URLSearchParams({ password }), redirect: 'manual' });
+for (let i = 0; i < 10; i++) await tryPw('203.0.113.5', 'x');
+ok('след 10 грешни пароли адресът се спира (дори с вярна парола)', (await tryPw('203.0.113.5', 'test')).status === 429);
+ok('екипът от друг адрес влиза нормално', (await tryPw('198.51.100.7', 'test')).status === 303);
+for (let i = 0; i < 10; i++) await tryPw(`2001:db8:0:1::${i + 1}`, 'x');
+ok('IPv6: смяна на адреса в същата мрежа не заобикаля лимита', (await tryPw('2001:db8:0:1:aaaa::9', 'test')).status === 429 && (await tryPw('2001:db8:0:2::1', 'test')).status === 303);
+
 // 1) Автоматизиран браузър (navigator.webdriver = true): не се брои
 const b1 = await chromium.launch(exe);
 const p1 = await b1.newPage();

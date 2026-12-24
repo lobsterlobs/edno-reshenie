@@ -96,15 +96,29 @@ async function sessionOk(req, env) {
   if (!exp || !sig || +exp < Date.now()) return false;
   return eq(sig, await hmac(env.SESSION_SECRET, exp));
 }
+const LOGIN_MAX = 10, LOGIN_WINDOW = 10 * 60 * 1000;
+// IPv6: един потребител разполага с цяла /64 мрежа, затова се брои мрежата.
+function netOf(ip) {
+  if (!ip) return 'unknown';
+  if (!ip.includes(':')) return ip;
+  const [a, b] = ip.split('::');
+  const l = a ? a.split(':') : [], r = b ? b.split(':') : [];
+  const full = b === undefined ? l : [...l, ...Array(Math.max(0, 8 - l.length - r.length)).fill('0'), ...r];
+  return full.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, '')).join(':');
+}
 async function login(req, env, url) {
   if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return new Response('Админ панелът не е настроен (ADMIN_PASSWORD, SESSION_SECRET).', { status: 503 });
-  const bucket = 'fail:' + Math.floor(Date.now() / 600000);
+  // Лимитът е за отделния адрес, за да не може чужд човек да заключи екипа. Самият IP не се записва:
+  // ключът е HMAC, различен за всеки 10-минутен интервал, и старите кодове се изтриват при следващ неуспешен опит.
+  const slot = Math.floor(Date.now() / LOGIN_WINDOW);
+  const bucket = 'fail:' + (await hmac(env.SESSION_SECRET, `login:${slot}:${netOf(req.headers.get('CF-Connecting-IP'))}`)).slice(0, 22);
   const f = await env.DB.prepare('SELECT v FROM meta WHERE k = ?1').bind(bucket).first();
-  if (f && +f.v >= 20) return html(loginPage('Твърде много неуспешни опити. Опитай след 10 минути.'), 429);
+  if (f && +f.v >= LOGIN_MAX) return html(loginPage('Твърде много неуспешни опити от този адрес. Опитай след 10 минути.'), 429);
   const form = await req.formData();
   const ok = eq(await sha(String(form.get('password') || '')), await sha(env.ADMIN_PASSWORD));
   if (!ok) {
     await env.DB.prepare('INSERT INTO meta (k, v, t) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET v = v + 1').bind(bucket, Date.now()).run();
+    await env.DB.prepare("DELETE FROM meta WHERE k LIKE 'fail:%' AND t < ?1").bind(Date.now() - 3600 * 1000).run();
     return html(loginPage('Грешна парола.'), 401);
   }
   const exp = String(Date.now() + 8 * 3600 * 1000);

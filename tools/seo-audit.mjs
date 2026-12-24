@@ -3,7 +3,7 @@
 //   node tools/seo-audit.mjs [папка]        отчет; изход с код 1 при грешки
 // Проверява всяка HTML страница: заглавие, описание, canonical, robots, H1 и реда на заглавията,
 // Open Graph (и дали изображението съществува), атрибути на изображенията, JSON-LD (валиден JSON,
-// задължителни полета за VideoObject/QAPage), и sitemap.xml срещу реалните страници.
+// задължителни полета за VideoObject/Article), CSP, <main> и връзка към съдържанието,, и sitemap.xml срещу реалните страници.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -69,6 +69,11 @@ for (const f of pages) {
   const mainPart = h.split('<footer')[0];
   const hm = [...mainPart.matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);
   for (let i = 1; i < hm.length; i++) if (hm[i] > hm[i - 1] + 1) { Wn(rel, `пропуснато ниво на заглавие: H${hm[i - 1]} -> H${hm[i]}`); break; }
+  // сигурност и достъпност: важи и за самостоятелните страници
+  if (cfg.csp && !h.includes('http-equiv="Content-Security-Policy"')) E(rel, 'няма Content-Security-Policy');
+  if ((h.match(/<main\b/g) || []).length !== 1) E(rel, 'трябва да има точно един <main>');
+  const skip = (h.match(/class="skip-link" href="#([^"]+)"/) || [])[1];
+  if (!skip || !h.includes(`id="${skip}"`)) E(rel, 'няма работеща връзка „Към съдържанието“');
   // Open Graph
   for (const k of ['og:title', 'og:description', 'og:url', 'og:image', 'og:type']) if (!meta(h, 'property', k)) E(rel, `няма ${k}`);
   const ogi = meta(h, 'property', 'og:image');
@@ -86,7 +91,8 @@ for (const f of pages) {
       const ty = [].concat(node['@type']).join(',');
       stats.ld[ty] = (stats.ld[ty] || 0) + 1;
       if (ty === 'VideoObject') for (const k of ['name', 'description', 'thumbnailUrl', 'uploadDate']) if (!node[k]) E(rel, `VideoObject без ${k}`);
-      if (ty === 'QAPage' && !node.mainEntity?.acceptedAnswer?.text) E(rel, 'QAPage без отговор');
+      if (ty === 'QAPage') E(rel, 'QAPage е само за страници, където посетителите добавят отговори (Google)');
+      if (/^Article/.test(ty) && !node.headline) E(rel, 'Article без headline');
     }
   }
 }

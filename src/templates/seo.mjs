@@ -114,7 +114,7 @@ export function enrichLd(ctx, page) {
       width: v.width, height: v.height, audience: audience(ctx), about: themesAbout(ctx, v.themes),
       isPartOf: { '@type': 'CreativeWorkSeries', name: d.format[v.format].label, url: `${U}/video/` },
       author: v.expert ? { '@type': 'Person', name: v.expert.name, jobTitle: v.expert.role } : undefined,
-      subjectOf: q ? { '@type': 'QAPage', url: `${U}/vaprosi-i-otgovori/${q.id}/` } : undefined,
+      subjectOf: q ? { '@type': 'Article', '@id': `${U}/vaprosi-i-otgovori/${q.id}/#article`, url: `${U}/vaprosi-i-otgovori/${q.id}/` } : undefined,
       citation: v.sources ? v.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) : undefined,
     }) : x));
   }
@@ -123,17 +123,12 @@ export function enrichLd(ctx, page) {
     const v = q.video && d.by.video[q.video];
     const url = `${U}/vaprosi-i-otgovori/${q.id}/`;
     const cites = [...(q.sources || []).map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })), ...citationsFromHtml(q.sourcesHtml || '')];
+    // Article, а не QAPage: Google допуска QAPage само когато посетителите могат да добавят отговори.
     add({
-      '@type': 'QAPage', '@id': `${url}#page`, url, name: q.question, inLanguage: 'bg', isPartOf: siteRef(ctx), audience: audience(ctx),
-      dateModified: q.updated, about: themesAbout(ctx, q.themes),
-      mainEntity: {
-        '@type': 'Question', name: q.question, text: q.question, answerCount: 1, dateModified: q.updated, inLanguage: 'bg',
-        acceptedAnswer: {
-          '@type': 'Answer', text: stripTags(q.answer), url, author: v?.expert ? { '@type': 'Person', name: v.expert.name, jobTitle: v.expert.role } : orgRef(ctx),
-          dateModified: q.updated, citation: cites,
-          video: v ? { '@type': 'VideoObject', '@id': `${U}/video/${v.id}/#video`, name: v.title, url: `${U}/video/${v.id}/` } : undefined,
-        },
-      },
+      '@type': 'Article', '@id': `${url}#article`, url, mainEntityOfPage: url, headline: q.question, articleBody: stripTags(q.answer), inLanguage: 'bg',
+      isPartOf: siteRef(ctx), audience: audience(ctx), dateModified: q.updated, about: themesAbout(ctx, q.themes), image: `${U}/og/vaprosi-i-otgovori-${q.id}.jpg`,
+      author: v?.expert ? { '@type': 'Person', name: v.expert.name, jobTitle: v.expert.role } : orgRef(ctx), citation: cites,
+      video: v ? { '@type': 'VideoObject', '@id': `${U}/video/${v.id}/#video`, name: v.title, url: `${U}/video/${v.id}/` } : undefined,
       publisher: orgRef(ctx),
     });
     if (v) {

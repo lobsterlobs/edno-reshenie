@@ -64,7 +64,7 @@ function script(name) {
 const ctx = { cfg, site, mode, css, link, asset, script, prefix, prefixOf, root: ROOT, readJSON, drafts: !!args.drafts };
 
 // Production: CSS като отделен файл с хеш в името; шрифтовете - отделни woff2 (кеш за целия сайт).
-let prodCss = null;
+let prodCss = null, fontByHash = {};
 if (mode === 'production') {
   prodCss = cssSrc.replace(/url\("\.\.\/fonts\/([a-z0-9-]+\.woff2)"\)/g, (_, f) => `url("../fonts/${f}")`);
   const h = crypto.createHash('sha256').update(prodCss).digest('hex').slice(0, 10);
@@ -78,6 +78,7 @@ if (mode === 'production') {
     cfg.csp = cfg.csp.replace("connect-src 'self'", `connect-src 'self' ${origin}`);
   }
   statsSetup(ctx);
+  fontByHash = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'src/fonts')).map((f) => [crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'src/fonts', f))).digest('hex'), f]));
   ctx.enrich = (page) => enrichLd(ctx, { ...page, ld: [] });
 }
 
@@ -118,7 +119,36 @@ function rawHeadSeo(page, html) {
   const lds = (m.ld || []).concat(ctx.enrich ? ctx.enrich(page) : []);
   const block = robotsTag + m.tags.join('\n') + '\n' + lds.map((l) => `<script type="application/ld+json">${JSON.stringify(l)}</script>`).join('\n') + '\n'
     + (ctx.statsTag ? ctx.statsTag(page) + '\n' : '');
-  return html.replace(/<\/head>/, block + '</head>');
+  return standaloneBase(page, html.replace(/<\/head>/, () => block + '</head>'));
+}
+
+// Общата основа, която останалите страници получават от шаблона: CSP, икона, общи кеширани шрифтове,
+// връзка „Към съдържанието“, <main> и по-голяма зона за докосване на горните връзки (без видима промяна).
+function standaloneBase(page, html) {
+  const must = (ok, what) => { if (!ok) throw new Error(`${page.route}: ${what}`); };
+  // шрифтове: вградените копия са същите файлове като в src/fonts
+  html = html.replace(/url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\)/g, (all, b64) => {
+    const f = fontByHash[crypto.createHash('sha256').update(Buffer.from(b64, 'base64')).digest('hex')];
+    return f ? `url("${ctx.asset(page, 'fonts/' + f)}")` : all;
+  });
+  // основно съдържание
+  let id = (html.match(/<main\b[^>]*\bid="([^"]+)"/) || [])[1];
+  if (!id) {
+    must(!/<main\b/.test(html), '<main> без id');
+    const open = '<div class="app">', close = /<\/div>(\s*<script\b(?:(?!<script\b)[\s\S])*<\/body>)/;
+    must(html.split(open).length === 2 && close.test(html), 'не е намерен контейнерът .app');
+    html = html.replace(open, '<main class="app" id="main">').replace(close, (_, tail) => '</main>' + tail);
+    id = 'main';
+  }
+  const head = (cfg.csp ? `<meta http-equiv="Content-Security-Policy" content="${cfg.csp.replace(/"/g, '&quot;')}">\n` : '')
+    + ctx.fontPreload.map((f) => `<link rel="preload" href="${ctx.asset(page, 'fonts/' + f)}" as="font" type="font/woff2" crossorigin>\n`).join('')
+    + `<link rel="icon" href="${ctx.asset(page, 'img/favicon.svg')}" type="image/svg+xml">\n`;
+  const css = '<style>.skip-link{position:absolute;left:8px;top:-100px;z-index:100;background:#12172B;color:#fff;padding:12px 16px;border-radius:8px;font:700 16px/1.2 system-ui,sans-serif}.skip-link:focus{top:8px}'
+    + '.demo-bar a{position:relative}.demo-bar a::after{content:"";position:absolute;inset:-12px -8px}</style>\n';
+  must(html.includes('<meta charset="utf-8">') && html.includes('<body>'), 'неочаквана структура');
+  return html.replace('<meta charset="utf-8">', () => '<meta charset="utf-8">\n' + head)
+    .replace('</head>', () => css + '</head>')
+    .replace('<body>', () => `<body><a class="skip-link" href="#${id}">Към съдържанието</a>`);
 }
 let count = 0;
 for (const page of pages) {
