@@ -74,6 +74,37 @@ const dev = j.dims.filter((x) => x.metric === 'visit' && x.dim === 'device').map
 ok('мобилно устройство се отчита като телефон', dev.includes('mobile:1'), dev.join(','));
 ok('кампания utm_source=instagram', j.dims.some((x) => x.dim === 'source' && x.val === 'utm:instagram'));
 
+// 3б) Интерактивни ситуации и преминаване между материали
+const play = async (slug, last) => {
+  const sp = await ctx.newPage(); sp.on('pageerror', (e) => errors.push(String(e)));
+  await sp.goto(`${SITE}/situacii/${slug}/`); await wait(500);
+  for (let i = 0; i < 90; i++) {
+    const end = await sp.evaluate(() => document.querySelector('#dots,#steps')?.lastElementChild.classList.contains('now'));
+    if (end || (last && i >= last)) break;
+    await sp.evaluate(() => { const v = (x) => x.getBoundingClientRect().height; window.__n ||= {}; const day = [...document.querySelectorAll('.d.ev:not(.open)')].filter(v);
+      const a = [...document.querySelectorAll('main button:not([disabled])')].filter((x) => v(x) && !['calm', 'tCalm', 'tTimer', 'restart'].includes(x.id) && !x.matches('.d.ev') && !/Отначало|Друг избор|Опитай друг/.test(x.textContent));
+      const x = a.sort((m, n) => (__n[m.textContent] || 0) - (__n[n.textContent] || 0))[0] || day[0]; if (x) { __n[x.textContent] = (__n[x.textContent] || 0) + 1; x.click(); } });
+    await wait(250);
+  }
+  await wait(300); return sp;
+};
+await (await play('s03-vsichki-piyat')).close();
+let sp = await play('s08-smesvane', 1);
+await sp.close();
+({ t, j } = await totals());
+const sit = (m) => Object.fromEntries(j.dims.filter((x) => x.metric === m && x.dim === 'situation').map((x) => [x.val.slice(0, 3), x.n]));
+ok('ситуация, изиграна докрай: 1 започната, 1 завършена', sit('sstart').s03 === 1 && sit('sdone').s03 === 1, JSON.stringify([sit('sstart'), sit('sdone')]));
+ok('ситуация, прекъсната след първата стъпка: започната, но не завършена', sit('sstart').s08 === 1 && !sit('sdone').s08);
+const s1 = await ctx.newPage();
+const s1url = (await (await fetch(SITE + '/sitemap.xml')).text()).match(/\/situacii\/(s01[^/]*)\//)[1];
+await s1.goto(`${SITE}/situacii/${s1url}/`); await wait(500);
+await s1.evaluate(() => { const el = document.querySelector('[data-stage]').parentElement; for (const s of ['choice', 'better', 'better']) el.dispatchEvent(new CustomEvent('scenario:stage', { detail: { stage: s } })); });
+await Promise.all([s1.waitForNavigation(), s1.evaluate(() => { const a = document.createElement('a'); a.href = '../../narachnik/sotsialen-natisk/'; document.body.append(a); a.click(); })]); await wait(600);
+({ t, j } = await totals());
+ok('ситуация 1 се отчита по същия начин', sit('sstart').s01 === 1 && sit('sdone').s01 === 1);
+ok('преминаване ситуация > наръчник', t.next === 1 && sit('next').s01 === 1 && j.dims.some((x) => x.dim === 'flow' && x.val === 'situacii>narachnik'), JSON.stringify(j.dims.filter((x) => x.metric === 'next')));
+await s1.close();
+
 // 4) Изключване на браузъра на екипа
 await mp.goto(SITE + '/?er-stats=off'); await wait(600);
 await mp.goto(SITE + '/kontakti/'); await wait(600);
@@ -108,7 +139,7 @@ await ap.fill('input[name=password]', 'test'); await ap.click('button[type=submi
 await ap.waitForSelector('.kpi b'); await wait(800);
 await ap.click('[data-preset=all]'); await wait(1000);
 const kpi = await ap.$$eval('.kpi', (els) => els.map((e) => e.textContent.trim()));
-ok('таблото показва показателите', kpi.length === 6, kpi.join(' | '));
+ok('таблото показва показателите', kpi.length === 9, kpi.join(' | '));
 await ap.screenshot({ path: '/tmp/admin.png', fullPage: true });
 const raw = Buffer.from(await (await fetch(`${ST}/admin/export?kind=daily&from=2000-01-01`, { headers: { cookie } })).arrayBuffer());
 const csv = raw.toString('utf8');

@@ -3,6 +3,7 @@
  * и не събира цифрови отпечатъци. Изпраща само обобщаеми събития:
  *   pv  - разглеждане на страница (адрес, дали е начало на посещение, домейн на източника, вид устройство)
  *   en  - ангажирано разглеждане (поне 30 s видима страница или превъртане до края)
+ *   ss  - започната интерактивна ситуация;  sc - стигнат последният ѝ етап
  *   vs  - стартирано видео;  vc - видео, изгледано поне 90%
  * Работи само на домейните от data-domains (работната версия и тестовете не се броят).
  * Изключване на собствения браузър (за екипа): отвори сайта с ?er-stats=off (включване: ?er-stats=on).
@@ -57,14 +58,14 @@
 
   function start() {
     // Начало на посещение = дошъл отвън (търсачка, социална мрежа, директно), а не от друга страница на сайта.
-    var ref = '', entry = 1;
-    try { if (document.referrer) ref = new URL(document.referrer).hostname; } catch (e) {}
+    var ref = '', from = '', entry = 1;
+    try { if (document.referrer) { var ru = new URL(document.referrer); ref = ru.hostname; if (ref === host) from = ru.pathname.replace(/index\.html$/, ''); } } catch (e) {}
     if (ref === host) entry = 0;
     var nt = navType();
-    if (nt === 'reload' || nt === 'back_forward') entry = 0;
+    if (nt === 'reload' || nt === 'back_forward') { entry = 0; from = ''; }
     var src = '';
     try { var u = new URLSearchParams(location.search); src = u.get('utm_source') || u.get('ref') || ''; } catch (e) {}
-    send({ t: 'pv', e: entry, r: entry ? ref : '', s: entry ? src.slice(0, 40) : '', d: device() });
+    send({ t: 'pv', e: entry, r: entry ? ref : '', s: entry ? src.slice(0, 40) : '', f: from === path ? '' : from, d: device() });
 
     // Ангажираност: 30 s видимо време или превъртане до края на страницата.
     var shown = 0, last = Date.now(), done = false;
@@ -81,6 +82,8 @@
       var h = document.documentElement;
       if (h.scrollHeight > h.clientHeight * 1.5 && h.scrollTop + h.clientHeight >= h.scrollHeight - 40 && shown > 8000) engaged();
     }, { passive: true });
+
+    situation();
 
     // Видео: събитията на <video> не се разпространяват нагоре, затова се слушат във фазата на прихващане.
     if (!window.WeakSet) return;
@@ -102,6 +105,30 @@
     }
     document.addEventListener('timeupdate', maybeDone, true);
     document.addEventListener('ended', maybeDone, true);
+  }
+
+  // Интерактивни ситуации: по едно „започната“ и „завършена“ на отваряне. Чете се само на кой етап е историята;
+  // кой избор е направен НЕ се изпраща.
+  function situation() {
+    if (!/^\/situacii\/[a-z0-9-]+\/$/.test(path)) return;
+    var began = false, ended = false;
+    function begin() { if (!began) { began = true; send({ t: 'ss', d: device() }); } }
+    function finish() { if (!ended) { begin(); ended = true; send({ t: 'sc' }); } }
+    var steps = document.querySelector('#dots, #steps');
+    if (steps && steps.children.length) {              // ситуации 2-10: точките за етапите
+      document.addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('main button');
+        if (b && ['calm', 'tCalm', 'tTimer', 'restart'].indexOf(b.id) === -1) begin();
+      }, true);
+      new MutationObserver(function () {
+        if (steps.lastElementChild && steps.lastElementChild.classList.contains('now')) finish();
+      }).observe(steps, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    }
+    document.addEventListener('scenario:stage', function (ev) {   // ситуация 1
+      var s = ev.detail && ev.detail.stage;
+      if (s && s !== 'situation') begin();
+      if (s === 'better') finish();
+    }, true);
   }
 
   if (document.prerendering) document.addEventListener('prerenderingchange', start, { once: true });

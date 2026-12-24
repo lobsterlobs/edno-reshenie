@@ -50,6 +50,8 @@ export function adminPage({ siteUrl }) {
 <p class="note" id="reachtext"></p></section>
 <div class="grid2">
   <section class="card"><h2>Най-посещавани материали</h2><div class="wrapx" id="pages"></div></section>
+  <section class="card"><h2>Интерактивни ситуации</h2><div class="wrapx" id="situations"></div></section>
+  <section class="card"><h2>Преминаване между материалите</h2><div class="wrapx" id="flow"></div></section>
   <section class="card"><h2>Видео: стартирания и гледания докрай</h2><div class="wrapx" id="videos"></div></section>
   <section class="card"><h2>Източници на трафика</h2><div class="wrapx" id="sources"></div></section>
   <section class="card"><h2>Устройства</h2><div class="wrapx" id="devices"></div><h2 style="margin-top:18px">Входни страници</h2><div class="wrapx" id="landing"></div></section>
@@ -93,7 +95,7 @@ const title=(p)=>titles[p]?esc(titles[p])+'<br><small>'+esc(p)+'</small>':esc(p)
 function render(d){
  const tot={};for(const r of d.daily)tot[r.metric]=(tot[r.metric]||0)+r.n;
  if(d.from==='2000-01-01'&&d.firstDay)$('#from').value=d.firstDay;
- const K=[['visit','Посещения','main'],['pv','Разглеждания на страници'],['engaged','Ангажирани разглеждания'],['vstart','Стартирани видеа'],['vdone','Видеа, гледани докрай'],['filtered','Филтриран автоматичен трафик']];
+ const K=[['visit','Посещения','main'],['pv','Разглеждания на страници'],['engaged','Ангажирани разглеждания'],['sstart','Започнати ситуации'],['sdone','Завършени ситуации'],['next','Преминавания към друг материал'],['vstart','Стартирани видеа'],['vdone','Видеа, гледани докрай'],['filtered','Филтриран автоматичен трафик']];
  $('#kpis').innerHTML=K.map(([m,l,c])=>'<div class="kpi '+(c||'')+'"><span>'+l+'</span><b>'+fmt(tot[m])+'</b></div>').join('');
  // време
  const g=$('#gran').value,B={};for(const r of d.daily){const k=bucket(r.day,g);(B[k]||={})[r.metric]=((B[k]||{})[r.metric]||0)+r.n;}
@@ -107,11 +109,15 @@ function render(d){
   if(keys.length<=16||i%Math.ceil(keys.length/12)===0)svg+='<text x="'+x+'" y="'+(H+16)+'">'+esc(k.replace('седм. от ','').slice(g==='month'?0:5))+'</text>';});
  svg+='<line x1="28" x2="'+W+'" y1="'+H+'" y2="'+H+'" stroke="#D9DFEA"/><text x="0" y="10">'+fmt(max)+'</text></svg>';
  $('#chart').innerHTML=keys.length?svg:'<p class="empty">Няма данни за периода.</p>';
- $('#ttable').innerHTML=keys.length?table(['Период','Посещения','Разглеждания','Ангажирани','Стартирани видеа','Видеа докрай'],keys.map(k=>[esc(k),fmt(B[k].visit),fmt(B[k].pv),fmt(B[k].engaged),fmt(B[k].vstart),fmt(B[k].vdone)])):'';
+ $('#ttable').innerHTML=keys.length?table(['Период','Посещения','Разглеждания','Ангажирани','Започнати ситуации','Завършени ситуации','Стартирани видеа','Видеа докрай'],keys.map(k=>[esc(k),fmt(B[k].visit),fmt(B[k].pv),fmt(B[k].engaged),fmt(B[k].sstart),fmt(B[k].sdone),fmt(B[k].vstart),fmt(B[k].vdone)])):'';
  // разрези
  const by=(m,dim)=>d.dims.filter(r=>r.metric===m&&r.dim===dim);
  const eng=Object.fromEntries(by('engaged','path').map(r=>[r.val,r.n]));
  $('#pages').innerHTML=table(['Страница','Разглеждания','Ангажирани','Дял'],by('pv','path').slice(0,40).map(r=>[title(r.val),fmt(r.n),fmt(eng[r.val]),pct(eng[r.val]||0,r.n)]));
+ const sd=Object.fromEntries(by('sdone','situation').map(r=>[r.val,r.n])),sn=Object.fromEntries(by('next','situation').map(r=>[r.val,r.n]));
+ $('#situations').innerHTML=table(['Ситуация','Започнати','Завършени','Дял','Към друг'],by('sstart','situation').map(r=>[title('/situacii/'+r.val+'/'),fmt(r.n),fmt(sd[r.val]),pct(sd[r.val]||0,r.n),fmt(sn[r.val])]));
+ const SEC={'situacii':'Ситуация','vaprosi-i-otgovori':'Въпрос','video':'Видео','narachnik':'Наръчник','resursi':'Визуализация','pomogni-na-priyatel':'Помогни на приятел'};
+ $('#flow').innerHTML=table(['От > към','Пъти'],by('next','flow').map(r=>[r.val.split('>').map(x=>SEC[x]||esc(x)).join(' > '),fmt(r.n)]));
  const done=Object.fromEntries(by('vdone','video').map(r=>[r.val,r.n]));
  $('#videos').innerHTML=table(['Видео','Стартирания','Докрай (90%+)','Дял'],by('vstart','video').map(r=>[titles['video:'+r.val]?esc(titles['video:'+r.val]):esc(r.val),fmt(r.n),fmt(done[r.val]),pct(done[r.val]||0,r.n)]));
  const G={};for(const r of by('visit','source')){const k=group(r.val);(G[k]||=[0,[]]);G[k][0]+=r.n;G[k][1].push(r);}

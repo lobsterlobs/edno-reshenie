@@ -1,6 +1,6 @@
 // ЕДНО РЕШЕНИЕ - услуга за статистика без бисквитки (Cloudflare Worker + D1).
 //
-//   POST /e              събитие от сайта (pv, en, vs, vc) -> +1 в дневните броячи
+//   POST /e              събитие от сайта (pv, en, ss, sc, vs, vc) -> +1 в дневните броячи
 //   GET  /public         общ брой посещения (за брояча във футъра)
 //   GET  /admin          защитен панел (парола -> сесийна бисквитка само за администратора)
 //   GET  /admin/api      обобщени данни за период (JSON)
@@ -45,6 +45,14 @@ function ratelimited(ip) {
   return r.n > RATE_MAX;
 }
 
+// Конкретен материал (не списък): ситуация, въпрос, видео, раздел от наръчника, визуализация, страниците за помощ.
+const SECTIONS = ['situacii', 'vaprosi-i-otgovori', 'video', 'narachnik', 'resursi'];
+function material(path) {
+  const s = path.split('/').filter(Boolean);
+  if (s[0] === 'pomogni-na-priyatel') return s[0];
+  return SECTIONS.includes(s[0]) && s.length === 2 ? s[0] : '';
+}
+
 async function collect(req, env) {
   const day = sofiaDay();
   const ua = req.headers.get('User-Agent') || '';
@@ -64,7 +72,23 @@ async function collect(req, env) {
     case 'pv':
       L.push(['pv', '', ''], ['pv', 'path', p], ['pv', 'device', dev]);
       if (e.e === 1) L.push(['visit', '', ''], ['visit', 'source', normSource(e.r, e.s)], ['visit', 'device', dev], ['visit', 'landing', p]);
+      // преминаване между материали: раздел > раздел, а от ситуация - и коя е тя
+      if (e.e !== 1 && typeof e.f === 'string' && PATH_RE.test(e.f)) {
+        const a = material(e.f), b = material(p);
+        if (a && b && e.f !== p) {
+          L.push(['next', '', ''], ['next', 'flow', `${a}>${b}`]);
+          if (a === 'situacii') L.push(['next', 'situation', e.f.split('/')[2]]);
+        }
+      }
       break;
+    case 'ss': case 'sc': {
+      const m = p.match(/^\/situacii\/([a-z0-9-]{1,80})\/$/);
+      if (!m) return filtered('invalid');
+      const k = e.t === 'ss' ? 'sstart' : 'sdone';
+      L.push([k, '', ''], [k, 'situation', m[1]]);
+      if (e.t === 'ss') L.push([k, 'device', dev]);
+      break;
+    }
     case 'en': L.push(['engaged', '', ''], ['engaged', 'path', p]); break;
     case 'vs': if (!ID_RE.test(e.v || '')) return filtered('invalid'); L.push(['vstart', '', ''], ['vstart', 'video', e.v], ['vstart', 'device', dev]); break;
     case 'vc': if (!ID_RE.test(e.v || '')) return filtered('invalid'); L.push(['vdone', '', ''], ['vdone', 'video', e.v]); break;
@@ -143,7 +167,7 @@ async function data(env, from, to) {
   const first = await env.DB.prepare("SELECT MIN(day) AS d FROM counts WHERE metric = 'visit'").first();
   return { from, to, firstDay: first?.d || null, daily: daily.results, dims: dims.results };
 }
-const METRICS = [['visit', 'Посещения'], ['pv', 'Разглеждания на страници'], ['engaged', 'Ангажирани разглеждания'], ['vstart', 'Стартирани видеа'], ['vdone', 'Изгледани видеа (90%+)'], ['filtered', 'Филтриран автоматичен трафик']];
+const METRICS = [['visit', 'Посещения'], ['pv', 'Разглеждания на страници'], ['engaged', 'Ангажирани разглеждания'], ['sstart', 'Започнати ситуации'], ['sdone', 'Завършени ситуации'], ['next', 'Преминавания към друг материал'], ['vstart', 'Стартирани видеа'], ['vdone', 'Изгледани видеа (90%+)'], ['filtered', 'Филтриран автоматичен трафик']];
 function csv(rows) {
   const q = (v) => { const s = String(v ?? ''); return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   return '\ufeff' + rows.map((r) => r.map(q).join(';')).join('\r\n') + '\r\n';
