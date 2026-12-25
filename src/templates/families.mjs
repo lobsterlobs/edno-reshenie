@@ -124,6 +124,22 @@ export function situationsIndex(ctx, d, page) {
 function posterImg(ctx, page, v, w, h) {
   return `<img src="${ctx.asset(page, v.poster + '.webp')}" srcset="${ctx.asset(page, v.poster + '.webp')} 1x, ${ctx.asset(page, v.poster + '-2x.webp')} 2x" alt="" width="${w}" height="${h}" loading="lazy">`;
 }
+// Картите на видео-отговорите под текстовите въпроси.
+export function qaVideos(ctx, d, page) {
+  const list = d.videos.filter((v) => v.format === 'qa');
+  if (!list.length) return '';
+  return `<section class="band" id="video-otgovori">
+  <div class="wrap">
+    <h2>Видео-отговори</h2>
+    <div class="grid grid--videos">${list.map((v) => `<a class="card card--video ${v.height > v.width ? 'card--short' : 'card--wide'}" href="${ctx.link(page, `video/${v.id}/`)}">
+  <span class="card__poster">${posterImg(ctx, page, v, v.width > v.height ? 640 : 360, v.width > v.height ? 360 : 640)}</span>
+  <span class="card__kicker">${v.kicker}</span>
+  <strong class="card__title">${v.title}</strong>
+  <span class="card__meta">Със субтитри</span>
+</a>`).join('\n')}</div>
+  </div>
+</section>`;
+}
 export function videoIndex(ctx, d, page) {
   const used = d.taxonomy.videoFormats.filter((f) => d.videos.some((v) => v.format === f.id));
   const cards = d.videos.map((v) => {
@@ -202,7 +218,9 @@ export function videoPage(ctx, d, v, idx) {
   const total = d.videos.filter((x) => x.format === v.format).length;
   const sameFormat = d.videos.filter((x) => x.format === v.format);
   const i = sameFormat.indexOf(v);
-  const meta = v.format === 'short'
+  const meta = v.format === 'qa'
+    ? `${v.kicker} <span aria-hidden="true">/</span> със субтитри`
+    : v.format === 'short'
     ? `Видео ${v.n} от ${total} <span aria-hidden="true">/</span> със субтитри`
     : `${d.format[v.format].label}, ${v.n} от ${total} <span aria-hidden="true">/</span> със субтитри`;
   const expert = v.expert ? `<p class="video-page__expert">${v.expert.name}${v.expert.role ? ', ' + v.expert.role : ''}</p>` : '';
@@ -282,6 +300,7 @@ export function qaIndex(ctx, d, page) {
     <p class="empty" data-filter-empty hidden>Няма въпроси, които отговарят на търсенето. <button type="button" class="link-button" data-filter-reset>Изчисти филтрите</button></p>
   </div>
 </section>
+${qaVideos(ctx, d, page)}
 
 </main>
 `;

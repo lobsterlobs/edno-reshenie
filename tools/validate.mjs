@@ -45,7 +45,7 @@ for (const v of videos) {
     if (mb > 95) E(`${w}: файлът е ${mb.toFixed(0)} MB - GitHub не приема файлове над 100 MB`);
     else if (mb > 45) W(`${w}: файлът е ${mb.toFixed(0)} MB - над 50 MB GitHub предупреждава; помисли за външен хостинг`);
   }
-  if (v.format === 'qa') { if (!v.qa || !ids.qa.has(v.qa)) E(`${w}: видео-отговорът трябва да сочи съществуващ въпрос (поле "qa")`); if (!v.expert || !v.expert.name) W(`${w}: няма посочен експерт`); }
+  if (v.format === 'qa') { if (v.qa && !ids.qa.has(v.qa)) E(`${w}: видео-отговорът трябва да сочи съществуващ въпрос (поле "qa")`); if (!v.expert || !v.expert.name) W(`${w}: няма посочен експерт`); }
   if (/^\d{4}-\d{2}-\d{2}$/.test(v.uploadDate || '') === false) E(`${w}: uploadDate трябва да е ГГГГ-ММ-ДД`);
   if (!/^PT(\d+H)?(\d+M)?(\d+S)?$/.test(v.duration || '')) E(`${w}: duration трябва да е във вид PT1M30S`);
 }
