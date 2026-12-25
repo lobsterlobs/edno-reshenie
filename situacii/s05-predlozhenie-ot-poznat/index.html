@@ -13,9 +13,9 @@
 
 /* Оформление: карта на фестивала. Горе картата с отметки (ти, приятелите, познатият), под нея лента с часовете на нощта и текущия момент. Изборът мести хората по картата и пренаписва остатъка от нощта. */
 :root{
-  --field:#2E6B4F; --field-2:#285E46; --path:#E9E2CF; --stage:#171A2A; --roof:#F2542D; --water:#5FA8C9;
+  --field:#123A34; --path:#E9E2CF; --stage:#171A2A; --roof:#F2542D; --water:#5FA8C9;
   --sheet:#FFFFFF; --ink:#141726; --muted:#5D6278; --line:#DDE1EA; --night:#151A2E;
-  --me:#3D4BA8; --friends:#1F7A5A; --stranger:#B8340F; --med:#0E8C8C;
+  --me:#C93A14; --friends:#1F7A5A; --stranger:#4A5170; --med:#0E8C8C;
   --risk:#B8340F; --risk-soft:#FFE3DA; --calm:#1F7A5A; --calm-soft:#DCF1E7; --amber:#8A5A00; --amber-soft:#FBEFD2;
   --f-serif:'ER Serif','Source Serif 4',Georgia,serif; --f-sans:'ER Sans','Source Sans 3',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   color-scheme:light;
@@ -47,16 +47,13 @@ h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
 .tg{border:1.5px solid #3A4266;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 .tg[aria-pressed="true"]{background:#fff;color:var(--ink)}
 .map{position:relative;min-height:0;background:var(--field);overflow:hidden}
-.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pin{transition:transform 1.1s cubic-bezier(.4,.1,.2,1)}
-.pin-label{font:800 11px var(--f-sans);letter-spacing:.03em}
-.dist{transition:opacity .5s}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .legend2{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
 .legend2 span{display:flex;align-items:center;gap:6px}
 .legend2 i{min-width:20px;padding:0 3px;width:auto;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
 .legend2 i{transform:none;border-radius:6px}
 .legend2 .d{margin-left:auto;color:var(--muted)}
-.legend2 .pk{color:var(--stranger);font-weight:700}
+.legend2 .pk{color:var(--risk);font-weight:700}
 .hours{display:flex;gap:6px;overflow:hidden;padding:8px 12px;background:var(--night)}
 .hours span{flex:1;text-align:center;font-size:12px;font-weight:700;color:#7D86A8;border-bottom:3px solid #2F3655;padding-bottom:4px;font-variant-numeric:tabular-nums}
 .hours span.done{color:#C9CEE2;border-color:#C9CEE2}
@@ -77,14 +74,14 @@ h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
 .opts{display:grid;gap:8px}
 .opt{display:grid;grid-template-columns:30px 1fr;gap:4px 10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--sheet);border-radius:14px;padding:10px 12px;cursor:pointer;transition:border-color .2s}
 .opt:hover{border-color:var(--me)}
-.opt b{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:#E3E7F8;color:var(--me);display:grid;place-items:center}
+.opt b{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:#FDE6DF;color:#A82E0E;display:grid;place-items:center}
 .opt span{font-weight:700}.opt small{color:var(--muted);font-size:13px}
 .opt.seen{opacity:.55}
 .pill{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
 .pill.risk{background:var(--risk-soft);color:var(--risk)}.pill.protective{background:var(--calm-soft);color:var(--calm)}.pill.mixed{background:var(--amber-soft);color:var(--amber)}
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .facts li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
-.facts li b{width:26px;height:26px;border-radius:8px;background:#E3E7F8;color:var(--me);display:grid;place-items:center;font-size:12px}
+.facts li b{width:26px;height:26px;border-radius:8px;background:#FDE6DF;color:#A82E0E;display:grid;place-items:center;font-size:12px}
 .rf{font-size:10px;font-weight:800;opacity:.6;margin-left:2px}
 .srcd summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
 .srcd summary::-webkit-details-marker{display:none}
@@ -136,21 +133,7 @@ ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
   <section class="phone" aria-label="Ситуация 5: Предложение от познат">
     <div class="top"><span class="band">ФЕСТИВАЛ</span><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="tg" id="tCalm" type="button" aria-pressed="false">Без движение</button></div>
     <div class="map" id="map">
-      <svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mapd"><desc id="mapd"></desc>
-        <rect width="360" height="300" fill="var(--field)"/>
-        <g fill="var(--field-2)"><path d="M0 0h70v300H0z" opacity=".5"/><path d="M300 0h60v300h-60z" opacity=".5"/></g>
-        <g stroke="var(--path)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
-          <path d="M40 270 C120 250 150 210 180 170 S260 90 320 60"/><path d="M180 170 L90 110"/><path d="M180 170 L290 220"/>
-        </g>
-        <path d="M14 30 q24 -14 48 0 q-10 26 -48 0z" fill="var(--water)" opacity=".7"/>
-        <g><rect x="232" y="16" width="110" height="52" rx="6" fill="var(--stage)"/><path d="M232 16h110l-10 -10h-90z" fill="var(--roof)"/><text x="287" y="48" text-anchor="middle" font-family="var(--f-sans)" font-size="12" font-weight="800" fill="#fff">ГОЛЯМА СЦЕНА</text></g>
-        <g><rect x="40" y="84" width="70" height="34" rx="5" fill="#E9E2CF"/><text x="75" y="105" text-anchor="middle" font-size="10" font-weight="800" fill="#3B3F55" font-family="var(--f-sans)">ХРАНА</text></g>
-        <g id="medg"><rect x="262" y="206" width="78" height="40" rx="5" fill="#fff" stroke="var(--med)" stroke-width="2.5"/><path d="M276 218h6v-6h6v6h6v6h-6v6h-6v-6h-6z" fill="var(--med)"/><text x="319" y="223" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--med)" font-family="var(--f-sans)">МЕДИЦ.</text><text x="319" y="235" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--med)" font-family="var(--f-sans)">ПУНКТ</text></g>
-        <g><rect x="14" y="262" width="56" height="26" rx="5" fill="#E9E2CF"/><text x="42" y="279" text-anchor="middle" font-size="10" font-weight="800" fill="#3B3F55" font-family="var(--f-sans)">ИЗХОД</text></g>
-        <line id="dist" class="dist" x1="0" y1="0" x2="0" y2="0" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
-        <text id="distT" class="dist" font-size="10" font-weight="800" fill="#fff" font-family="var(--f-sans)" opacity="0"></text>
-        <g id="pins"></g>
-      </svg>
+      <canvas id="scene" role="img" aria-label=""></canvas>
     </div>
     <div class="legend2" id="legend" aria-hidden="true"></div>
     <div class="hours" id="hours" aria-hidden="true"></div>
@@ -163,51 +146,126 @@ const srcList=ids=>`<details class="srcd"><summary>Източници</summary><
 
 (()=>{
 const $=s=>document.querySelector(s);
-const pinsG=$('#pins'), sheet=$('#sheet');
+const sheet=$('#sheet');
 let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function setCalm(v){calm=v;document.documentElement.classList.toggle('calm',v);$('#tCalm').setAttribute('aria-pressed',String(v));}
-setCalm(calm);$('#tCalm').onclick=()=>setCalm(!calm);
+setCalm(calm);$('#tCalm').onclick=()=>{setCalm(!calm);kick();};
 const seen=new Set(), path=[];
 const STEPS=['Ситуация','Избор','Последствие','Здравни източници','По-добро решение'];
 function dots(i){$('#dots').querySelectorAll('i').forEach((x,k)=>x.className=k<i?'done':k===i?'now':'');}
 
-/* отметки на картата */
-const PIN={me:['Ти','var(--me)'],fr:['Приятелите','var(--friends)'],st:['Боян, познат','var(--stranger)']};
-const pinEls={};
+/* ---------- картата: 3D макета на фестивала, върху която героите вървят ----------
+   Координатите са същите като в сцените по-долу (0..360 x 0..300). Картината покрива -60..420 x -130..430.
+   Двата фона (по време на концерта и след него) са рендери от един 3D модел; хората, светлините и надписите се рисуват отгоре. */
+const PIN={me:['Ти','#E0451F'],fr:['Приятелите','#1F7A5A'],st:['Боян, познат','#4A5170']};
 const INIT={me:'Ти',fr:'П',st:'Б'};
-for(const [k,[lab,col]] of Object.entries(PIN)){
-  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pin');
-  g.innerHTML=`<g class="pp"><path d="M0 0 C-10 -13 -13 -19 -13 -26 a13 13 0 0 1 26 0 c0 7 -3 13 -13 26z" fill="${col}" stroke="#fff" stroke-width="2.5"/><text x="0" y="-21.5" text-anchor="middle" font-size="${INIT[k].length>1?11:13}" font-weight="800" fill="#fff" font-family="var(--f-sans)">${INIT[k]}</text><g class="extra"></g></g>`;
-  pinsG.appendChild(g);pinEls[k]=g;
-}
-const map=document.getElementById('map'), svgEl=map.querySelector('svg');
-let cam=[0,0,360,300],raf=0;
-function camera(to){cancelAnimationFrame(raf);if(calm){cam=to;svgEl.setAttribute('viewBox',to.join(' '));return;}
-  const from=cam.slice(),t0=performance.now(),D=900;const st=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam=from.map((v,i)=>v+(to[i]-v)*e);svgEl.setAttribute('viewBox',cam.map(v=>v.toFixed(1)).join(' '));if(k<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);}
+const A='../../assets/v-91d0cc2ad8/img/experiences/', IM={};
+const map=document.getElementById('map'), cv=document.getElementById('scene'), g=cv.getContext('2d');
+const WX=-60,WY=-130,WW=480,WH=560,KZ=Math.cos(48*Math.PI/180);
+for(const [k,f] of [['noc','s05-koncert.webp'],['kasno','s05-sled-koncerta.webp'],['ppl','s05-hora.webp']]){const i=new Image();i.decoding='async';i.onload=()=>{IM[k]=i;kick();};i.src=A+f;}
+const PPL={me:0,f1:1,f2:2,f3:3,st:4}, CELL=176, UNIT=22, FOOT=(4.2+UNIT/2)/UNIT;   // къде са стъпалата в клетката
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), mix=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+let cam=null,camFrom=null,camTo=null,camT=0, cur={}, T0=performance.now(), raf=0, last=0, late=0,lateTo=0, dim=0,dimTo=0, show=0,showTo=.35, dusk=1,duskTo=1;
+const who={};   // me, f1, f2, f3, st: {x,y,x0,y0,x1,y1,t0,dur,a,flip,back,step}
+const FR=[['f1',0,0],['f2',-9,3.5],['f3',7.5,5]];
 function frameFor(pos){
   const pts=['me','fr','st'].filter(k=>pos[k]).map(k=>pos[k]);
-  (pos.focus||[]).forEach(p=>pts.push(p));
-  if(!pts.length) return [0,0,360,300];
-  let x0=Math.min(...pts.map(p=>p[0]))-40,x1=Math.max(...pts.map(p=>p[0]))+40,y0=Math.min(...pts.map(p=>p[1]))-50,y1=Math.max(...pts.map(p=>p[1]))+24;
   const ar=map.clientWidth/Math.max(1,map.clientHeight);
-  let w=Math.max(x1-x0,150),h=Math.max(y1-y0,130);
+  let x0=0,x1=360,y0=-20,y1=300,m=330;
+  if(pts.length){x0=Math.min(...pts.map(p=>p[0]))-34;x1=Math.max(...pts.map(p=>p[0]))+34;y0=Math.min(...pts.map(p=>p[1]))-46;y1=Math.max(...pts.map(p=>p[1]))+26;m=pos.wide||122;}
+  let w=Math.max(x1-x0,m),h=Math.max(y1-y0,m*.8);
   if(w/h<ar) w=h*ar; else h=w/ar;
-  if(w>360){w=360;h=w/ar;} 
-  const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const f=Math.min(1,(WW-4)/w,(WH-4)/h);w*=f;h*=f;
+  const cx=clamp((x0+x1)/2,WX+w/2,WX+WW-w/2),cy=clamp((y0+y1)/2,WY+h/2,WY+WH-h/2);
   return [cx-w/2,cy-h/2,w,h];
 }
+function go(k,x,y,now,face){
+  const p=who[k];
+  if(!p||p.a<.05||calm){who[k]={x,y,x0:x,y0:y,x1:x,y1:y,t0:now,dur:1,a:calm?1:(p?p.a:0),to:1,flip:face?face<0:p?p.flip:false,back:p?p.back:false,face};return;}
+  const d=Math.hypot(x-p.x,y-p.y);Object.assign(p,{x0:p.x,y0:p.y,x1:x,y1:y,t0:now,dur:clamp(d*24,500,2400),d,to:1,face});
+  if(d>1.5){p.flip=x<p.x-.4;p.back=(y-p.y)<-Math.abs(x-p.x)*.35;}
+}
 function place(pos){
-  // ако две отметки са твърде близо, леко ги раздалечава, за да не се застъпват
-  const P={};['me','fr','st'].forEach(k=>{if(pos[k])P[k]=pos[k].slice();});
-  const ks=Object.keys(P);for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const a=P[ks[i]],b=P[ks[j]];const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d<30){const ux=d?dx/d:1,uy=d?dy/d:0,m=(30-d)/2;a[0]-=ux*m;a[1]-=uy*m;b[0]+=ux*m;b[1]+=uy*m;}}
-  for(const k in PIN){const g=pinEls[k];const p=P[k];if(!p){g.style.opacity=0;continue;}g.style.opacity=1;g.style.transform=`translate(${p[0]}px,${p[1]}px)`;g.querySelector('.extra').innerHTML=pos[k][2]||'';}
-  const L=$('#dist');
-  if(pos.dist&&P.me&&P.fr){L.setAttribute('x1',P.me[0]);L.setAttribute('y1',P.me[1]-12);L.setAttribute('x2',P.fr[0]);L.setAttribute('y2',P.fr[1]-12);L.style.opacity=.9;}else L.style.opacity=0;
-  $('#distT').style.opacity=0;
+  const now=performance.now();cur=pos;
+  const P={};['me','fr','st'].forEach(k=>{if(pos[k])P[k]=pos[k].slice(0,2);});
+  if(P.me&&P.st&&Math.hypot(P.me[0]-P.st[0],P.me[1]-P.st[1])<20){const mx=(P.me[0]+P.st[0])/2,my=(P.me[1]+P.st[1])/2;P.me=[mx-8,my+.5];P.st=[mx+8,my-.5];}
+  if(P.me&&P.fr&&Math.hypot(P.me[0]-P.fr[0],P.me[1]-P.fr[1])<24){const mx=(P.me[0]+P.fr[0])/2,my=(P.me[1]+P.fr[1])/2;P.me=[mx-10,my+2];P.fr=[mx+9,my-1];}
+  if(P.me)go('me',P.me[0],P.me[1],now,P.st&&P.st[0]>P.me[0]?1:pos.look||0);else if(who.me)who.me.to=0;
+  for(const [k,dx,dy] of FR){if(P.fr)go(k,P.fr[0]+dx,P.fr[1]+dy,now,k==='f3'?-1:1);else if(who[k])who[k].to=0;}
+  if(P.st)go('st',P.st[0],P.st[1],now,-1);else if(who.st)who.st.to=0;
+  ['me','f1','f2','f3','st'].forEach(k=>{if(who[k])who[k].up=!!pos.up;});
+  lateTo=pos.late?1:0;dimTo=pos.dim||0;showTo=pos.show??(pos.late?0:.35);duskTo=pos.dusk||0;
   $('#legend').innerHTML=['me','fr','st'].filter(k=>pos[k]).map(k=>`<span><i style="background:${PIN[k][1]}">${INIT[k]}</i>${PIN[k][0]}${k==='me'&&pos[k][2]?' <b class="pk">· пликчето е в джоба ти</b>':''}</span>`).join('')+(pos.dist?`<span class="d">до приятелите: ${pos.dist}</span>`:'');
-  camera(frameFor(pos));
-  $('#mapd').textContent=pos.alt||'';}
-const POCKET='<rect x="9" y="-38" width="14" height="12" rx="3" fill="#fff" stroke="var(--stranger)" stroke-width="2"/>';
+  const to=frameFor(pos);camFrom=cam||to;camTo=to;camT=now;
+  if(calm||!cam){cam=to;late=lateTo;dim=dimTo;show=showTo;dusk=duskTo;}
+  cv.setAttribute('aria-label',pos.alt||'');kick();
+}
+const POCKET=1;
+const X=x=>(x-cam[0])/cam[2]*cv.width, Y=(y,z=0)=>(y-z*KZ-cam[1])/cam[3]*cv.height;
+function glow(x,y,r,c,a){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r);}
+let BOX=[];
+function tag(t,x,y,bg,fs,dpr,tail,skip){g.font=`800 ${fs*dpr}px 'ER Sans',system-ui,sans-serif`;const w=g.measureText(t).width+14*dpr,h=(fs+8)*dpr;x=clamp(x,w/2+4*dpr,cv.width-w/2-4*dpr);y=Math.max(y,h+4*dpr);const y0=y,hit=()=>BOX.some(b=>Math.abs(b[0]-x)<(b[2]+w)/2+3*dpr&&Math.abs(b[1]-y)<(b[3]+h)/2+3*dpr);if(hit()){if(skip)return;for(let i=0;i<4&&hit();i++)y-=h+4*dpr;if(y<h+4*dpr){y=y0;for(let i=0;i<4&&hit();i++)y+=h+4*dpr;}}BOX.push([x,y,w,h]);g.fillStyle=bg;g.beginPath();g.roundRect(x-w/2,y-h,w,h,h/2);g.fill();if(tail){g.beginPath();g.moveTo(x-5*dpr,y-1);g.lineTo(x,y+5*dpr);g.lineTo(x+5*dpr,y-1);g.fill();}g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y-h/2+dpr*.5);}
+const BEAMS=[[256,'124,108,255',.5],[270,'255,110,60',1.3],[287,'214,170,255',2.2],[304,'255,110,60',3.4],[318,'124,108,255',4.3]];
+const FLY=Array.from({length:22},(_,i)=>[(i*97.3)%330+10,(i*53.7)%210+90,i*1.7]);
+const PH=Array.from({length:34},(_,i)=>[236+(i*41.7)%102,86+(i*17.3)%38,i*2.3]);
+function draw(now){
+  const dpr=cv.width/Math.max(1,map.clientWidth), t=calm?0:(now-T0)/1000, u=cv.width/cam[2];
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#0C2A26';g.fillRect(0,0,cv.width,cv.height);
+  const bgd=(im,a)=>{if(!im||a<.01)return;const s=im.width/WW;g.globalAlpha=a;g.drawImage(im,(cam[0]-WX)*s,(cam[1]-WY)*s,cam[2]*s,cam[3]*s,0,0,cv.width,cv.height);g.globalAlpha=1;};
+  g.imageSmoothingQuality='high';if(late<.99)bgd(IM.noc,1);bgd(IM.kasno,late);
+  // цветът на часа: залез в началото, по-тъмно след концерта
+  if(dusk>.01){const q=g.createLinearGradient(0,0,cv.width*.3,cv.height);q.addColorStop(0,`rgba(255,120,70,${.34*dusk})`);q.addColorStop(1,`rgba(120,60,140,${.16*dusk})`);g.globalCompositeOperation='screen';g.fillStyle=q;g.fillRect(0,0,cv.width,cv.height);g.globalCompositeOperation='source-over';}
+  const nt=(1-dusk)*.06+late*.1;g.fillStyle=`rgba(6,8,30,${nt})`;g.fillRect(0,0,cv.width,cv.height);
+  // светлини, които живеят
+  g.globalCompositeOperation='lighter';
+  if(show>.02){for(const [bx,c,ph] of BEAMS){const a=Math.sin(t*.9+ph)*.55+(bx-287)*.006,x0=X(bx),y0=Y(63,38.6),L=62*u,x1=x0+Math.sin(a)*L,y1=y0+Math.cos(a)*L*.95,w=11*u,q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,`rgba(${c},${.55*show})`);q.addColorStop(.5,`rgba(${c},${.16*show})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;const nx=Math.cos(a),ny=-Math.sin(a);g.beginPath();g.moveTo(x0-nx*u,y0-ny*u);g.lineTo(x0+nx*u,y0+ny*u);g.lineTo(x1+nx*w,y1+ny*w);g.lineTo(x1-nx*w,y1-ny*w);g.fill();}
+    const b=.5+.5*Math.sin(t*4.2);glow(X(287),Y(40,24),60*u,'120,110,255',(.10+.10*b)*show);
+    for(const [px,py,p] of PH){const s=Math.sin(t*1.3+p);if(s>.35)glow(X(px),Y(py,14),2.4*u,'225,235,255',(s-.35)*.95*show);}}
+  for(let i=0;i<32;i++){const an=i/32*6.2832,on=.5+.5*Math.sin(t*2.2-i*.785);glow(X(6+Math.cos(an)*46),Y(17,54+Math.sin(an)*46),3.2*u,i%2?'255,150,90':'160,165,255',on*.6*(1-late*.6));}
+  glow(X(262),Y(366,2),(17+Math.sin(t*9)*1.6+Math.sin(t*5.3)*1.4)*u,'255,130,50',.42);
+  [[44,0],[75,1.7],[106,3.1]].forEach(([x,p])=>glow(X(x),Y(104,8),20*u,'255,170,90',.16+.04*Math.sin(t*2+p)));
+  for(const [x,y,p] of FLY){const a=Math.max(0,Math.sin(t*1.1+p*2));glow(X(x+Math.sin(t*.25+p)*9),Y(y+Math.cos(t*.2+p)*7,6),1.3*u,'255,226,150',a*.75);}
+  g.globalCompositeOperation='source-over';
+  // когато Боян е до теб, светът наоколо притъмнява
+  if(dim>.01&&who.me){const s=who.st&&who.st.a>.4?who.st:who.me,x=X((who.me.x+s.x)/2),y=Y(who.me.y,6),r=34*u,q=g.createRadialGradient(x,y,r*.55,x,y,r*2.1);q.addColorStop(0,'rgba(5,7,24,0)');q.addColorStop(1,`rgba(5,7,24,${dim})`);g.fillStyle=q;g.fillRect(0,0,cv.width,cv.height);}
+  // разстоянието до приятелите
+  let distTag=null;BOX=[];const me=who.me,f=who.f1;
+  if(cur.dist&&me&&f&&me.a>.5&&f.a>.5){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=2*dpr;g.setLineDash([2*dpr,7*dpr]);g.lineCap='round';g.lineDashOffset=-t*9*dpr;g.beginPath();g.moveTo(X(me.x),Y(me.y,1));g.lineTo(X(f.x),Y(f.y,1));g.stroke();g.setLineDash([]);distTag=()=>tag(cur.dist,X((me.x+f.x)/2),Y((me.y+f.y)/2)+11*dpr,'rgba(11,13,24,.86)',12,dpr,false,cur.st&&cam[2]<150);}
+  // хората
+  const L=Object.entries(who).filter(([,p])=>p.a>.01).sort((a,b)=>a[1].y-b[1].y),im=IM.ppl;
+  for(const [k,p] of L){const x=X(p.x),y=Y(p.y),sz=UNIT*u*1.3,mv=p.k<1&&p.d>1.5;g.globalAlpha=p.a;
+    const rg=k==='me'?'#F2542D':k==='st'?'#C9CEE2':'#5FD3A2';g.fillStyle='rgba(4,8,16,.45)';g.beginPath();g.ellipse(x+1.2*u,y,3.6*u,1.9*u,0,0,7);g.fill();
+    if(k==='me'){const r=1+.08*Math.sin(t*2.6);g.strokeStyle='#fff';g.lineWidth=.85*u;g.beginPath();g.ellipse(x,y,6.2*u*r,4.5*u*r,0,0,7);g.stroke();g.strokeStyle=rg;g.lineWidth=.6*u;g.beginPath();g.ellipse(x,y,4.6*u*r,3.3*u*r,0,0,7);g.stroke();}
+    else{g.strokeStyle=rg;g.lineWidth=.6*u;g.beginPath();g.ellipse(x,y,4.6*u,3.3*u,0,0,7);g.stroke();}
+    if(im){let col=mv?1+Math.floor(p.walk)%8:0,row=PPL[k]*2+((mv?p.back:p.up)?1:0),fl=mv?p.flip:p.face?p.face<0:p.flip;
+      if(k==='st'&&!mv&&cur.offer){col=1;row=10;fl=false;}
+      if(k==='me'&&!mv&&cur.me&&cur.me[2]&&!p.up){col=0;row=10;}
+      g.save();g.translate(x,y);if(fl&&!(k==='st'&&row===10))g.scale(-1,1);g.drawImage(im,col*CELL,row*CELL,CELL,CELL,-sz/2,-sz*FOOT,sz,sz);g.restore();}
+    if(k==='st'&&!mv&&cur.offer){const hx=x-3.7*u,hy=y-7.2*u;g.globalCompositeOperation='lighter';glow(hx,hy,7*u,'255,240,210',.5+.2*Math.sin(t*4));g.globalCompositeOperation='source-over';g.fillStyle='#fff';g.strokeStyle='#8F2A10';g.lineWidth=.28*u;g.beginPath();g.roundRect(hx-1.2*u,hy-1.3*u,2.4*u,2.2*u,.4*u);g.fill();g.stroke();}
+    g.globalAlpha=1;}
+  for(const [k,s] of [['me','Ти'],['st','Боян'],['f1','Приятелите']]){const p=who[k];if(!p||p.a<.3)continue;g.globalAlpha=p.a;const sx=k==='f1'?p.x-1:p.x;tag(k==='me'&&cur.me&&cur.me[2]?'Ти + пликчето':s,X(sx),Y(p.y)-17.6*u,k==='me'?'#C93A14':k==='f1'?'#1F7A5A':'#2B3048',12,dpr,true);g.globalAlpha=1;}
+  if(distTag)distTag();
+  // надписите на местата
+  const pl='rgba(11,13,24,.72)',fs=cam[2]>250?10:11;
+  [['Голяма сцена',287,2,46],['Храна',75,88,24],['Медицински пункт',306,168,30],['Вход и изход',43,262,34]].forEach(([s,x,y,z])=>{const px=X(x),py=Y(y,z);if(px>-10&&px<cv.width+10&&py>20*dpr&&py<cv.height)tag(s,px,py,pl,fs,dpr,false,true);});
+  // лек кант, който държи погледа вътре
+  const q=g.createRadialGradient(cv.width/2,cv.height/2,Math.min(cv.width,cv.height)*.45,cv.width/2,cv.height/2,Math.max(cv.width,cv.height)*.75);q.addColorStop(0,'rgba(5,7,20,0)');q.addColorStop(1,'rgba(5,7,20,.34)');g.fillStyle=q;g.fillRect(0,0,cv.width,cv.height);
+}
+function size(){const d=Math.min(2.5,devicePixelRatio||1),w=Math.round(map.clientWidth*d),h=Math.round(map.clientHeight*d);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;return true;}return false;}
+function frame(now){
+  raf=0;if(!cam)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  if(calm){cam=camTo;Object.values(who).forEach(p=>{p.x=p.x1;p.y=p.y1;p.k=1;p.a=p.to;});late=lateTo;dim=dimTo;show=showTo;dusk=duskTo;}
+  else{const e=ease(clamp((now-camT)/1500,0,1));cam=camFrom.map((v,i)=>mix(v,camTo[i],e));
+    const k=1-Math.exp(-dt*2.6);late=mix(late,lateTo,k);dim=mix(dim,dimTo,k);show=mix(show,showTo,k);dusk=mix(dusk,duskTo,k);
+    for(const p of Object.values(who)){p.k=clamp((now-p.t0)/p.dur,0,1);const e2=p.k<.12?p.k*p.k/.24/.88*1.0:p.k>.88?1-(1-p.k)*(1-p.k)/.24/.88:(p.k-.06)/.88;p.x=mix(p.x0,p.x1,e2);p.y=mix(p.y0,p.y1,e2);p.walk=(p.walk||0)+dt*11;p.a=mix(p.a,p.to,1-Math.exp(-dt*5));}}
+  draw(now);
+  if(!calm&&!document.hidden)raf=requestAnimationFrame(frame);
+}
+function kick(){if(!raf)raf=requestAnimationFrame(frame);}
+new ResizeObserver(()=>{if(size()&&cur){const to=frameFor(cur);camFrom=camTo=cam=to;}kick();}).observe(map);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick();});
+if(document.fonts)document.fonts.ready.then(kick);
+size();
 /* часовете на нощта */
 function hours(list,now,alt){$('#hours').innerHTML=list.map((h,i)=>`<span class="${i<now?'done':i===now?'now':''}${alt&&i>now?' alt':''}">${h}</span>`).join('');}
 const H0=['21:30','22:10','23:00','00:30','01:30'];
@@ -225,33 +283,33 @@ const q=(who,t,c)=>`<div class="q ${c||''}"><small>${who}</small>${t}</div>`;
 /* --- Ситуация --- */
 const P0={me:[118,236],fr:[128,228],st:[310,150],alt:'Ти и приятелите сте заедно до пътеката към голямата сцена. Боян е далеч вдясно.'};
 const S={
- s1:()=>scene({step:0,now:0,when:'21:30 · ВХОДЪТ',pos:{me:[70,250],fr:[86,244],st:[312,150],alt:'Влизате заедно. Боян е в другия край на поляната.'},
+ s1:()=>scene({step:0,now:0,when:'21:30 · ВХОДЪТ',pos:{me:[84,262],fr:[106,254],st:[312,150],dusk:1,wide:210,alt:'Влизате заедно. Боян е в другия край на поляната.'},
    h:'Лятна вечер, фестивал. Влизате четирима.',p:'Главният концерт е в 23:00. Планът е да сте отпред.',next:()=>S.s2()}),
- s2:()=>scene({step:0,now:1,when:'22:10 · ПРИ ХРАНАТА',pos:{me:[150,188],fr:[92,128],st:[220,176],dist:'25 м',alt:'Отделил си се от приятелите си да вземеш вода. Боян се приближава.'},
+ s2:()=>scene({step:0,now:1,when:'22:10 · ПРИ ХРАНАТА',pos:{me:[150,188],fr:[92,128],st:[222,178],dusk:.35,dist:'25 м',alt:'Отделил си се от приятелите си да вземеш вода. Боян се приближава.'},
    h:'Отиваш сам за вода',html:q('Наблизо','Боян, когото познаваш бегло от квартала, те вижда и идва към теб.'),next:()=>S.s3()}),
- s3:()=>scene({step:0,now:1,when:'22:12 · ДЕСЕТ СЕКУНДИ',pos:{me:[150,188],fr:[92,128],st:[166,184],dist:'25 м',alt:'Боян е до теб. Приятелите са далеч и не виждат.'},
+ s3:()=>scene({step:0,now:1,when:'22:12 · ДЕСЕТ СЕКУНДИ',pos:{me:[150,188],fr:[92,128],st:[166,184],dim:.62,offer:1,dist:'25 м',alt:'Боян е до теб. Приятелите са далеч и не виждат.'},
    h:'Отваря длан. Вътре има малко пликче.',html:q('Боян','За теб е без пари. Ще видиш колко по-яко става всичко.')+'<p style="font-size:14px;color:var(--muted)">Приятелите ти са на 25 метра и не гледат насам.</p>',next:()=>S.choose()}),
- choose:()=>{scene({step:1,now:1,when:'22:12 · ТВОЯТ ОТГОВОР',pos:{me:[150,188],fr:[92,128],st:[166,184],dist:'25 м',alt:'Боян чака отговор.'},
+ choose:()=>{scene({step:1,now:1,when:'22:12 · ТВОЯТ ОТГОВОР',pos:{me:[150,188],fr:[92,128],st:[166,184],dim:.72,offer:1,dist:'25 м',alt:'Боян чака отговор.'},
    h:'Какво правиш?',noBtns:1,html:`<div class="opts">${OPTS.map((o,i)=>`<button type="button" class="opt${seen.has(o.id)?' seen':''}" data-o="${o.id}"><b>${i+1}</b><span>${o.t}</span><small>${o.s}</small></button>`).join('')}</div>`,
    after:()=>sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b.dataset.o))});onNext=null;},
  // а) взима го
  a1:()=>scene({step:2,now:1,when:'22:13',pos:{me:[150,188,POCKET],fr:[92,128],st:[230,120],dist:'25 м',alt:'Боян се отдалечава. Ти имаш нещо в джоба.'},
    h:'Слагаш го в джоба. Той си тръгва.',html:q('Ти','Добре, ще видя после.','me')+'<p>Да го вземеш не значи да го използваш. Но докато е у теб, въпросът остава отворен.</p>',next:()=>S.a2()}),
- a2:()=>scene({step:2,now:3,alt:1,hours:H0,when:'00:30 · СЛЕД КОНЦЕРТА',pos:{me:[200,120,POCKET],fr:[250,92],st:null,dist:'',alt:'Късно е. Ти и приятелите сте близо до сцената, още носиш пликчето.'},
+ a2:()=>scene({step:2,now:3,alt:1,hours:H0,when:'00:30 · СЛЕД КОНЦЕРТА',pos:{me:[200,120,POCKET],fr:[250,92],late:1,st:null,dist:'',alt:'Късно е. Ти и приятелите сте близо до сцената, още носиш пликчето.'},
    h:'Пликчето още е у теб',p:'Уморен си и е шумно. Не знаеш какво има в пликчето. Може би не знае и човекът, който ти го даде.',next:()=>S.a3()}),
- a3:()=>scene({step:2,now:3,when:'00:31',pos:{me:[200,120,POCKET],fr:[250,92],st:null,alt:'Решението още е в джоба ти.'},
+ a3:()=>scene({step:2,now:3,when:'00:31',pos:{me:[200,120,POCKET],fr:[250,92],late:1,st:null,alt:'Решението още е в джоба ти.'},
    pill:['По-рисков път','risk'],h:'Решението „после" се взема уморен и в тълпа',p:'Можеш и да не го използваш, и да се отървеш от него. Но цяла вечер носиш нещо непознато, а това може да ти създаде проблеми и само по себе си.',
    btns:[{t:'Какво казват здравните източници?',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]}),
  // б) твърдо не
  b1:()=>scene({step:2,now:1,when:'22:12',pos:{me:[124,154],fr:[92,128],st:[212,190],dist:'',alt:'Отиваш при приятелите си. Боян продължава в другата посока.'},
    h:'Десет секунди. Толкова трае.',html:q('Ти','Не.','me')+'<p>Той свива рамене и продължава. Ти се връщаш при своите.</p>',next:()=>S.b2()}),
- b2:()=>scene({step:2,now:2,when:'23:00 · ГЛАВНИЯТ КОНЦЕРТ',pos:{me:[270,92],fr:[286,86],st:null,alt:'Четиримата сте отпред пред сцената.'},
+ b2:()=>scene({step:2,now:2,when:'23:00 · ГЛАВНИЯТ КОНЦЕРТ',pos:{me:[266,92],fr:[282,88],st:null,show:1,up:1,alt:'Четиримата сте отпред пред сцената.'},
    pill:['По-защитен път','protective'],h:'Вечерта продължава така, както си я планирал',html:q('Приятел','Къде изчезна? Почва!','fr')+'<p>Нищо не носиш, нищо не трябва да решаваш после.</p>',
    btns:[{t:'Какво казват здравните източници?',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]}),
  // в) може би по-късно
  c1:()=>scene({step:2,now:1,when:'22:12',pos:{me:[124,154],fr:[92,128],st:[200,160],alt:'Връщаш се при приятелите. Боян остава наблизо.'},
    h:'Избягваш неловкия момент',html:q('Ти','Може би по-късно.','me')+q('Боян','Окей. Ще съм наоколо.')+'<p>За него „може би" значи „питай пак".</p>',next:()=>S.c2()}),
- c2:()=>scene({step:2,now:3,when:'00:30 · СЛЕД КОНЦЕРТА',pos:{me:[214,126],fr:[262,96],st:[226,134],dist:'50 м',alt:'Боян те намира отново, далеч от приятелите ти.'},
+ c2:()=>scene({step:2,now:3,when:'00:30 · СЛЕД КОНЦЕРТА',pos:{me:[214,126],fr:[262,96],st:[226,134],late:1,dim:.6,dist:'50 м',alt:'Боян те намира отново, далеч от приятелите ти.'},
    pill:['Смесен резултат','mixed'],h:'Той се връща',html:q('Боян','Е, сега? Казах ти, че ще дойда.')+'<p>Вторият отказ, по-късно и по-уморен, е по-труден от първия.</p>',
    btns:[{t:'Какво казват здравните източници?',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]}),
  ex:()=>scene({step:3,now:4,when:'ЗДРАВНИ ИЗТОЧНИЦИ',pos:{me:null,fr:null,st:null,alt:'Карта на фестивала.'},
@@ -262,12 +320,12 @@ const S={
    btns:[{t:'Ако на някого му стане лошо',go:()=>S.em(),cls:'go wide'}]}),
  em:()=>{const A=`<li>Обади се на <b>112</b> или потърси медицинския пункт.<sup class="rf">1</sup></li><li>Сложи го в странично стабилно положение.<sup class="rf">1,2</sup></li><li>Остани при него и проверявай редовно дишането.<sup class="rf">1,2</sup></li>`,
          B=`<li>Обади се на <b>112</b> веднага.<sup class="rf">2</sup></li><li>Започни сърдечен масаж по указанията на оператора.<sup class="rf">1,2</sup></li><li>Не го слагай в странично положение.<sup class="rf">2</sup></li>`;
-   scene({step:4,now:4,when:'АКО НЯКОЙ НЕ РЕАГИРА',pos:{me:[290,200],fr:[300,214],st:null,alt:'Медицинският пункт на картата.'},
+   scene({step:4,now:4,when:'АКО НЯКОЙ НЕ РЕАГИРА',pos:{me:[288,212],fr:[306,212],late:1,st:null,alt:'Медицинският пункт на картата.'},
    h:'Не реагира. Диша ли нормално?',html:`<div class="seg" role="group" aria-label="Диша ли нормално"><button type="button" aria-pressed="true" data-k="a">Диша нормално</button><button type="button" aria-pressed="false" data-k="b">Не диша нормално</button></div><ol class="st" id="emo">${A}</ol>${SRCS(['brc','erc'])}`,
    after:()=>sheet.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{sheet.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#emo').innerHTML=b.dataset.k==='a'?A:B;}),
    btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
  end:()=>{const N={a:['Вземам го','risk','По-рисков път'],b:['Твърдо „не"','protective','По-защитен път'],c:['„Може би по-късно"','mixed','Смесен резултат']};
-   scene({step:4,now:4,when:'ТВОЯТ ПЪТ',pos:{me:[270,92],fr:[286,86],st:null,alt:'Карта на фестивала.'},h:'Твоят път',
+   scene({step:4,now:4,when:'ТВОЯТ ПЪТ',pos:{me:[266,92],fr:[282,88],st:null,show:1,up:1,wide:240,alt:'Карта на фестивала.'},h:'Твоят път',
    html:`<div style="display:grid;gap:6px">${path.map(id=>`<div class="row" style="align-items:center"><b>${N[id][0]}</b><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p style="font-size:14px;color:var(--muted)">${seen.size<3?`Остават ${3-seen.size} избора, които не си видял.`:'Видя и трите пътя.'}</p>`,
    btns:[{t:'Друг избор',go:()=>S.choose(),cls:'go'},{t:'Отначало',go:()=>{seen.clear();path.length=0;S.s1();}}]});}
 };
