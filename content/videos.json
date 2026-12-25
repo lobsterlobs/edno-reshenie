@@ -50,7 +50,11 @@
         "type": "scenario",
         "ref": "s02-samo-vednazh"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-01-samo-vednazh-1080x1920.mp4",
+      "size": "35 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-02-vsichki-piyat",
@@ -94,7 +98,11 @@
         "type": "scenario",
         "ref": "s03-vsichki-piyat"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-02-vsichki-piyat-1080x1920.mp4",
+      "size": "42 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-03-samo-para-e",
@@ -133,7 +141,11 @@
         "type": "scenario",
         "ref": "s01-veyp-na-praznik"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-03-samo-para-e-1080x1920.mp4",
+      "size": "32 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-04-tova-e-balon",
@@ -178,7 +190,11 @@
         "type": "scenario",
         "ref": "s04-rayski-gaz"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-04-tova-e-balon-1080x1920.mp4",
+      "size": "28 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-05-estestveno-e",
@@ -215,7 +231,11 @@
         "type": "scenario",
         "ref": "s06-estestveno-e-bezopasno"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-05-estestveno-e-1080x1920.mp4",
+      "size": "33 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-06-edno-plus-edno",
@@ -259,7 +279,11 @@
         "type": "scenario",
         "ref": "s08-smesvane"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-06-edno-plus-edno-1080x1920.mp4",
+      "size": "35 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-07-ot-poznat-e",
@@ -300,7 +324,11 @@
         "type": "scenario",
         "ref": "s05-predlozhenie-ot-poznat"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-07-ot-poznat-e-1080x1920.mp4",
+      "size": "33 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-08-sled-tezhak-den",
@@ -342,7 +370,11 @@
         "type": "scenario",
         "ref": "s07-sled-tezhak-den"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-08-sled-tezhak-den-1080x1920.mp4",
+      "size": "31 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-09-nikoy-ne-kachva-tova",
@@ -378,7 +410,11 @@
         "type": "handbook",
         "ref": "sotsialen-natisk"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-09-nikoy-ne-kachva-tova-1080x1920.mp4",
+      "size": "36 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-10-koy-pecheli",
@@ -420,7 +456,11 @@
         "type": "handbook",
         "ref": "informiran-izbor"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-10-koy-pecheli-1080x1920.mp4",
+      "size": "37 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-11-ne-e-sashtiyat",
@@ -457,7 +497,11 @@
         "type": "scenario",
         "ref": "s09-priyatel-v-risk"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-11-ne-e-sashtiyat-1080x1920.mp4",
+      "size": "34 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-12-kogato-shegata-svarshi",
@@ -497,7 +541,11 @@
         "type": "handbook",
         "ref": "riskove"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-12-kogato-shegata-svarshi-1080x1920.mp4",
+      "size": "33 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-13-na-kogo-da-kazha",
@@ -536,7 +584,11 @@
         "type": "scenario",
         "ref": "s10-razgovor-s-vazrasten"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-13-na-kogo-da-kazha-1080x1920.mp4",
+      "size": "27 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-14-ayde-de",
@@ -574,7 +626,11 @@
         "ref": "sotsialen-natisk"
       }
     ],
-    "metaDescription": "Натискът понякога е „шега“ за единия и натиск за другия. Видеото показва ситуацията от страната на този, който настоява, и че истинското приятелство..."
+    "metaDescription": "Натискът понякога е „шега“ за единия и натиск за другия. Видеото показва ситуацията от страната на този, който настоява, и че истинското приятелство...",
+    "download": {
+      "file": "edno-reshenie-video-14-ayde-de-1080x1920.mp4",
+      "size": "32 MB"
+    }
   },
   {
     "id": "edno-reshenie-video-15-reshi-predi-kupona",
@@ -615,6 +671,427 @@
         "type": "handbook",
         "ref": "informiran-izbor"
       }
-    ]
+    ],
+    "download": {
+      "file": "edno-reshenie-video-15-reshi-predi-kupona-1080x1920.mp4",
+      "size": "36 MB"
+    }
+  },
+  {
+    "id": "spri-za-sekunda-01-dominoto",
+    "n": 1,
+    "format": "spri",
+    "status": "published",
+    "title": "Защо точно аз?",
+    "description": "Плочките падат една след друга, защото всяка чака друга да спре първа. Една спира и редицата остава на място. Понякога е нужен само един.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/spri-za-sekunda-01-dominoto.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/spri-za-sekunda-01-dominoto",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M29S",
+    "transcript": [
+      "Всички го правят.",
+      "Защо точно аз да спра?",
+      "Защото всеки чака",
+      "някой друг да е пръв.",
+      "Един се съгласява.",
+      "После втори.",
+      "После трети.",
+      "Спри за секунда.",
+      "Понякога е нужен само един,",
+      "за да спре всичко.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s03-vsichki-piyat"
+      },
+      {
+        "type": "handbook",
+        "ref": "sotsialen-natisk"
+      }
+    ],
+    "download": {
+      "file": "spri-za-sekunda-01-dominoto-1080x1920.mp4",
+      "size": "47 MB"
+    }
+  },
+  {
+    "id": "spri-za-sekunda-02-kapkata",
+    "n": 2,
+    "format": "spri",
+    "status": "published",
+    "title": "Капката",
+    "description": "Една капка пада и кръговете стигат далеч. Клипът напомня, че едно малко решение стига и до хората около теб, а докато капката не е паднала, още можеш да избереш.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/spri-za-sekunda-02-kapkata.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/spri-za-sekunda-02-kapkata",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M29S",
+    "transcript": [
+      "Едно решение изглежда малко.",
+      "Но стига далеч.",
+      "До хората около теб.",
+      "Спри за секунда.",
+      "Докато капката не е паднала,",
+      "още можеш да избереш.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s02-samo-vednazh"
+      },
+      {
+        "type": "handbook",
+        "ref": "informiran-izbor"
+      }
+    ],
+    "download": {
+      "file": "spri-za-sekunda-02-kapkata-1080x1920.mp4",
+      "size": "21 MB"
+    }
+  },
+  {
+    "id": "spri-za-sekunda-03-zapoteniyat-prozorec",
+    "n": 3,
+    "format": "spri",
+    "status": "published",
+    "title": "Запотеният прозорец",
+    "description": "След тежък ден всичко е замъглено и не ти се мисли. Спираш за секунда, поемаш въздух и зад стъклото започва да се прояснява.",
+    "themes": [
+      "emotions"
+    ],
+    "file": "media/video/spri-za-sekunda-03-zapoteniyat-prozorec.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/spri-za-sekunda-03-zapoteniyat-prozorec",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M29S",
+    "transcript": [
+      "Тежък ден.",
+      "Не ти се мисли.",
+      "Спри за секунда.",
+      "Поеми въздух.",
+      "Ще се проясни.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s07-sled-tezhak-den"
+      },
+      {
+        "type": "handbook",
+        "ref": "zashtitni-faktori"
+      }
+    ],
+    "download": {
+      "file": "spri-za-sekunda-03-zapoteniyat-prozorec-1080x1920.mp4",
+      "size": "21 MB"
+    }
+  },
+  {
+    "id": "spri-za-sekunda-04-svetofarat",
+    "n": 4,
+    "format": "spri",
+    "status": "published",
+    "title": "Светофарът",
+    "description": "Свети червено, а някой казва „Айде, няма коли“. Клипът е за онази секунда, в която не тръгваш само защото другите искат.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/spri-za-sekunda-04-svetofarat.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/spri-za-sekunda-04-svetofarat",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M29S",
+    "transcript": [
+      "Всички искат да тръгнат.",
+      "„Айде, няма коли.“",
+      "Спри за секунда.",
+      "Понякога тя променя всичко.",
+      "После тръгваш спокойно.",
+      "Имаш време.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s05-predlozhenie-ot-poznat"
+      },
+      {
+        "type": "handbook",
+        "ref": "sotsialen-natisk"
+      }
+    ],
+    "download": {
+      "file": "spri-za-sekunda-04-svetofarat-1080x1920.mp4",
+      "size": "29 MB"
+    }
+  },
+  {
+    "id": "spri-za-sekunda-05-shumat",
+    "n": 5,
+    "format": "spri",
+    "status": "published",
+    "title": "Шумът",
+    "description": "Всички знаят какво да правиш и говорят едновременно. Спираш за секунда, шумът утихва и чуваш себе си.",
+    "themes": [
+      "pressure",
+      "emotions"
+    ],
+    "file": "media/video/spri-za-sekunda-05-shumat.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/spri-za-sekunda-05-shumat",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M29S",
+    "transcript": [
+      "Всички знаят какво да правиш.",
+      "Спри за секунда.",
+      "Чуй себе си.",
+      "И твоят глас се брои.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s03-vsichki-piyat"
+      },
+      {
+        "type": "handbook",
+        "ref": "sotsialen-natisk"
+      }
+    ],
+    "download": {
+      "file": "spri-za-sekunda-05-shumat-1080x1920.mp4",
+      "size": "40 MB"
+    }
+  },
+  {
+    "id": "ti-reshavash-01-prozorcite",
+    "n": 1,
+    "format": "reshavash",
+    "status": "published",
+    "title": "Прозорците",
+    "description": "Нощ е и мислиш, че само ти не спиш и няма на кого да кажеш. После пишеш на един човек. Клипът е за първата крачка към подкрепа.",
+    "themes": [
+      "support",
+      "emotions"
+    ],
+    "file": "media/video/ti-reshavash-01-prozorcite.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/ti-reshavash-01-prozorcite",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M29S",
+    "transcript": [
+      "Мислиш, че само ти не спиш.",
+      "Че няма на кого да кажеш.",
+      "Пиши на един човек.",
+      "Има кой да те чуе.",
+      "Ти решаваш.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s10-razgovor-s-vazrasten"
+      },
+      {
+        "type": "handbook",
+        "ref": "podkrepa"
+      }
+    ],
+    "download": {
+      "file": "ti-reshavash-01-prozorcite-1080x1920.mp4",
+      "size": "24 MB"
+    }
+  },
+  {
+    "id": "ti-reshavash-02-edna-duma",
+    "n": 2,
+    "format": "reshavash",
+    "status": "published",
+    "title": "Една дума",
+    "description": "„Айде.“ „Само веднъж.“ „Стига де.“ Натискът се трупа от всички страни, а отговорът може да е само една дума. Не дължиш обяснение.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/ti-reshavash-02-edna-duma.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/ti-reshavash-02-edna-duma",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M27S",
+    "transcript": [
+      "„Айде.“",
+      "„Само веднъж.“",
+      "„Стига де.“",
+      "„Само ти ли?“",
+      "„Не.“",
+      "Една дума е достатъчна.",
+      "Не дължиш обяснение.",
+      "Ти решаваш.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s02-samo-vednazh"
+      },
+      {
+        "type": "handbook",
+        "ref": "sotsialen-natisk"
+      }
+    ],
+    "download": {
+      "file": "ti-reshavash-02-edna-duma-1080x1920.mp4",
+      "size": "49 MB"
+    }
+  },
+  {
+    "id": "ti-reshavash-03-grupata",
+    "n": 3,
+    "format": "reshavash",
+    "status": "published",
+    "title": "Групата",
+    "description": "Петък вечер е и чатът те вика. Пръстът ти е на „изпрати“. Пишеш „Днес пас.“ и се оказва, че някой само това е чакал.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/ti-reshavash-03-grupata.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/ti-reshavash-03-grupata",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M31S",
+    "transcript": [
+      "Чат „Петък вечер“, 8 души",
+      "Мартин: Къде си бе",
+      "Ива: Всички сме тук",
+      "Калоян: Айде, само теб чакаме",
+      "Ники: Ало",
+      "„идвам след 10 мин“ остава неизпратено",
+      "Пръстът ти е на „изпрати“.",
+      "Ти решаваш какво да пратиш.",
+      "„Днес пас.“",
+      "Диди: И аз.",
+      "Някой само това е чакал.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s03-vsichki-piyat"
+      },
+      {
+        "type": "handbook",
+        "ref": "sotsialen-natisk"
+      }
+    ],
+    "download": {
+      "file": "ti-reshavash-03-grupata-1080x1920.mp4",
+      "size": "12 MB"
+    }
+  },
+  {
+    "id": "ti-reshavash-04-tetradkata",
+    "n": 4,
+    "format": "reshavash",
+    "status": "published",
+    "title": "Тетрадката",
+    "description": "Всеки ти чертае път и страницата се превръща в драсканица. Но тетрадката е твоя и химикалът е в твоята ръка.",
+    "themes": [
+      "pressure"
+    ],
+    "file": "media/video/ti-reshavash-04-tetradkata.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/ti-reshavash-04-tetradkata",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M29S",
+    "transcript": [
+      "Всеки ти чертае път.",
+      "Но тетрадката е твоя.",
+      "Ти държиш химикала.",
+      "Ти решаваш какво да пише.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s05-predlozhenie-ot-poznat"
+      },
+      {
+        "type": "handbook",
+        "ref": "informiran-izbor"
+      }
+    ],
+    "download": {
+      "file": "ti-reshavash-04-tetradkata-1080x1920.mp4",
+      "size": "35 MB"
+    }
+  },
+  {
+    "id": "ti-reshavash-05-stapkite",
+    "n": 5,
+    "format": "reshavash",
+    "status": "published",
+    "title": "Стъпките",
+    "description": "Тръгваш след другите по утъпканата следа. Клипът напомня, че можеш да спреш и да завиеш: една крачка не е целият път.",
+    "themes": [
+      "pressure",
+      "support"
+    ],
+    "file": "media/video/ti-reshavash-05-stapkite.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/ti-reshavash-05-stapkite",
+    "uploadDate": "2026-12-25",
+    "duration": "PT0M29S",
+    "transcript": [
+      "Тръгна след другите.",
+      "Можеш да спреш.",
+      "И да завиеш.",
+      "Една крачка не е целият път.",
+      "Ти решаваш накъде.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "scenario",
+        "ref": "s09-priyatel-v-risk"
+      },
+      {
+        "type": "handbook",
+        "ref": "informiran-izbor"
+      }
+    ],
+    "download": {
+      "file": "ti-reshavash-05-stapkite-1080x1920.mp4",
+      "size": "56 MB"
+    }
   }
 ]

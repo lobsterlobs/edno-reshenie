@@ -216,6 +216,7 @@ export function videoPage(ctx, d, v, idx) {
       ${expert}
     </header>
     ${playerHtml(ctx, d, page, v)}
+    ${v.download ? `<p class="player__download"><a class="btn btn--ink" href="${ctx.cfg.videoDownloads}${v.download.file}" download>Изтегли видеото <span>MP4, 1080x1920, ${v.download.size}</span></a></p>` : ''}
     ${v.afterPlayer || ''}
     <noscript><p class="notice">За да гледаш видеото, е нужен включен JavaScript или <a href="${ctx.prefix(page.route) + v.file}">отвори файла директно</a>.</p></noscript>
     <div class="prose">
