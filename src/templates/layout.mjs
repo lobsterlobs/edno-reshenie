@@ -125,6 +125,11 @@ ${list(f.aboutLinks)}
     </nav>
   </div>
   <div class="wrap site-footer__legal">
+    <div class="site-footer__funding">
+      <span class="site-footer__gerb"><img src="${ctx.asset(page, f.funding.logo)}" alt="${esc(f.funding.logoAlt)}" width="52" height="52" loading="lazy" decoding="async"></span>
+      <p><strong>${esc(f.funding.institution)}</strong><br>${esc(f.funding.programme)}</p>
+    </div>
+    <p>${esc(f.funding.note)}</p>
 ${f.legal.map((p) => `    <p>${esc(p)}</p>`).join('\n')}
 ${ctx.counterHtml || ''}  </div>
 </footer>
