@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Комбинирано е по-яко | ЕДНО РЕШЕНИЕ</title>
+<style>@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Оформление: „три стаи едновременно". Купонът тече в кухнята, хола и на балкона наведнъж. Виждаш само стаята, в която си; в другите нещата продължават и се трупат пропуснати реплики.
+   Решението ти променя какво правят другите, а накрая „Твоят път" показва какво си видял и какво си пропуснал. */
+:root{
+  --bg:#D9DBD7; --card:#FFFFFF; --ink:#16181C; --muted:#5C616B; --line:#E1E3E0;
+  --K:#C9971C; --K-soft:#FBF1D6; --H:#1F7A78; --H-soft:#DDF0EF; --B:#7A3E7A; --B-soft:#F1E2F1;
+  --warn:#C2410C; --warn-soft:#FFE6D6; --calm:#1F7A5A; --calm-soft:#DCF1E7; --amber-soft:#FBEFD2; --mid:#8A5A00; --risk:#B8340F; --risk-soft:#FFE3DA;
+  --f-serif:'ER Serif','Source Serif 4',Georgia,serif; --f-sans:'ER Sans','Source Sans 3',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;background:#CFD1CC;color:var(--ink)}
+body{font:17px/1.45 var(--f-sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--H);outline-offset:3px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}
+.app{max-width:1000px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center;padding-block:24px}
+.info{display:grid;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px}
+.brand i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.brand i::after{content:"";width:7px;height:7px;border-radius:50%;background:#F2542D}
+.kicker{font-size:13px;color:var(--muted);font-weight:600}
+h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
+.draft{justify-self:start;font-size:12px;color:var(--muted);border:1px dashed #9EA3AA;border-radius:6px;padding:2px 8px}
+.info p{margin:0;color:var(--muted);max-width:42ch}
+
+.phone{position:relative;height:min(860px,calc(100dvh - 48px));min-height:600px;border-radius:26px;overflow:hidden;background:var(--bg);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;box-shadow:0 20px 50px -28px rgba(20,23,38,.6)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ink);color:#fff}
+.band{font-size:11px;font-weight:800;letter-spacing:.1em;background:#F2542D;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.dots{display:flex;gap:4px;flex:1}
+.dots i{height:3px;flex:1;border-radius:9px;background:#343746}
+.dots i.done{background:#fff}.dots i.now{background:#F2542D}
+.tg{border:1.5px solid #3D4050;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tg[aria-pressed="true"]{background:#fff;color:var(--ink)}
+
+/* стаите */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px 0;background:var(--bg)}
+.rt{position:relative;border:0;border-radius:12px 12px 0 0;padding:8px 6px 9px;background:rgba(255,255,255,.45);cursor:pointer;display:grid;gap:1px;text-align:left;border-top:4px solid transparent}
+.rt b{font-size:14px}
+.rt small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt[aria-selected="true"]{background:var(--card)}
+.rt.K{border-top-color:var(--K)}.rt.H{border-top-color:var(--H)}.rt.B{border-top-color:var(--B)}
+.rt .un{position:absolute;right:6px;top:6px;min-width:20px;height:20px;border-radius:99px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:none;place-items:center;padding:0 5px}
+.rt .un.on{display:grid}
+.rt .un.alert{background:var(--warn);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{transform:scale(1.15)}}
+.rt .you{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink)}
+.room{position:relative;min-height:0;overflow:auto;background:var(--card);padding:10px 16px 14px;display:grid;align-content:start;gap:10px;overscroll-behavior:contain}
+.who{position:sticky;top:-10px;z-index:2;background:var(--card);padding-top:8px;margin-top:-8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.who .lbl{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin-right:2px}
+.p{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:2px 8px 2px 2px;border-radius:99px;background:#F3F4F2;transition:background .3s,box-shadow .3s}
+.p i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:800;color:#fff}
+.p.look{box-shadow:0 0 0 2px var(--warn);background:var(--warn-soft)}
+.p.look::after{content:"гледа те";font-size:10.5px;color:var(--warn);font-weight:800}
+.p.me{background:var(--ink);color:#fff}
+.feed{display:grid;gap:8px}
+.ln{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.35;animation:in .35s ease-out}
+.ln b{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+.ln.dir{grid-template-columns:1fr;font-style:italic;color:var(--muted);font-size:14.5px}
+.ln.you b{color:var(--ink)}
+.ln.warn{background:var(--warn-soft);border-radius:10px;padding:6px 8px;margin:0 -8px}
+.ln.warn.dir{color:var(--warn);font-style:normal;font-weight:700}
+.ln.old{opacity:.5}
+.fuzz .ln:not(.old) span{filter:blur(.9px)}
+.fuzz .ln:not(.old) span em{filter:blur(2.5px);font-style:normal}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.clock{margin-left:auto;font:800 12px var(--f-sans);font-variant-numeric:tabular-nums;background:var(--ink);color:#fff;padding:2px 8px;border-radius:99px}
+.miss{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;display:grid;gap:3px}
+.miss button{all:unset;cursor:pointer;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.miss button:focus-visible{outline:3px solid var(--H);outline-offset:2px;border-radius:4px}
+
+/* листът */
+.sheet{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:9px;max-height:min(50vh,440px);overflow:auto;background:#F7F7F5;border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.4)}
+.when{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.sheet h2{font:700 20px/1.2 var(--f-serif);margin:0;text-wrap:balance}
+.sheet p{margin:0;font-size:15.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.go{background:var(--ink);color:#fff}
+.btn.wide{flex:1}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:#fff}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt b{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.opt span{font-weight:700}.opt small{color:var(--muted);font-size:13px}
+.opt.seen{opacity:.55}
+.timer{height:5px;border-radius:9px;background:var(--line);overflow:hidden}.timer i{display:block;height:100%;background:var(--warn);width:100%;transform-origin:left}
+.pill{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.risk{background:var(--risk-soft);color:var(--risk)}.pill.protective{background:var(--calm-soft);color:var(--calm)}.pill.mixed{background:var(--amber-soft);color:var(--mid)}
+.hint{font-size:13.5px;color:var(--muted)}
+.aid{display:grid;gap:6px}
+.aid button{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:15px}
+.aid button b{width:28px;height:28px;border-radius:8px;background:#EEF0EC;display:grid;place-items:center;font-size:13px}
+.aid button.done{border-color:var(--calm);background:var(--calm-soft)}.aid button.done b{background:var(--calm);color:#fff}
+.aid button:disabled{opacity:.45;cursor:default}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:700;font-size:13.5px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.say{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14.5px}
+.say b{display:block;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.rf{font-size:11px;font-weight:800;color:var(--muted);margin-left:1px}
+.tl{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 4px}
+.tl button{flex:none;border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;font-size:12.5px;font-weight:800;cursor:pointer;display:grid;gap:2px;text-align:left;min-width:74px}
+.tl button small{font-weight:700;color:var(--muted);font-size:11px}
+.tl button[aria-pressed="true"]{border-color:var(--warn);background:var(--warn-soft)}
+.fact{display:grid;gap:3px;border-left:4px solid var(--warn);background:#fff;border-radius:0 10px 10px 0;padding:8px 11px;font-size:14.5px}
+.fact b{font-size:11px;letter-spacing:.08em;color:var(--warn);text-transform:uppercase}
+.srcd summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.srcd summary::-webkit-details-marker{display:none}
+.srcd summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1.5px solid currentColor;font-weight:800;opacity:.7}
+.srcd[open] summary::before{content:"-"}
+.srcs{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px}
+.srcs li{display:grid;gap:1px}.srcs a{font-weight:700;color:inherit;text-underline-offset:3px}.srcs span{opacity:.7;font-size:12px}
+ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding-bottom:9px;position:relative;font-size:15px}
+.path li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink);margin:5px 0 0 5px}
+.path li::after{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}
+.path li:last-child::after{display:none}
+.path small{display:block;color:var(--muted);font-size:13px}
+.trail{display:flex;gap:3px;flex-wrap:wrap}.trail i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:800 10.5px var(--f-sans);font-style:normal;color:#fff}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:860px){
+  body{padding-left:0;padding-right:0}
+  .app{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+  .info{display:none}
+  .phone{height:100dvh;min-height:0;border-radius:0;box-shadow:none}
+  .top{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .sheet,.room{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .rooms{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+}
+.demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Купон в апартамент. Вече сте пийнали, когато някой вади пликче с хапчета и ги оставя на масата. Никой не знае какво точно има в тях. Приятелят ти взима...">
+<link rel="canonical" href="https://ednoreshenie.bg/situacii/s08-smesvane/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ЕДНО РЕШЕНИЕ">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="„Комбинирано е по-яко“">
+<meta property="og:description" content="Купон в апартамент. Вече сте пийнали, когато някой вади пликче с хапчета и ги оставя на масата. Никой не знае какво точно има в тях. Приятелят ти взима...">
+<meta property="og:url" content="https://ednoreshenie.bg/situacii/s08-smesvane/">
+<meta property="og:image" content="https://ednoreshenie.bg/og/situacii-s08-smesvane.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="„Комбинирано е по-яко“ - ЕДНО РЕШЕНИЕ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ednoreshenie.bg/og/situacii-s08-smesvane.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Начало","item":"https://ednoreshenie.bg/"},{"@type":"ListItem","position":2,"name":"Ситуации","item":"https://ednoreshenie.bg/situacii/"},{"@type":"ListItem","position":3,"name":"„Комбинирано е по-яко“","item":"https://ednoreshenie.bg/situacii/s08-smesvane/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://ednoreshenie.bg/situacii/s08-smesvane/#resource","name":"„Комбинирано е по-яко“","description":"Купон в апартамент. Вече сте пийнали, когато някой вади пликче с хапчета и ги оставя на масата. Никой не знае какво точно има в тях. Приятелят ти взима едно.","url":"https://ednoreshenie.bg/situacii/s08-smesvane/","inLanguage":"bg","learningResourceType":"интерактивна ситуация","interactivityType":"active","isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","audienceType":"Млади хора на 15-19 години","suggestedMinAge":15,"suggestedMaxAge":19},"about":[{"@type":"Thing","name":"Наркотични и други вещества"},{"@type":"Thing","name":"Алкохол"},{"@type":"Thing","name":"Натиск от връстници"}],"educationalUse":"превенция","publisher":{"@type":"Organization","@id":"https://ednoreshenie.bg/#organization","name":"Фондация „Център за обществена превенция и развитие“"},"image":"https://ednoreshenie.bg/assets/v-91d0cc2ad8/img/scenarios/s08-preview.webp"}</script>
+<style>.skip-link{position:absolute;left:8px;top:-100px;z-index:100;background:#12172B;color:#fff;padding:12px 16px;border-radius:8px;font:700 16px/1.2 system-ui,sans-serif}.skip-link:focus{top:8px}.demo-bar a{position:relative}.demo-bar a::after{content:"";position:absolute;inset:-12px -8px}</style>
+</head>
+<body><a class="skip-link" href="#main">Към съдържанието</a><div class="demo-bar"><a href="../">‹ Всички ситуации</a><a href="../../">Начало</a></div><main class="app" id="main">
+  <section class="info" aria-label="За ситуацията">
+    <div class="brand"><i></i>ЕДНО РЕШЕНИЕ</div>
+    <div><div class="kicker">Ситуация 8 · Смесване на вещества</div><h1>„Комбинирано е по-яко“</h1></div>
+    <p>Купонът тече в три стаи едновременно. Виждаш само стаята, в която си. Докато си там, в другите нещо се случва.</p>
+    <p>Работи с докосване, мишка и клавиатура.</p>
+  </section>
+
+  <section class="phone" aria-label="Интерактивна ситуация">
+    <div class="top">
+      <span class="band">СИТУАЦИЯ 8</span>
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button type="button" class="tg" id="tCalm" aria-pressed="false">Без движение</button>
+    </div>
+    <div class="rooms" role="tablist" aria-label="Стаи" id="tabs"></div>
+    <div class="room" id="room" role="tabpanel" tabindex="-1"></div>
+    <div class="sheet" id="sheet" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const SOURCES={"who-ecig-2024":{"institution":"Световна здравна организация","title":"Tobacco: E-cigarettes (въпроси и отговори)","year":"2024","url":"https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"},"espad-2024":{"institution":"ESPAD","title":"ESPAD Report 2024 (данни за България)","year":"2024","url":"https://www.espad.org/sites/default/files/espad-report-2024.pdf"},"who-tobacco-2026":{"institution":"Световна здравна организация","title":"Tobacco and nicotine (информационен лист)","year":"2026","url":"https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco"},"who-alcohol-2024":{"institution":"Световна здравна организация","title":"Alcohol (информационен лист)","year":"2024","url":"https://www.who.int/news-room/fact-sheets/detail/alcohol"},"who-europe-alcohol-2024":{"institution":"СЗО, Регионален офис за Европа","title":"Alcohol use (информационен лист)","year":"2024","url":"https://www.who.int/europe/news-room/fact-sheets/item/alcohol-use"},"who-n2o-2023":{"institution":"СЗО, Експертен комитет по лекарствена зависимост","title":"Pre-review report: Nitrous oxide (46th ECDD)","year":"2023","url":"https://cdn.who.int/media/docs/default-source/46th-ecdd/nitrous-oxide_46th-ecdd_critical-review_public-version.pdf"},"euda-n2o":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"Recreational nitrous oxide use in Europe: situation, risks, responses","year":"","url":"https://www.euda.europa.eu/publications/topic-overviews/recreational-nitrous-oxide-use-europe-situation-risks-responses_en"},"ncpha-n2o-2025":{"institution":"Национален център по обществено здраве и анализи","title":"Райският газ - забавление с фатални последици","year":"2025","url":"https://ncpha.government.bg/post/2025-07-01-raiskiat-gaz-zabavlenie-s-fatalni-posledici-759.html"},"brc-first-aid":{"institution":"Български Червен кръст","title":"Първа помощ на пострадал","year":"","url":"https://www.redcross.bg/activities/activities4/first_help"},"erc-2025-first-aid":{"institution":"Европейски съвет по ресусцитация","title":"European Resuscitation Council Guidelines 2025: First Aid","year":"2025","url":"https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"},"euda-mdma-2025":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"MDMA - the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/mdma_en"},"euda-recreational-2022":{"institution":"Агенция на ЕС по наркотиците (тогава EMCDDA)","title":"Recreational settings and drugs: health and social responses","year":"2022","url":"https://www.euda.europa.eu/best-practice/briefings/nightlife-festival-and-other-recreational-settings"},"euda-sc-profile":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Synthetic cannabinoids and 'Spice' drug profile","year":"","url":"https://euda.europa.eu/publications/drug-profiles/synthetic-cannabinoids_en"},"euda-sc-spotlight":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Spotlight on… Synthetic cannabinoids","year":"2023","url":"https://www.euda.europa.eu/spotlights/synthetic-cannabinoids_en"},"euda-edr-2025-nps":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Нови психоактивни вещества: настоящата ситуация в Европа (Европейски доклад за наркотиците 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/new-psychoactive-substances_bg"},"who-ecdd-mdmb4en":{"institution":"Световна здравна организация, Експертен комитет по лекарствена зависимост","title":"Critical Review Report: MDMB-4en-PINACA","year":"2020","url":"https://cdn.who.int/media/docs/default-source/controlled-substances/43rd-ecdd/mdmb-4en-pinaca-review-2020_b19597c3-ac7e-44bc-b4db-a40150a428c8.pdf"},"ncpha-nps-2025":{"institution":"НЦОЗА","title":"Александър Панайотов: Всяка седмица в Европа излиза по едно ново психоактивно вещество","year":"2025","url":"https://ncpha.government.bg/post/2025-02-11-aleksandur-panaiotov-vsiaka-sedmica-v-evropa-izliza-po-edno-novo-psihoaktivno-veshtestvo-725.html"},"who-stress-2026":{"institution":"Световна здравна организация","title":"Stress (въпроси и отговори)","year":"2026","url":"https://www.who.int/news-room/questions-and-answers/item/stress"},"who-adolescent-mh-2025":{"institution":"Световна здравна организация","title":"Mental health of adolescents (информационен лист)","year":"2025","url":"https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"},"who-dwm-2020":{"institution":"Световна здравна организация","title":"Doing What Matters in Times of Stress: An Illustrated Guide","year":"2020","url":"https://www.who.int/publications/i/item/9789240003927"},"euda-edr-2025-deaths":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Drug-induced deaths: the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/drug-induced-deaths_en"},"cdc-alcohol-drugs-2025":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"Drinking Alcohol While Using Other Drugs Can Be Deadly","year":"2025","url":"https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html"},"nida-signs-2022":{"institution":"Национален институт за злоупотреба с наркотици на САЩ (NIDA)","title":"What Are the Signs of Having a Problem With Drugs?","year":"2022","url":"https://nida.nih.gov/drug-topics/parents-educators/conversation-starters/what-are-signs-having-problem-drugs"},"hc-help-friend-2024":{"institution":"Министерство на здравеопазването на Канада (Health Canada)","title":"How to talk to a family member or friend about their drug or alcohol use","year":"2024","url":"https://www.canada.ca/en/health-canada/services/substance-use/talking-about-drugs/help-friend.html"},"cdc-connectedness-2024":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"School Connectedness Helps Students Thrive","year":"2024","url":"https://www.cdc.gov/youth-behavior/school-connectedness/index.html"},"sacp-116111":{"institution":"Държавна агенция за закрила на детето","title":"Национална телефонна линия за деца 116 111","year":"","url":"https://sacp.government.bg/"}};
+const srcList=ids=>`<details class="srcd"><summary>Източници</summary><ol class="srcs">${ids.map(id=>SOURCES[id]).filter(Boolean).map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a><span>${x.institution}${x.year?', '+x.year:''}</span></li>`).join('')}</ol></details>`;
+
+(()=>{
+const $=s=>document.querySelector(s);
+const roomEl=$('#room'), sheet=$('#sheet'), tabs=$('#tabs');
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setCalm(v){calm=v;document.documentElement.classList.toggle('calm',v);$('#tCalm').setAttribute('aria-pressed',String(v));}
+setCalm(calm);$('#tCalm').onclick=()=>setCalm(!calm);
+let timers=[];const later=(fn,ms)=>timers.push(setTimeout(fn,calm?Math.min(ms,60):ms));const clearT=()=>{timers.forEach(clearTimeout);timers=[];};
+function dots(i){$('#dots').querySelectorAll('i').forEach((x,k)=>x.className=k<i?'done':k===i?'now':'');}
+
+/* ---------- хората ---------- */
+const PPL={ti:['Ти','#16181C'],nik:['Ники','#2F5DB8'],dara:['Дара','#1F7A5A'],kri:['Криси','#B5487E'],teo:['Тео','#8A5A1C'],ema:['Ема','#6E56C6']};
+const ROOMS={K:['Кухнята','K'],H:['Хола','H'],B:['Балкона','B']};
+const RN={K:'Кухня',H:'Хол',B:'Балкон'};
+
+/* ---------- състояние ---------- */
+let LOG={K:[],H:[],B:[]}, SEEN={K:0,H:0,B:0}, CUR='H', HERE={K:[],H:[],B:[]}, LOOK=[], CLOCK='22:40', ALERT={K:0,H:0,B:0}, TRAIL=[], MISSED=[], fuzz=false;
+const seenPaths=new Set(), path=[];
+function reset(){LOG={K:[],H:[],B:[]};SEEN={K:0,H:0,B:0};CUR='H';HERE={K:[],H:[],B:[]};LOOK=[];ALERT={K:0,H:0,B:0};TRAIL=[];MISSED=[];fuzz=false;}
+/* ред: ['nik','текст'] реплика; ['*','ремарка']; трети елемент 'w' = тревожно */
+function add(r,lines){lines.forEach(l=>LOG[r].push({w:l[0],t:l[1],warn:l[2]==='w',at:CLOCK}));}
+function tick(beat){
+  CLOCK=beat.t;if(beat.here)HERE={...HERE,...beat.here};if(beat.look!==undefined)LOOK=beat.look;
+  ['K','H','B'].forEach(r=>{if(beat[r]){add(r,beat[r]);if(beat[r].some(l=>l[2]==='w')&&r!==CUR)ALERT[r]=1;}});
+  if(beat.move)CUR=beat.move;
+  // какво пропускаш: тревожните редове в стая, която не гледаш
+  ['K','H','B'].forEach(r=>{if(r!==CUR&&beat[r])beat[r].filter(l=>l[2]==='w').forEach(l=>MISSED.push([beat.t,RN[r],l[1]]));});
+  TRAIL.push(CUR);draw();
+}
+function go(r){if(r===CUR)return;CUR=r;ALERT[r]=0;
+  // ако отидеш в стая с пропуснато тревожно, то вече не е пропуснато
+  MISSED=MISSED.filter(m=>m[1]!==RN[r]);
+  TRAIL[TRAIL.length-1]=r;draw(true);if(S._onGo)S._onGo(r);}
+function draw(focus){
+  tabs.innerHTML=['K','H','B'].map(r=>{const un=LOG[r].length-(r===CUR?LOG[r].length:SEEN[r]);const here=HERE[r].includes('ti')||r===CUR;
+    return `<button type="button" role="tab" class="rt ${r}" id="t${r}" aria-selected="${r===CUR}" aria-controls="room" tabindex="${r===CUR?0:-1}"><span class="you">${r===CUR?'ТИ СИ ТУК':''}</span><b>${ROOMS[r][0]}</b><small>${HERE[r].filter(p=>p!=='ti').map(p=>PPL[p][0]).join(', ')||'празно'}</small><span class="un ${un>0?'on':''} ${ALERT[r]&&r!==CUR?'alert':''}" aria-label="${un} нови">${un>0?un:''}</span></button>`;}).join('');
+  tabs.querySelectorAll('.rt').forEach(b=>{b.onclick=()=>go(b.id.slice(1));b.onkeydown=e=>{const o=['K','H','B'];let i=o.indexOf(b.id.slice(1));if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();i=(i+(e.key==='ArrowRight'?1:2))%3;go(o[i]);$('#t'+o[i]).focus();}};});
+  const r=CUR,prev=SEEN[r];SEEN[r]=LOG[r].length;
+  const ppl=[...new Set(['ti',...HERE[r].filter(p=>p!=='ti')])];
+  roomEl.className='room'+(fuzz?' fuzz':'');roomEl.setAttribute('aria-labelledby','t'+r);
+  const others=['K','H','B'].filter(x=>x!==r&&LOG[x].length>SEEN[x]);
+  roomEl.innerHTML=`<div class="who"><span class="lbl">${ROOMS[r][0].toUpperCase()}</span>${ppl.map(p=>`<span class="p ${p==='ti'?'me':''} ${LOOK.includes(p)&&r===S._lookRoom?'look':''}"><i style="background:${PPL[p][1]}">${PPL[p][0].slice(0,2)}</i>${PPL[p][0]}</span>`).join('')}<span class="clock">${CLOCK}</span></div>
+   <div class="feed">${LOG[r].map((l,i)=>l.w==='*'?`<div class="ln dir ${l.warn?'warn':''} ${i<prev-4?'old':''}"><span>${l.t}</span></div>`:`<div class="ln ${l.w==='ti'?'you':''} ${l.warn?'warn':''} ${i<prev-4?'old':''}"><b style="color:${PPL[l.w][1]}">${PPL[l.w][0]}</b><span>${l.t}</span></div>`).join('')||'<p class="hint">Тук още нищо не се случва.</p>'}</div>
+   ${others.length?`<div class="miss">${others.map(x=>`<span>Междувременно в ${ROOMS[x][0].toLowerCase()}: ${LOG[x].length-SEEN[x]} нови. <button type="button" data-go="${x}">Отиди</button></span>`).join('')}</div>`:''}`;
+  roomEl.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  roomEl.scrollTop=roomEl.scrollHeight;
+}
+
+/* ---------- лист ---------- */
+function scene(o){
+  if(!o.keep)clearT();dots(o.step);
+  sheet.innerHTML=(o.when?`<div class="when">${o.when}</div>`:'')+(o.pill?`<span class="pill ${o.pill[1]}">${o.pill[0]}</span>`:'')+(o.h?`<h2 tabindex="-1">${o.h}</h2>`:'')+(o.p?`<p>${o.p}</p>`:'')+(o.html||'');
+  if(o.btns!==null){const r=document.createElement('div');r.className='row';(o.btns||[{t:'Продължи',go:o.next,cls:'go wide'}]).forEach(b=>{const x=document.createElement('button');x.type='button';x.className='btn '+(b.cls||'');x.textContent=b.t;x.onclick=b.go;r.appendChild(x);});sheet.appendChild(r);}
+  sheet.scrollTop=0;if(o.after)o.after();
+  const h=sheet.querySelector('h2');if(h&&o.focus!==false&&document.activeElement&&document.activeElement!==document.body&&!tabs.contains(document.activeElement))h.focus({preventScroll:true});
+}
+/* поредица от моменти: всеки „Продължи" мести часовника и добавя реплики във всички стаи */
+function run(beats,i,done,opt={}){
+  if(i>=beats.length){done();return;}
+  const b=beats[i];tick(b);
+  scene({step:opt.step??0,when:b.t+(opt.tag?' · '+opt.tag:''),h:b.h||'',p:b.p||'',html:(b.hint?`<p class="hint">${b.hint}</p>`:''),pill:b.pill,
+    btns:b.btns?b.btns(()=>run(beats,i+1,done,opt)):[{t:b.next||'Продължи',go:()=>run(beats,i+1,done,opt),cls:'go wide'}]});
+}
+
+/* ---------- началото: еднакво за всички ---------- */
+const INTRO=[
+ {t:'22:40',here:{K:['teo','ema'],H:['ti','kri','dara'],B:['nik']},h:'Купон у Криси',p:'Музиката е силна. Ти си в хола. Горе са трите стаи: докосни някоя, за да видиш какво става там.',
+  H:[['*','Криси пуска песен, която всички знаят. Дара танцува с чаша в ръка.'],['kri','Ей, кой иска още нещо за пиене?']],
+  K:[['*','Тео и Ема на масата. Тео рови в джоба си.'],['teo','Имам нещо по-интересно от бирата.']],
+  B:[['*','Ники е сам на балкона, гледа телефона.'],['nik','...']]},
+ {t:'22:52',h:'Вечерта върви',p:'Всички вече са пили по нещо. Виж какво става в другите стаи.',
+  H:[['dara','Тая песен пак ли? 😂'],['kri','Пак!']],
+  K:[['teo','Кой е готов за нещо по-силно?'],['ema','Какво е?'],['teo','Ще видиш. С алкохол хваща двойно.']],
+  B:[['nik','Скучно ми е. Отивам до кухнята.'],['*','Ники влиза вътре.']],here:{B:[],K:['teo','ema','nik']}},
+ {t:'23:00',move:'K',here:{K:['teo','ema','nik','ti'],H:['kri','dara']},h:'Ники те вика в кухнята',p:'Тео е извадил пликче с хапчета и го е оставил на масата.',
+  K:[['nik','Ела, ела! Виж какво има Тео.'],['*','Пликче с бели хапчета. Никой не знае какво точно има в тях.'],['teo','От един познат. С алкохол хваща двойно, ще видите.'],['*','Ники взима едно.']],
+  H:[['kri','Къде отидоха всички?'],['dara','В кухнята, май.']]},
+];
+const PRESS=[['teo','Е? Ти?'],['ema','Аз ще взема само ако и ти вземеш.'],['nik','Хайде бе, пробвай с мен.'],['teo','Не бъди такъв. Всички взимаме.']];
+
+const OPTS=[
+ {id:'a',t:'Вземам. Другите са добре.',s:'Ники вече взе. Нищо му няма.'},
+ {id:'b',t:'Отказвам и минавам на вода.',s:'Излизам от кухнята.'},
+ {id:'c',t:'Отказвам, но оставам до Ники.',s:'Той вече взе. Някой трябва да внимава.'}
+];
+const NAMES={a:'Взе хапчето',b:'Отказа и мина на вода',c:'Отказа и остана до Ники'};
+
+/* ---------- трите пътя ---------- */
+const PATHS={
+ a:[
+  {t:'23:05',here:{K:['teo','ema','nik','ti']},look:[],h:'Взимаш',p:'Ема веднага взима и тя: „Щом и ти...“. Тео се смее.',
+   K:[['ti','Добре, давай.'],['ema','Щом и ти... дай и на мен.'],['teo','Ето така!'],['*','Ема взима. Дара наднича от вратата и излиза, без да каже нищо.']],
+   H:[['dara','Те там взимат нещо. Не ми харесва.'],['kri','Остави ги.']]},
+  {t:'23:35',fuzz:1,here:{K:['teo'],H:['ti','ema','kri','dara'],B:['nik']},move:'H',h:'Нещо не е наред',p:'Сърцето ти бие много бързо. Горещо ти е. Думите на другите стигат до теб на парчета.',
+   H:[['ti','Защо е толкова <em>горещо</em> тук?'],['dara','Добре ли си? <em>Пребледнял</em> си.'],['ema','На мен ми е <em>супер</em>, на теб?']],
+   B:[['*','Ники излиза сам на балкона. Трепери, макар че е топло.','w'],['nik','Нещо ми е зле...','w']],
+   K:[['teo','Къде отидоха всички?']]},
+  {t:'00:10',fuzz:1,h:'Трудно се съсредоточаваш',p:'Опитваш се да намериш Ники. Не помниш кога го видя за последно.',
+   H:[['dara','Виждал ли си Ники?'],['ti','Беше... <em>не знам</em>.']],
+   B:[['*','Ники е седнал на пода на балкона. Повърна.','w'],['*','Не отговаря, когато Криси го вика през вратата.','w']]},
+  {t:'00:25',move:'B',fuzz:0,here:{B:['nik','dara','teo','ti','kri'],H:['ema']},h:'Дара вика от балкона',p:'Тичаш натам. Още ти се вие свят, но трябва да помогнеш.',
+   B:[['dara','Ники не отговаря! Елате!','w'],['teo','Само е пиян, ще му мине. Не звънете на никого.'],['*','Ники лежи. Очите му са затворени.','w']]}
+ ],
+ b:[
+  {t:'23:05',here:{K:['teo','ema','nik'],H:['ti','kri','dara']},move:'H',look:[],h:'Отказваш',p:'Наливаш си вода и излизаш. Дара тръгва след теб: „И аз не.“',
+   H:[['ti','Аз съм на вода до края.'],['dara','И аз не взимам. Видя ли как ги гледаше Тео?'],['kri','Добре сте вие.']],
+   K:[['ema','Щом не взимат, и аз няма.'],['teo','Скучни сте.'],['*','Ема връща хапчето в пликчето. Ники е взел вече.']]},
+  {t:'23:35',hint:'Ако искаш, провери другите стаи. Вечерта не те чака.',h:'В хола е по-спокойно',p:'Дара ти разказва за контролното. Пиеш вода.',
+   H:[['dara','Утре имам контролно, ама няма да спя, гарантирам.'],['ti','Ще оцелееш.']],
+   B:[['*','Ники излиза сам на балкона. Трепери, макар че е топло.','w'],['nik','Нещо ми е зле...','w']],here:{B:['nik'],K:['teo','ema']},
+   K:[['teo','Къде изчезна Ники?']]},
+  {t:'00:10',h:'Минава половин час',p:'Музиката е още по-силна.',
+   H:[['kri','Пускам последната и стига!'],['dara','Ники къде е?']],
+   B:[['*','Ники е седнал на пода. Повърна.','w'],['*','Не отговаря, когато Криси го вика през вратата.','w']]},
+  {t:'00:20',move:'B',here:{B:['nik','dara','teo','ti','kri']},h:'Криси вика от балкона',p:'Отиваш веднага. Ти си трезвен и мислиш ясно.',
+   B:[['kri','Ники не отговаря! Елате!','w'],['teo','Само е пиян, ще му мине. Не звънете на никого.'],['*','Ники лежи. Очите му са затворени.','w']]}
+ ],
+ c:[
+  {t:'23:05',here:{K:['teo','ema','nik','ti']},look:[],h:'Отказваш, но оставаш',p:'Ема взима, защото Ники взе. Ти оставаш при Ники с вода.',
+   K:[['ti','Не, мерси. Ама оставам тук.'],['ema','Аз ще взема, Ники взе.'],['teo','Ти си си загубил.'],['nik','Ще видиш, ще ми е супер.']]},
+  {t:'23:35',move:'B',here:{K:['teo','ema'],B:['nik','ti']},h:'Ники иска въздух',p:'Излизате на балкона. Той говори бързо и се смее без причина.',
+   B:[['nik','Горещо ми е. Много ми е горещо.','w'],['ti','Дръж водата. Седни.'],['*','Ръцете му треперят.','w']],
+   H:[['dara','Къде са всички?'],['kri','На балкона май.']]},
+  {t:'23:55',h:'Нещо не е наред',p:'Ники обърква думите. После казва, че му се гади.',
+   B:[['nik','Не мога... не помня какво казах.','w'],['*','Ники повръща над парапета.','w'],['ti','Дара! Ела на балкона!']],here:{B:['nik','ti','dara']},
+   H:[['dara','Идвам!']]},
+  {t:'00:05',here:{B:['nik','ti','dara','teo','kri']},h:'Ники ляга на пода',p:'Очите му се затварят. Не отговаря, когато го викаш. Тео излиза.',
+   B:[['ti','Ники! Чуваш ли ме?','w'],['teo','Само е пиян, ще му мине. Не звънете на никого.'],['*','Ники не отговаря.','w']]}
+ ]
+};
+
+/* ---------- първа помощ ---------- */
+function aid(id){
+  const steps=[
+   ['r','Викам го силно и леко го разтърсвам за раменете','Не реагира.'],
+   ['b','Проверявам дали диша нормално (до 10 секунди)','Диша. Бавно, но диша.'],
+   ['c','Звъня на 112, на високоговорител','Операторът пита адреса и какво се е случило.'],
+   ['p','Обръщам го в странично стабилно положение','Лежи на една страна, главата леко назад.'],
+   ['s','Оставам при него и следя дишането','Дара отваря вратата на екипа.']];
+  let done=[];
+  const html=()=>`<div class="aid">${steps.map((s,i)=>`<button type="button" data-s="${s[0]}" class="${done.includes(s[0])?'done':''}" ${done.includes(s[0])||i>done.length?'disabled':''}><b>${done.includes(s[0])?'✓':i+1}</b><span>${s[1]}</span></button>`).join('')}</div><p class="hint" id="aidh">${done.length?steps[done.length-1][2]:'Тео казва да не звъните. Ти решаваш какво правиш.'}</p>`;
+  const render=()=>{scene({step:2,keep:1,pill:null,when:CLOCK+' · НИКИ НЕ РЕАГИРА',h:done.length<steps.length?'Какво правиш сега?':'Линейката идва',html:html()+(done.includes('c')?`<div class="say"><b>КАЖИ НА ОПЕРАТОРА</b>Адреса. Че приятелят ти не реагира, но диша. Какво е пил и че е взел непознато хапче.</div>`:''),
+     btns:done.length<steps.length?[{t:'„Да изчакаме да мине“',go:()=>wait()}]:[{t:'Продължи',go:()=>S[id+'End'](),cls:'go wide'}],
+     after:()=>{sheet.querySelectorAll('.aid button:not(:disabled)').forEach(b=>b.onclick=()=>{done.push(b.dataset.s);
+        const msg={r:[['ti','Ники! Ники!'],['*','Не реагира.','w']],b:[['*','Гърдите му се надигат. Диша.']],c:[['ti','Звъня на 112.'],['teo','Ти луд ли си?'],['dara','Звъни. Аз отварям вратата.']],p:[['*','Обръщате го на една страна.']],s:[['*','Чакате. Ти не го оставяш.']]}[b.dataset.s];
+        add('B',msg);draw();render();const nb=sheet.querySelector('.aid button:not(:disabled)');nb&&nb.focus();});}});
+     const wb=[...sheet.querySelectorAll('.row .btn')].find(x=>x.textContent.startsWith('„Да'));if(wb&&done.includes('c'))wb.remove();};
+  const wait=()=>{add('B',[['teo','Видя ли? Само е пиян.'],['*','Минават минути. Ники още не реагира. Дара не издържа и звъни сама на 112.','w']]);S._waited=1;draw();
+     scene({step:2,keep:1,when:CLOCK+' · ЧАКАНЕ',h:'Изгубени минути',p:'Тео искаше да не звънете. Но когато някой не реагира, чакането е най-опасното. Дара вече звъни.',btns:[{t:'Помагам на Дара',go:()=>{if(!done.includes('c'))done.push('r','b','c').toString();done=[...new Set(['r','b','c',...done])];render();},cls:'go wide'}]});};
+  render();
+}
+
+/* ---------- сцени ---------- */
+const S={
+ s1:()=>{reset();S._waited=0;draw();run(INTRO,0,()=>S.press(),{step:0});},
+ press:()=>{S._lookRoom='K';LOOK=['teo','ema','nik'];let i=0;
+   const step=()=>{if(i<PRESS.length){add('K',[PRESS[i]]);draw();i++;later(step,1100);}else S.choose();};
+   scene({step:0,when:'23:01 · КУХНЯТА',h:'Всички гледат към теб',p:'Тео бута пликчето към теб.',btns:[]});sheet.querySelector('.row').remove();
+   step();},
+ choose:()=>{S._lookRoom='K';LOOK=['teo','ema','nik'];if(CUR!=='K'){CUR='K';}draw();
+   scene({step:1,when:'23:02 · ТВОЯТ ОТГОВОР',h:'Какво правиш?',btns:null,
+   html:`<div class="opts">${OPTS.map((o,i)=>`<button type="button" class="opt${seenPaths.has(o.id)?' seen':''}" data-o="${o.id}"><b>${i+1}</b><span>${o.t}</span><small>${o.s}</small></button>`).join('')}</div>`,
+   after:()=>sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>S.pick(b.dataset.o))});},
+ pick:id=>{clearT();seenPaths.add(id);S._p=id;LOOK=[];S._lookRoom=null;
+   const beats=PATHS[id].map(b=>({...b,btns:null}));
+   const runP=(i)=>{if(i>=beats.length){aid(id);return;}const b=beats[i];if(b.fuzz!==undefined)fuzz=!!b.fuzz;tick(b);
+     scene({step:2,when:b.t+' · '+NAMES[id].toUpperCase(),h:b.h,p:b.p,html:b.hint?`<p class="hint">${b.hint}</p>`:'',btns:[{t:i<beats.length-1?'Продължи':(id==='c'?'Реагирай':'Тичаш към балкона'),go:()=>runP(i+1),cls:'go wide'}]});};
+   runP(0);},
+ aEnd:()=>S.cons('a'),bEnd:()=>S.cons('b'),cEnd:()=>S.cons('c'),
+ cons:id=>{const late=id==='a'||id==='b'||S._waited;
+   const T={
+    a:[['По-рисков път','risk'],'Помогна, но късно и замаян','Взе непознато хапче, защото „другите са добре“. Ема взе, защото ти взе. Когато Ники падна, ти не можеше да мислиш ясно. Дара го намери.'],
+    b:[S._found?['По-защитен път','protective']:['Защитен път, но изпусна момента','mixed'],S._found?'Видя навреме':'Не беше там, където трябваше','Ти и Дара отказахте, и Ема се отказа. '+(S._found?'Провери балкона и видя Ники, докато още говореше. Беше трезвен и помогна веднага.':'Но докато беше в хола, Ники беше сам на балкона. Видя го чак когато Криси извика.')],
+    c:[['По-защитен път','protective'],'Беше до него от началото','Отказа, но не го остави сам. Видя първите признаци и реагира, преди да е станало късно. Ема взе, защото Ники взе.']
+   }[id];
+   path.push(NAMES[id]+(id==='b'?(S._found?', и провери балкона':', но не видя балкона'):'')+(S._waited?', изчака':''));
+   scene({step:2,pill:T[0],when:'00:45 · ЛИНЕЙКАТА',h:T[1],p:T[2]+' Лекарите го взимат. Казвате им какво е пил и че е взел хапче, за което никой не знае какво е.',
+   btns:[{t:'Защо смесването е опасно',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.replay()}]});},
+ replay:()=>{reset();S._waited=0;S._found=0;INTRO.forEach(b=>tick(b));S.choose();},
+ /* обяснение: моментите от нощта */
+ ex:()=>{fuzz=false;draw();
+   const M=[
+    ['23:00','„С алкохол хваща двойно“','Ефектите на две вещества не просто се събират. Повечето смъртни предозирания в Европа включват повече от едно вещество<sup class="rf">[1]</sup>. Алкохолът заедно с други вещества увеличава риска от предозиране и наранявания<sup class="rf">[2]</sup>.'],
+    ['23:00','Непознатото хапче','Никой не знаеше какво има в него. В Европа се продават хапчета с висока сила, а рискът се мени непредвидимо<sup class="rf">[3]</sup>.'],
+    ['23:35','Горещо, сърцето бие','Някои вещества вдигат пулса и кръвното до опасни нива<sup class="rf">[2]</sup>. При спешните случаи с екстази смесването е честа картина, а алкохолът е най-често приеманото заедно с него<sup class="rf">[3]</sup>.'],
+    ['00:05','„Само е пиян“','Смесването на алкохол с някои вещества може да затрудни дишането и да увреди мозъка и други органи<sup class="rf">[2]</sup>. Затова при човек, който не реагира, не се чака.'],
+    ['00:20','112 и странично положение','Ако не реагира, но диша нормално: 112, странично стабилно положение, остани и следи дишането. Ако не диша нормално: 112 и сърдечен масаж по указания на оператора<sup class="rf">[4][5]</sup>.']];
+   scene({step:3,when:'ЗДРАВНО ОБЯСНЕНИЕ',h:'Върни се към моментите от нощта',p:'Докосни всеки момент.',
+     html:`<div class="tl" role="group" aria-label="Моменти от нощта">${M.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${m[0]}<small>${m[1]}</small></button>`).join('')}</div><div id="mbox"></div>`+srcList(['euda-edr-2025-deaths','cdc-alcohol-drugs-2025','euda-mdma-2025','brc-first-aid','erc-2025-first-aid']),
+     btns:[{t:'По-доброто решение',go:()=>S.bt(),cls:'go wide'}],
+     after:()=>sheet.querySelectorAll('.tl button').forEach(b=>b.onclick=()=>{sheet.querySelectorAll('.tl button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const m=M[+b.dataset.i];$('#mbox').innerHTML=`<div class="fact"><b>${m[1]}</b><span>${m[2]}</span></div>`;})});},
+ bt:()=>{scene({step:4,when:'ПО-ДОБРОТО РЕШЕНИЕ',h:'Откажи и не губи приятеля си от поглед',
+   html:`<ol class="st"><li><b>„Не“ е достатъчно.</b> Без обяснения. Вода в ръката помага.</li><li><b>Не оставяй сам човек, който е взел нещо.</b> Особено ако е пил.</li><li><b>Ако не реагира, звъни на 112.</b> Без значение какво казват другите.</li><li><b>Кажи на лекарите какво е взел.</b> Това им помага.</li></ol>`,
+   btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
+ end:()=>{const left=OPTS.filter(o=>!seenPaths.has(o.id));const col={K:'var(--K)',H:'var(--H)',B:'var(--B)'};
+   scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
+   html:`<ol class="path"><li><span>Купон, хапчета на масата, всички гледат<small>„С алкохол хваща двойно“</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Помогна на Ники</span></li></ol>`+
+     `<div><p class="hint">Къде беше през нощта (последния път):</p><div class="trail">${TRAIL.map(r=>`<i style="background:${col[r]}" title="${RN[r]}">${RN[r].slice(0,1)}</i>`).join('')}</div></div>`+
+     (MISSED.length?`<p class="hint">Пропусна: ${MISSED.slice(0,3).map(m=>m[0]+', '+m[1].toLowerCase()+': „'+m[2].replace(/<[^>]+>/g,'')+'“').join('; ')}.</p>`:'<p class="hint">Не пропусна нищо тревожно.</p>')+
+     (left.length?'<p class="hint">Пробвай другите пътища. Хората около теб реагират различно.</p>':''),
+   btns:[...left.map(o=>({t:'Пробвай: '+o.t,go:()=>{S.replay();S.pick(o.id);}})),{t:'Отначало',go:()=>{seenPaths.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
+};
+/* в път „б": ако сам провериш балкона навреме, намираш Ники по-рано */
+S._onGo=r=>{if(S._p==='b'&&r==='B'&&!S._found&&LOG.B.some(l=>l.warn)&&!LOG.B.some(l=>l.t.startsWith('Ники не отговаря'))){S._found=1;
+  add('B',[['ti','Ники? Добре ли си?'],['nik','Не... не знам.'],['*','Оставаш при него и викаш Дара.']]);HERE.B=['nik','ti'];draw();
+  scene({step:2,keep:1,pill:['Видя навреме','protective'],when:CLOCK+' · БАЛКОНЪТ',h:'Намираш Ники',p:'Той още говори, но трепери и му е зле. Не го оставяш.',btns:[{t:'Оставам при него',go:()=>{CLOCK='00:05';add('B',[['*','Ники повръща. После очите му се затварят.','w'],['teo','Само е пиян, ще му мине. Не звънете на никого.']]);HERE.B=['nik','ti','dara','teo'];draw();aid('b');},cls:'go wide'}]});}};
+S.s1();
+})();
+</script>
+</body></html>

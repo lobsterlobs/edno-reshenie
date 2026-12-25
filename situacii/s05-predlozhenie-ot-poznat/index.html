@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Предложение от познат | ЕДНО РЕШЕНИЕ</title>
+<style>@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Оформление: карта на фестивала. Горе картата с отметки (ти, приятелите, познатият), под нея лента с часовете на нощта и текущия момент. Изборът мести хората по картата и пренаписва остатъка от нощта. */
+:root{
+  --field:#2E6B4F; --field-2:#285E46; --path:#E9E2CF; --stage:#171A2A; --roof:#F2542D; --water:#5FA8C9;
+  --sheet:#FFFFFF; --ink:#141726; --muted:#5D6278; --line:#DDE1EA; --night:#151A2E;
+  --me:#3D4BA8; --friends:#1F7A5A; --stranger:#B8340F; --med:#0E8C8C;
+  --risk:#B8340F; --risk-soft:#FFE3DA; --calm:#1F7A5A; --calm-soft:#DCF1E7; --amber:#8A5A00; --amber-soft:#FBEFD2;
+  --f-serif:'ER Serif','Source Serif 4',Georgia,serif; --f-sans:'ER Sans','Source Sans 3',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;background:#E9ECF2;color:var(--ink)}
+body{font:17px/1.45 var(--f-sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--me);outline-offset:3px;border-radius:10px}
+[tabindex="-1"]:focus{outline:none}
+.app{max-width:1000px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center;padding-block:24px}
+.info{display:grid;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px}
+.brand i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.brand i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--roof)}
+.kicker{font-size:13px;color:var(--muted);font-weight:600}
+h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
+.draft{justify-self:start;font-size:12px;color:var(--muted);border:1px dashed #C4C9D6;border-radius:6px;padding:2px 8px}
+.info p{margin:0;color:var(--muted);max-width:42ch}
+.legend{display:grid;gap:6px;font-size:14px}
+.legend span{display:flex;gap:8px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px}
+.phone{position:relative;height:min(840px,calc(100dvh - 48px));min-height:600px;border-radius:26px;overflow:hidden;background:var(--sheet);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;box-shadow:0 20px 50px -28px rgba(20,23,38,.6)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--night);color:#fff}
+.band{font-size:11px;font-weight:800;letter-spacing:.12em;background:var(--roof);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.dots{display:flex;gap:4px;flex:1}
+.dots i{height:3px;flex:1;border-radius:9px;background:#2F3655}
+.dots i.done{background:#fff}.dots i.now{background:var(--roof)}
+.tg{border:1.5px solid #3A4266;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tg[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.map{position:relative;min-height:0;background:var(--field);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pin{transition:transform 1.1s cubic-bezier(.4,.1,.2,1)}
+.pin-label{font:800 11px var(--f-sans);letter-spacing:.03em}
+.dist{transition:opacity .5s}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+.legend2 span{display:flex;align-items:center;gap:6px}
+.legend2 i{min-width:20px;padding:0 3px;width:auto;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+.legend2 i{transform:none;border-radius:6px}
+.legend2 .d{margin-left:auto;color:var(--muted)}
+.legend2 .pk{color:var(--stranger);font-weight:700}
+.hours{display:flex;gap:6px;overflow:hidden;padding:8px 12px;background:var(--night)}
+.hours span{flex:1;text-align:center;font-size:12px;font-weight:700;color:#7D86A8;border-bottom:3px solid #2F3655;padding-bottom:4px;font-variant-numeric:tabular-nums}
+.hours span.done{color:#C9CEE2;border-color:#C9CEE2}
+.hours span.now{color:#fff;border-color:var(--roof)}
+.hours span.alt{color:var(--amber-soft)}
+.sheet{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;max-height:52vh;overflow:auto}
+.when{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.sheet h2{font:700 21px/1.2 var(--f-serif);margin:0;text-wrap:balance}
+.sheet p{margin:0;font-size:16px}
+.q{border-left:4px solid var(--stranger);padding:4px 0 4px 12px;font:600 18px/1.3 var(--f-serif)}
+.q small{display:block;font:700 11px var(--f-sans);letter-spacing:.08em;color:var(--stranger);text-transform:uppercase}
+.q.me{border-color:var(--me)}.q.me small{color:var(--me)}
+.q.fr{border-color:var(--friends)}.q.fr small{color:var(--friends)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:var(--sheet);border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer}
+.btn.go{background:var(--ink);color:#fff}
+.btn.wide{flex:1}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:4px 10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--sheet);border-radius:14px;padding:10px 12px;cursor:pointer;transition:border-color .2s}
+.opt:hover{border-color:var(--me)}
+.opt b{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:#E3E7F8;color:var(--me);display:grid;place-items:center}
+.opt span{font-weight:700}.opt small{color:var(--muted);font-size:13px}
+.opt.seen{opacity:.55}
+.pill{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.risk{background:var(--risk-soft);color:var(--risk)}.pill.protective{background:var(--calm-soft);color:var(--calm)}.pill.mixed{background:var(--amber-soft);color:var(--amber)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
+.facts li b{width:26px;height:26px;border-radius:8px;background:#E3E7F8;color:var(--me);display:grid;place-items:center;font-size:12px}
+.rf{font-size:10px;font-weight:800;opacity:.6;margin-left:2px}
+.srcd summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.srcd summary::-webkit-details-marker{display:none}
+.srcd summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1.5px solid currentColor;font-weight:800;opacity:.7}
+.srcd[open] summary::before{content:"-"}
+.srcs{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px}
+.srcs li{display:grid;gap:1px}.srcs a{font-weight:700;color:inherit;text-underline-offset:3px}.srcs span{opacity:.7;font-size:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:2px solid var(--line);background:var(--sheet);border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:860px){
+  body{padding-left:0;padding-right:0}
+  .app{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+  .info{display:none}
+  .phone{height:100dvh;min-height:0;border-radius:0;box-shadow:none}
+  .top{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .sheet{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+.demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Фестивал през лятото. Момче, което познаваш бегло от квартала, се приближава и отваря длан. Вътре има малко пликче. Приятелите ти са на няколко метра и не...">
+<link rel="canonical" href="https://ednoreshenie.bg/situacii/s05-predlozhenie-ot-poznat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ЕДНО РЕШЕНИЕ">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="Предложение от познат">
+<meta property="og:description" content="Фестивал през лятото. Момче, което познаваш бегло от квартала, се приближава и отваря длан. Вътре има малко пликче. Приятелите ти са на няколко метра и не...">
+<meta property="og:url" content="https://ednoreshenie.bg/situacii/s05-predlozhenie-ot-poznat/">
+<meta property="og:image" content="https://ednoreshenie.bg/og/situacii-s05-predlozhenie-ot-poznat.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Предложение от познат - ЕДНО РЕШЕНИЕ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ednoreshenie.bg/og/situacii-s05-predlozhenie-ot-poznat.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Начало","item":"https://ednoreshenie.bg/"},{"@type":"ListItem","position":2,"name":"Ситуации","item":"https://ednoreshenie.bg/situacii/"},{"@type":"ListItem","position":3,"name":"Предложение от познат","item":"https://ednoreshenie.bg/situacii/s05-predlozhenie-ot-poznat/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://ednoreshenie.bg/situacii/s05-predlozhenie-ot-poznat/#resource","name":"Предложение от познат","description":"Фестивал през лятото. Момче, което познаваш бегло от квартала, се приближава и отваря длан. Вътре има малко пликче. Приятелите ти са на няколко метра и не виждат.","url":"https://ednoreshenie.bg/situacii/s05-predlozhenie-ot-poznat/","inLanguage":"bg","learningResourceType":"интерактивна ситуация","interactivityType":"active","isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","audienceType":"Млади хора на 15-19 години","suggestedMinAge":15,"suggestedMaxAge":19},"about":[{"@type":"Thing","name":"Наркотични и други вещества"},{"@type":"Thing","name":"Натиск от връстници"}],"educationalUse":"превенция","publisher":{"@type":"Organization","@id":"https://ednoreshenie.bg/#organization","name":"Фондация „Център за обществена превенция и развитие“"},"image":"https://ednoreshenie.bg/assets/v-91d0cc2ad8/img/scenarios/s05-preview.webp"}</script>
+<style>.skip-link{position:absolute;left:8px;top:-100px;z-index:100;background:#12172B;color:#fff;padding:12px 16px;border-radius:8px;font:700 16px/1.2 system-ui,sans-serif}.skip-link:focus{top:8px}.demo-bar a{position:relative}.demo-bar a::after{content:"";position:absolute;inset:-12px -8px}</style>
+</head>
+<body><a class="skip-link" href="#main">Към съдържанието</a><div class="demo-bar"><a href="../">‹ Всички ситуации</a><a href="../../">Начало</a></div><main class="app" id="main">
+  <section class="info" aria-label="За ситуацията">
+    <div class="brand"><i></i>ЕДНО РЕШЕНИЕ</div>
+    <div><div class="kicker">Ситуация 5 · Непознато вещество</div><h1>Предложение от познат</h1></div>
+    <p>Нощта на фестивала като карта. Виждаш къде си, къде са приятелите ти и кой се приближава. Изборът ти мести хората по картата и променя остатъка от нощта.</p>
+    <div class="legend"><span><i style="background:var(--me)"></i>Ти</span><span><i style="background:var(--friends)"></i>Приятелите ти</span><span><i style="background:var(--stranger)"></i>Боян, бегъл познат</span><span><i style="background:var(--med)"></i>Медицински пункт</span></div>
+  </section>
+  <section class="phone" aria-label="Ситуация 5: Предложение от познат">
+    <div class="top"><span class="band">ФЕСТИВАЛ</span><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="tg" id="tCalm" type="button" aria-pressed="false">Без движение</button></div>
+    <div class="map" id="map">
+      <svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mapd"><desc id="mapd"></desc>
+        <rect width="360" height="300" fill="var(--field)"/>
+        <g fill="var(--field-2)"><path d="M0 0h70v300H0z" opacity=".5"/><path d="M300 0h60v300h-60z" opacity=".5"/></g>
+        <g stroke="var(--path)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+          <path d="M40 270 C120 250 150 210 180 170 S260 90 320 60"/><path d="M180 170 L90 110"/><path d="M180 170 L290 220"/>
+        </g>
+        <path d="M14 30 q24 -14 48 0 q-10 26 -48 0z" fill="var(--water)" opacity=".7"/>
+        <g><rect x="232" y="16" width="110" height="52" rx="6" fill="var(--stage)"/><path d="M232 16h110l-10 -10h-90z" fill="var(--roof)"/><text x="287" y="48" text-anchor="middle" font-family="var(--f-sans)" font-size="12" font-weight="800" fill="#fff">ГОЛЯМА СЦЕНА</text></g>
+        <g><rect x="40" y="84" width="70" height="34" rx="5" fill="#E9E2CF"/><text x="75" y="105" text-anchor="middle" font-size="10" font-weight="800" fill="#3B3F55" font-family="var(--f-sans)">ХРАНА</text></g>
+        <g id="medg"><rect x="262" y="206" width="78" height="40" rx="5" fill="#fff" stroke="var(--med)" stroke-width="2.5"/><path d="M276 218h6v-6h6v6h6v6h-6v6h-6v-6h-6z" fill="var(--med)"/><text x="319" y="223" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--med)" font-family="var(--f-sans)">МЕДИЦ.</text><text x="319" y="235" text-anchor="middle" font-size="8.5" font-weight="800" fill="var(--med)" font-family="var(--f-sans)">ПУНКТ</text></g>
+        <g><rect x="14" y="262" width="56" height="26" rx="5" fill="#E9E2CF"/><text x="42" y="279" text-anchor="middle" font-size="10" font-weight="800" fill="#3B3F55" font-family="var(--f-sans)">ИЗХОД</text></g>
+        <line id="dist" class="dist" x1="0" y1="0" x2="0" y2="0" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+        <text id="distT" class="dist" font-size="10" font-weight="800" fill="#fff" font-family="var(--f-sans)" opacity="0"></text>
+        <g id="pins"></g>
+      </svg>
+    </div>
+    <div class="legend2" id="legend" aria-hidden="true"></div>
+    <div class="hours" id="hours" aria-hidden="true"></div>
+    <div class="sheet" id="sheet" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const SOURCES={"who-ecig-2024":{"institution":"Световна здравна организация","title":"Tobacco: E-cigarettes (въпроси и отговори)","year":"2024","url":"https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"},"espad-2024":{"institution":"ESPAD","title":"ESPAD Report 2024 (данни за България)","year":"2024","url":"https://www.espad.org/sites/default/files/espad-report-2024.pdf"},"who-tobacco-2026":{"institution":"Световна здравна организация","title":"Tobacco and nicotine (информационен лист)","year":"2026","url":"https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco"},"who-alcohol-2024":{"institution":"Световна здравна организация","title":"Alcohol (информационен лист)","year":"2024","url":"https://www.who.int/news-room/fact-sheets/detail/alcohol"},"who-europe-alcohol-2024":{"institution":"СЗО, Регионален офис за Европа","title":"Alcohol use (информационен лист)","year":"2024","url":"https://www.who.int/europe/news-room/fact-sheets/item/alcohol-use"},"who-n2o-2023":{"institution":"СЗО, Експертен комитет по лекарствена зависимост","title":"Pre-review report: Nitrous oxide (46th ECDD)","year":"2023","url":"https://cdn.who.int/media/docs/default-source/46th-ecdd/nitrous-oxide_46th-ecdd_critical-review_public-version.pdf"},"euda-n2o":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"Recreational nitrous oxide use in Europe: situation, risks, responses","year":"","url":"https://www.euda.europa.eu/publications/topic-overviews/recreational-nitrous-oxide-use-europe-situation-risks-responses_en"},"ncpha-n2o-2025":{"institution":"Национален център по обществено здраве и анализи","title":"Райският газ - забавление с фатални последици","year":"2025","url":"https://ncpha.government.bg/post/2025-07-01-raiskiat-gaz-zabavlenie-s-fatalni-posledici-759.html"},"brc-first-aid":{"institution":"Български Червен кръст","title":"Първа помощ на пострадал","year":"","url":"https://www.redcross.bg/activities/activities4/first_help"},"erc-2025-first-aid":{"institution":"Европейски съвет по ресусцитация","title":"European Resuscitation Council Guidelines 2025: First Aid","year":"2025","url":"https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"},"euda-mdma-2025":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"MDMA - the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/mdma_en"},"euda-recreational-2022":{"institution":"Агенция на ЕС по наркотиците (тогава EMCDDA)","title":"Recreational settings and drugs: health and social responses","year":"2022","url":"https://www.euda.europa.eu/best-practice/briefings/nightlife-festival-and-other-recreational-settings"},"euda-sc-profile":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Synthetic cannabinoids and 'Spice' drug profile","year":"","url":"https://euda.europa.eu/publications/drug-profiles/synthetic-cannabinoids_en"},"euda-sc-spotlight":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Spotlight on… Synthetic cannabinoids","year":"2023","url":"https://www.euda.europa.eu/spotlights/synthetic-cannabinoids_en"},"euda-edr-2025-nps":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Нови психоактивни вещества: настоящата ситуация в Европа (Европейски доклад за наркотиците 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/new-psychoactive-substances_bg"},"who-ecdd-mdmb4en":{"institution":"Световна здравна организация, Експертен комитет по лекарствена зависимост","title":"Critical Review Report: MDMB-4en-PINACA","year":"2020","url":"https://cdn.who.int/media/docs/default-source/controlled-substances/43rd-ecdd/mdmb-4en-pinaca-review-2020_b19597c3-ac7e-44bc-b4db-a40150a428c8.pdf"},"ncpha-nps-2025":{"institution":"НЦОЗА","title":"Александър Панайотов: Всяка седмица в Европа излиза по едно ново психоактивно вещество","year":"2025","url":"https://ncpha.government.bg/post/2025-02-11-aleksandur-panaiotov-vsiaka-sedmica-v-evropa-izliza-po-edno-novo-psihoaktivno-veshtestvo-725.html"},"who-stress-2026":{"institution":"Световна здравна организация","title":"Stress (въпроси и отговори)","year":"2026","url":"https://www.who.int/news-room/questions-and-answers/item/stress"},"who-adolescent-mh-2025":{"institution":"Световна здравна организация","title":"Mental health of adolescents (информационен лист)","year":"2025","url":"https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"},"who-dwm-2020":{"institution":"Световна здравна организация","title":"Doing What Matters in Times of Stress: An Illustrated Guide","year":"2020","url":"https://www.who.int/publications/i/item/9789240003927"},"euda-edr-2025-deaths":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Drug-induced deaths: the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/drug-induced-deaths_en"},"cdc-alcohol-drugs-2025":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"Drinking Alcohol While Using Other Drugs Can Be Deadly","year":"2025","url":"https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html"},"nida-signs-2022":{"institution":"Национален институт за злоупотреба с наркотици на САЩ (NIDA)","title":"What Are the Signs of Having a Problem With Drugs?","year":"2022","url":"https://nida.nih.gov/drug-topics/parents-educators/conversation-starters/what-are-signs-having-problem-drugs"},"hc-help-friend-2024":{"institution":"Министерство на здравеопазването на Канада (Health Canada)","title":"How to talk to a family member or friend about their drug or alcohol use","year":"2024","url":"https://www.canada.ca/en/health-canada/services/substance-use/talking-about-drugs/help-friend.html"},"cdc-connectedness-2024":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"School Connectedness Helps Students Thrive","year":"2024","url":"https://www.cdc.gov/youth-behavior/school-connectedness/index.html"},"sacp-116111":{"institution":"Държавна агенция за закрила на детето","title":"Национална телефонна линия за деца 116 111","year":"","url":"https://sacp.government.bg/"}};
+const srcList=ids=>`<details class="srcd"><summary>Източници</summary><ol class="srcs">${ids.map(id=>SOURCES[id]).filter(Boolean).map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a><span>${x.institution}${x.year?', '+x.year:''}</span></li>`).join('')}</ol></details>`;
+
+(()=>{
+const $=s=>document.querySelector(s);
+const pinsG=$('#pins'), sheet=$('#sheet');
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setCalm(v){calm=v;document.documentElement.classList.toggle('calm',v);$('#tCalm').setAttribute('aria-pressed',String(v));}
+setCalm(calm);$('#tCalm').onclick=()=>setCalm(!calm);
+const seen=new Set(), path=[];
+const STEPS=['Ситуация','Избор','Последствие','Здравни източници','По-добро решение'];
+function dots(i){$('#dots').querySelectorAll('i').forEach((x,k)=>x.className=k<i?'done':k===i?'now':'');}
+
+/* отметки на картата */
+const PIN={me:['Ти','var(--me)'],fr:['Приятелите','var(--friends)'],st:['Боян, познат','var(--stranger)']};
+const pinEls={};
+const INIT={me:'Ти',fr:'П',st:'Б'};
+for(const [k,[lab,col]] of Object.entries(PIN)){
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pin');
+  g.innerHTML=`<g class="pp"><path d="M0 0 C-10 -13 -13 -19 -13 -26 a13 13 0 0 1 26 0 c0 7 -3 13 -13 26z" fill="${col}" stroke="#fff" stroke-width="2.5"/><text x="0" y="-21.5" text-anchor="middle" font-size="${INIT[k].length>1?11:13}" font-weight="800" fill="#fff" font-family="var(--f-sans)">${INIT[k]}</text><g class="extra"></g></g>`;
+  pinsG.appendChild(g);pinEls[k]=g;
+}
+const map=document.getElementById('map'), svgEl=map.querySelector('svg');
+let cam=[0,0,360,300],raf=0;
+function camera(to){cancelAnimationFrame(raf);if(calm){cam=to;svgEl.setAttribute('viewBox',to.join(' '));return;}
+  const from=cam.slice(),t0=performance.now(),D=900;const st=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam=from.map((v,i)=>v+(to[i]-v)*e);svgEl.setAttribute('viewBox',cam.map(v=>v.toFixed(1)).join(' '));if(k<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);}
+function frameFor(pos){
+  const pts=['me','fr','st'].filter(k=>pos[k]).map(k=>pos[k]);
+  (pos.focus||[]).forEach(p=>pts.push(p));
+  if(!pts.length) return [0,0,360,300];
+  let x0=Math.min(...pts.map(p=>p[0]))-40,x1=Math.max(...pts.map(p=>p[0]))+40,y0=Math.min(...pts.map(p=>p[1]))-50,y1=Math.max(...pts.map(p=>p[1]))+24;
+  const ar=map.clientWidth/Math.max(1,map.clientHeight);
+  let w=Math.max(x1-x0,150),h=Math.max(y1-y0,130);
+  if(w/h<ar) w=h*ar; else h=w/ar;
+  if(w>360){w=360;h=w/ar;} 
+  const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  return [cx-w/2,cy-h/2,w,h];
+}
+function place(pos){
+  // ако две отметки са твърде близо, леко ги раздалечава, за да не се застъпват
+  const P={};['me','fr','st'].forEach(k=>{if(pos[k])P[k]=pos[k].slice();});
+  const ks=Object.keys(P);for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const a=P[ks[i]],b=P[ks[j]];const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d<30){const ux=d?dx/d:1,uy=d?dy/d:0,m=(30-d)/2;a[0]-=ux*m;a[1]-=uy*m;b[0]+=ux*m;b[1]+=uy*m;}}
+  for(const k in PIN){const g=pinEls[k];const p=P[k];if(!p){g.style.opacity=0;continue;}g.style.opacity=1;g.style.transform=`translate(${p[0]}px,${p[1]}px)`;g.querySelector('.extra').innerHTML=pos[k][2]||'';}
+  const L=$('#dist');
+  if(pos.dist&&P.me&&P.fr){L.setAttribute('x1',P.me[0]);L.setAttribute('y1',P.me[1]-12);L.setAttribute('x2',P.fr[0]);L.setAttribute('y2',P.fr[1]-12);L.style.opacity=.9;}else L.style.opacity=0;
+  $('#distT').style.opacity=0;
+  $('#legend').innerHTML=['me','fr','st'].filter(k=>pos[k]).map(k=>`<span><i style="background:${PIN[k][1]}">${INIT[k]}</i>${PIN[k][0]}${k==='me'&&pos[k][2]?' <b class="pk">· пликчето е в джоба ти</b>':''}</span>`).join('')+(pos.dist?`<span class="d">до приятелите: ${pos.dist}</span>`:'');
+  camera(frameFor(pos));
+  $('#mapd').textContent=pos.alt||'';}
+const POCKET='<rect x="9" y="-38" width="14" height="12" rx="3" fill="#fff" stroke="var(--stranger)" stroke-width="2"/>';
+/* часовете на нощта */
+function hours(list,now,alt){$('#hours').innerHTML=list.map((h,i)=>`<span class="${i<now?'done':i===now?'now':''}${alt&&i>now?' alt':''}">${h}</span>`).join('');}
+const H0=['21:30','22:10','23:00','00:30','01:30'];
+
+let onNext=null;
+function scene(o){
+  dots(o.step);place(o.pos);hours(o.hours||H0,o.now,o.alt);
+  sheet.innerHTML=(o.when?`<span class="when">${o.when}</span>`:'')+(o.pill?`<span class="pill ${o.pill[1]}">${o.pill[0]}</span>`:'')+(o.h?`<h2 tabindex="-1">${o.h}</h2>`:'')+(o.p?`<p>${o.p}</p>`:'')+(o.html||'');
+  if(!o.noBtns){const r=document.createElement('div');r.className='row';(o.btns||[{t:'Продължи',go:o.next,cls:'go wide'}]).forEach(b=>{const x=document.createElement('button');x.type='button';x.className='btn '+(b.cls||'');x.textContent=b.t;x.onclick=b.go;r.appendChild(x);});sheet.appendChild(r);}
+  if(o.after)o.after();
+  onNext=o.btns?null:o.next;
+  (sheet.querySelector('h2')||sheet.querySelector('button'))?.focus({preventScroll:true});
+}
+const q=(who,t,c)=>`<div class="q ${c||''}"><small>${who}</small>${t}</div>`;
+/* --- Ситуация --- */
+const P0={me:[118,236],fr:[128,228],st:[310,150],alt:'Ти и приятелите сте заедно до пътеката към голямата сцена. Боян е далеч вдясно.'};
+const S={
+ s1:()=>scene({step:0,now:0,when:'21:30 · ВХОДЪТ',pos:{me:[70,250],fr:[86,244],st:[312,150],alt:'Влизате заедно. Боян е в другия край на поляната.'},
+   h:'Лятна вечер, фестивал. Влизате четирима.',p:'Главният концерт е в 23:00. Планът е да сте отпред.',next:()=>S.s2()}),
+ s2:()=>scene({step:0,now:1,when:'22:10 · ПРИ ХРАНАТА',pos:{me:[150,188],fr:[92,128],st:[220,176],dist:'25 м',alt:'Отделил си се от приятелите си да вземеш вода. Боян се приближава.'},
+   h:'Отиваш сам за вода',html:q('Наблизо','Боян, когото познаваш бегло от квартала, те вижда и идва към теб.'),next:()=>S.s3()}),
+ s3:()=>scene({step:0,now:1,when:'22:12 · ДЕСЕТ СЕКУНДИ',pos:{me:[150,188],fr:[92,128],st:[166,184],dist:'25 м',alt:'Боян е до теб. Приятелите са далеч и не виждат.'},
+   h:'Отваря длан. Вътре има малко пликче.',html:q('Боян','За теб е без пари. Ще видиш колко по-яко става всичко.')+'<p style="font-size:14px;color:var(--muted)">Приятелите ти са на 25 метра и не гледат насам.</p>',next:()=>S.choose()}),
+ choose:()=>{scene({step:1,now:1,when:'22:12 · ТВОЯТ ОТГОВОР',pos:{me:[150,188],fr:[92,128],st:[166,184],dist:'25 м',alt:'Боян чака отговор.'},
+   h:'Какво правиш?',noBtns:1,html:`<div class="opts">${OPTS.map((o,i)=>`<button type="button" class="opt${seen.has(o.id)?' seen':''}" data-o="${o.id}"><b>${i+1}</b><span>${o.t}</span><small>${o.s}</small></button>`).join('')}</div>`,
+   after:()=>sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b.dataset.o))});onNext=null;},
+ // а) взима го
+ a1:()=>scene({step:2,now:1,when:'22:13',pos:{me:[150,188,POCKET],fr:[92,128],st:[230,120],dist:'25 м',alt:'Боян се отдалечава. Ти имаш нещо в джоба.'},
+   h:'Слагаш го в джоба. Той си тръгва.',html:q('Ти','Добре, ще видя после.','me')+'<p>Да го вземеш не значи да го използваш. Но докато е у теб, въпросът остава отворен.</p>',next:()=>S.a2()}),
+ a2:()=>scene({step:2,now:3,alt:1,hours:H0,when:'00:30 · СЛЕД КОНЦЕРТА',pos:{me:[200,120,POCKET],fr:[250,92],st:null,dist:'',alt:'Късно е. Ти и приятелите сте близо до сцената, още носиш пликчето.'},
+   h:'Пликчето още е у теб',p:'Уморен си и е шумно. Не знаеш какво има в пликчето. Може би не знае и човекът, който ти го даде.',next:()=>S.a3()}),
+ a3:()=>scene({step:2,now:3,when:'00:31',pos:{me:[200,120,POCKET],fr:[250,92],st:null,alt:'Решението още е в джоба ти.'},
+   pill:['По-рисков път','risk'],h:'Решението „после" се взема уморен и в тълпа',p:'Можеш и да не го използваш, и да се отървеш от него. Но цяла вечер носиш нещо непознато, а това може да ти създаде проблеми и само по себе си.',
+   btns:[{t:'Какво казват здравните източници?',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]}),
+ // б) твърдо не
+ b1:()=>scene({step:2,now:1,when:'22:12',pos:{me:[124,154],fr:[92,128],st:[212,190],dist:'',alt:'Отиваш при приятелите си. Боян продължава в другата посока.'},
+   h:'Десет секунди. Толкова трае.',html:q('Ти','Не.','me')+'<p>Той свива рамене и продължава. Ти се връщаш при своите.</p>',next:()=>S.b2()}),
+ b2:()=>scene({step:2,now:2,when:'23:00 · ГЛАВНИЯТ КОНЦЕРТ',pos:{me:[270,92],fr:[286,86],st:null,alt:'Четиримата сте отпред пред сцената.'},
+   pill:['По-защитен път','protective'],h:'Вечерта продължава така, както си я планирал',html:q('Приятел','Къде изчезна? Почва!','fr')+'<p>Нищо не носиш, нищо не трябва да решаваш после.</p>',
+   btns:[{t:'Какво казват здравните източници?',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]}),
+ // в) може би по-късно
+ c1:()=>scene({step:2,now:1,when:'22:12',pos:{me:[124,154],fr:[92,128],st:[200,160],alt:'Връщаш се при приятелите. Боян остава наблизо.'},
+   h:'Избягваш неловкия момент',html:q('Ти','Може би по-късно.','me')+q('Боян','Окей. Ще съм наоколо.')+'<p>За него „може би" значи „питай пак".</p>',next:()=>S.c2()}),
+ c2:()=>scene({step:2,now:3,when:'00:30 · СЛЕД КОНЦЕРТА',pos:{me:[214,126],fr:[262,96],st:[226,134],dist:'50 м',alt:'Боян те намира отново, далеч от приятелите ти.'},
+   pill:['Смесен резултат','mixed'],h:'Той се връща',html:q('Боян','Е, сега? Казах ти, че ще дойда.')+'<p>Вторият отказ, по-късно и по-уморен, е по-труден от първия.</p>',
+   btns:[{t:'Какво казват здравните източници?',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]}),
+ ex:()=>scene({step:3,now:4,when:'ЗДРАВНИ ИЗТОЧНИЦИ',pos:{me:null,fr:null,st:null,alt:'Карта на фестивала.'},
+   h:'Какво казват здравните източници?',html:`<ul class="facts"><li><b>1</b><span>За много от веществата, които се предлагат на фестивали и купони, съдържанието и ефектът са неизвестни.<sup class="rf">1</sup></span></li><li><b>2</b><span>Дори при едно и също вещество силата се мени, а понякога вместо него се продава друго. Рискът става непредвидим.<sup class="rf">2</sup></span></li><li><b>3</b><span>Свързаните вреди включват загуба на съзнание и наранявания. Най-често са при прекомерна употреба на едно или няколко вещества, включително с алкохол.<sup class="rf">1</sup></span></li><li><b>4</b><span>Медицинските пунктове помагат за по-бърза реакция при спешен случай.<sup class="rf">1</sup></span></li></ul>${SRCS(['euda_mg','euda'])}`,
+   btns:[{t:'По-доброто решение',go:()=>S.bt(),cls:'go wide'}]}),
+ bt:()=>scene({step:4,now:4,when:'ПО-ДОБРО РЕШЕНИЕ',pos:{me:[124,154],fr:[92,128],st:[212,190],alt:'Ти си при приятелите си, познатият е далеч.'},
+   h:'Ясното „не" приключва разговора. „Може би" го отлага.',html:`<ul class="facts"><li><b>1</b><span>Кажи „не" кратко, без обяснение, и се отдалечи.</span></li><li><b>2</b><span>Върни се при хората, с които си дошъл. Не се разделяйте сами из фестивала.</span></li><li><b>3</b><span>Ако вече си взел нещо, не е нужно да го използваш. Кажи на човек, на когото имаш доверие.</span></li><li><b>4</b><span>Запомни къде е медицинският пункт.</span></li></ul>`,
+   btns:[{t:'Ако на някого му стане лошо',go:()=>S.em(),cls:'go wide'}]}),
+ em:()=>{const A=`<li>Обади се на <b>112</b> или потърси медицинския пункт.<sup class="rf">1</sup></li><li>Сложи го в странично стабилно положение.<sup class="rf">1,2</sup></li><li>Остани при него и проверявай редовно дишането.<sup class="rf">1,2</sup></li>`,
+         B=`<li>Обади се на <b>112</b> веднага.<sup class="rf">2</sup></li><li>Започни сърдечен масаж по указанията на оператора.<sup class="rf">1,2</sup></li><li>Не го слагай в странично положение.<sup class="rf">2</sup></li>`;
+   scene({step:4,now:4,when:'АКО НЯКОЙ НЕ РЕАГИРА',pos:{me:[290,200],fr:[300,214],st:null,alt:'Медицинският пункт на картата.'},
+   h:'Не реагира. Диша ли нормално?',html:`<div class="seg" role="group" aria-label="Диша ли нормално"><button type="button" aria-pressed="true" data-k="a">Диша нормално</button><button type="button" aria-pressed="false" data-k="b">Не диша нормално</button></div><ol class="st" id="emo">${A}</ol>${SRCS(['brc','erc'])}`,
+   after:()=>sheet.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{sheet.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#emo').innerHTML=b.dataset.k==='a'?A:B;}),
+   btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
+ end:()=>{const N={a:['Вземам го','risk','По-рисков път'],b:['Твърдо „не"','protective','По-защитен път'],c:['„Може би по-късно"','mixed','Смесен резултат']};
+   scene({step:4,now:4,when:'ТВОЯТ ПЪТ',pos:{me:[270,92],fr:[286,86],st:null,alt:'Карта на фестивала.'},h:'Твоят път',
+   html:`<div style="display:grid;gap:6px">${path.map(id=>`<div class="row" style="align-items:center"><b>${N[id][0]}</b><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p style="font-size:14px;color:var(--muted)">${seen.size<3?`Остават ${3-seen.size} избора, които не си видял.`:'Видя и трите пътя.'}</p>`,
+   btns:[{t:'Друг избор',go:()=>S.choose(),cls:'go'},{t:'Отначало',go:()=>{seen.clear();path.length=0;S.s1();}}]});}
+};
+const A_=id=>[SOURCES[id].institution,SOURCES[id].title,SOURCES[id].year||'',SOURCES[id].url];
+const SRC={euda_mg:A_('euda-recreational-2022'),euda:A_('euda-mdma-2025'),brc:A_('brc-first-aid'),erc:A_('erc-2025-first-aid')};
+function SRCS(keys){return `<details class="srcd"><summary>Източници</summary><ol class="srcs">${keys.map(k=>`<li><a href="${SRC[k][3]}" target="_blank" rel="noopener">${SRC[k][1]}</a><span>${SRC[k][0]}${SRC[k][2]?', '+SRC[k][2]:''}</span></li>`).join('')}</ol></details>`;}
+/* вътрешно: статус на експертната проверка, не се показва */
+const REVIEW={status:'pending',name:null,qualification:null,checked_on:null,approved_on:null};
+const OPTS=[{id:'a',t:'Вземам го',s:'„Ще реша после дали да го ползвам."'},{id:'b',t:'Казвам твърдо „не"',s:'и се връщам при приятелите си'},{id:'c',t:'„Може би по-късно"',s:'за да не го обидя'}];
+function pick(id){seen.add(id);path.push(id);S[id+'1']();}
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button,summary')&&(e.key==='Enter'||e.key===' '))return;
+  if((e.key==='Enter'||e.key==='ArrowRight')&&onNext){e.preventDefault();onNext();}
+  if(['1','2','3'].includes(e.key)&&sheet.querySelector('.opt'))pick(OPTS[+e.key-1].id);
+});
+S.s1();
+})();
+</script>
+</body></html>

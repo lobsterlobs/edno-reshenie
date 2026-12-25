@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>На кого да кажа | ЕДНО РЕШЕНИЕ</title>
+<style>@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Оформление: „вратата и черновата". Горе вратата на стаята ти отвътре: затворена, открехната или отворена, с пролука светлина от коридора. Отдолу бележките в телефона ти, където пишеш и триеш това, което не можеш да кажеш.
+   Изборът решава колко се отваря вратата. Писането е истинско: можеш да напишеш своето изречение или да започнеш с готово. */
+:root{
+  --wall:#2B3140; --wall-2:#343B4D; --door:#C9B79C; --door-2:#B8A587; --light:#FFD98A; --ink:#151821; --muted:#5D6273; --line:#DFE2E8; --sheet:#FFFFFF;
+  --note:#FFF8E1; --note-line:#F0E2B6; --blue:#2D5BFF;
+  --risk:#B8340F; --risk-soft:#FFE3DA; --calm:#1F7A5A; --calm-soft:#DCF1E7; --amber-soft:#FBEFD2; --mid:#8A5A00;
+  --f-serif:'ER Serif','Source Serif 4',Georgia,serif; --f-sans:'ER Sans','Source Sans 3',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;background:#DDE0E7;color:var(--ink)}
+body{font:17px/1.45 var(--f-sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}
+.app{max-width:1000px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center;padding-block:24px}
+.info{display:grid;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px}
+.brand i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.brand i::after{content:"";width:7px;height:7px;border-radius:50%;background:#F2542D}
+.kicker{font-size:13px;color:var(--muted);font-weight:600}
+h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
+.draft{justify-self:start;font-size:12px;color:var(--muted);border:1px dashed #A9B0C0;border-radius:6px;padding:2px 8px}
+.info p{margin:0;color:var(--muted);max-width:42ch}
+
+.phone{position:relative;height:min(860px,calc(100dvh - 48px));min-height:600px;border-radius:26px;overflow:hidden;background:var(--wall);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 20px 50px -28px rgba(20,23,38,.6)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#101217;color:#fff}
+.band{font-size:11px;font-weight:800;letter-spacing:.1em;background:#F2542D;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.dots{display:flex;gap:4px;flex:1}
+.dots i{height:3px;flex:1;border-radius:9px;background:#343746}
+.dots i.done{background:#fff}.dots i.now{background:#F2542D}
+.tg{border:1.5px solid #3D4050;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tg[aria-pressed="true"]{background:#fff;color:var(--ink)}
+
+/* стаята */
+.room{position:relative;min-height:0;overflow:auto;background:linear-gradient(var(--wall),var(--wall-2));color:#E9EBF2;padding:12px 16px 16px;display:grid;align-content:start;gap:10px;overscroll-behavior:contain}
+.rh{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.08em;color:#AEB4C6}
+.scene{position:relative;height:230px;display:grid;place-items:end center}
+.frame{position:relative;width:150px;height:220px;background:#1C2029;border-radius:4px 4px 0 0;perspective:600px;overflow:visible}
+.hall{position:absolute;inset:0;background:linear-gradient(180deg,#FFE6AE,#F6C76A);border-radius:2px 2px 0 0;opacity:1}
+.hall .who{position:absolute;bottom:0;left:50%;width:56px;height:150px;transform:translateX(-30%);opacity:0;transition:opacity .6s}
+.hall .who.on{opacity:1}
+.door{position:absolute;inset:0;transform-origin:left center;transform:rotateY(0deg);transition:transform 1.1s cubic-bezier(.3,.8,.3,1);background:linear-gradient(90deg,var(--door),var(--door-2));border-radius:2px 2px 0 0;box-shadow:inset 0 0 0 6px rgba(0,0,0,.06)}
+.door::before,.door::after{content:"";position:absolute;left:16px;right:16px;border:3px solid rgba(0,0,0,.08);border-radius:3px}
+.door::before{top:16px;height:78px}.door::after{top:110px;height:92px}
+.door i{position:absolute;right:14px;top:112px;width:10px;height:22px;border-radius:5px;background:#7E6A4E}
+.under{position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--light);filter:blur(2px);opacity:.9;transition:opacity .6s}
+.under.off{opacity:.08}
+.foot{position:absolute;bottom:-6px;height:6px;width:20px;background:#1C2029;transition:left 1.2s,opacity .6s}
+.voice{max-width:320px;justify-self:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 12px;font-family:var(--f-serif);font-style:italic;font-size:16px;color:#fff;animation:fade .5s ease-out}
+.voice small{display:block;font:800 11px var(--f-sans);letter-spacing:.06em;color:#AEB4C6;font-style:normal}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.notes{background:var(--note);color:var(--ink);border-radius:14px;padding:10px 12px;display:grid;gap:6px;box-shadow:0 10px 20px -12px rgba(0,0,0,.6)}
+.notes .nh{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mid);letter-spacing:.04em}
+.del{font-family:var(--f-serif);font-style:italic;color:#9A8F72;text-decoration:line-through;font-size:15px}
+.sent{font-family:var(--f-serif);font-style:italic;color:var(--ink);font-size:16px;border-left:3px solid var(--calm);padding-left:8px}
+.adults{display:grid;gap:8px}
+.adult{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 10px;cursor:pointer;color:#fff}
+.adult i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.adult small{display:block;color:#C6CBDA;font-size:13px}
+.adult[aria-pressed="true"]{border-color:var(--light);background:rgba(255,217,138,.14)}
+.keys{display:flex;gap:10px;justify-content:center;padding:6px 0}
+.key{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:4px;color:#E9EBF2;font-weight:800;font-size:13px}
+.key svg{width:44px;height:78px;transition:transform .4s}
+.key[aria-pressed="true"] svg{transform:rotate(-14deg)}
+.key[aria-pressed="true"]{color:var(--light)}
+
+/* листът */
+.sheet{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:9px;max-height:min(54vh,470px);overflow:auto;background:var(--sheet);border-top:1px solid var(--line)}
+.when{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.sheet h2{font:700 20px/1.2 var(--f-serif);margin:0;text-wrap:balance}
+.sheet p{margin:0;font-size:15.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.go{background:var(--ink);color:#fff}
+.btn.wide{flex:1}
+.btn:disabled{opacity:.4;cursor:default}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt b{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:var(--wall);color:#fff;display:grid;place-items:center}
+.opt span{font-weight:700}.opt small{color:var(--muted);font-size:13px}
+.opt.seen{opacity:.55}
+.pill{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.risk{background:var(--risk-soft);color:var(--risk)}.pill.protective{background:var(--calm-soft);color:var(--calm)}.pill.mixed{background:var(--amber-soft);color:var(--mid)}
+.hint{font-size:13.5px;color:var(--muted)}
+textarea{width:100%;min-height:70px;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-family:var(--f-serif);font-style:italic;font-size:16px;background:var(--note)}
+textarea:focus{border-color:var(--ink)}
+.starts{display:flex;gap:6px;flex-wrap:wrap}
+.starts button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px;font-size:13.5px;cursor:pointer;font-family:var(--f-serif);font-style:italic}
+.fact{display:grid;gap:3px;border-left:4px solid var(--blue);background:#F6F8FF;border-radius:0 10px 10px 0;padding:8px 11px;font-size:14.5px}
+.fact b{font-size:11px;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+.rf{font-size:11px;font-weight:800;color:var(--muted)}
+.help{display:grid;gap:6px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:15px}
+.help b{font-size:20px;font-variant-numeric:tabular-nums}
+.srcd summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.srcd summary::-webkit-details-marker{display:none}
+.srcd summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1.5px solid currentColor;font-weight:800;opacity:.7}
+.srcd[open] summary::before{content:"-"}
+.srcs{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px}
+.srcs li{display:grid;gap:1px}.srcs a{font-weight:700;color:inherit;text-underline-offset:3px}.srcs span{opacity:.7;font-size:12px}
+ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding-bottom:9px;position:relative;font-size:15px}
+.path li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--wall);margin:5px 0 0 5px}
+.path li::after{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}
+.path li:last-child::after{display:none}
+.path small{display:block;color:var(--muted);font-size:13px}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:860px){
+  body{padding-left:0;padding-right:0}
+  .app{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+  .info{display:none}
+  .phone{height:100dvh;min-height:0;border-radius:0;box-shadow:none}
+  .top{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .sheet,.room{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .scene{height:200px}.frame{width:130px;height:190px}.door::after{height:72px}
+}
+.demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="От няколко седмици нещо ти тежи. Опитал си неща, за които не си казвал на никого, и все по-често мислиш за това. Тази вечер майка ти пита защо си толкова...">
+<link rel="canonical" href="https://ednoreshenie.bg/situacii/s10-razgovor-s-vazrasten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ЕДНО РЕШЕНИЕ">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="На кого да кажа">
+<meta property="og:description" content="От няколко седмици нещо ти тежи. Опитал си неща, за които не си казвал на никого, и все по-често мислиш за това. Тази вечер майка ти пита защо си толкова...">
+<meta property="og:url" content="https://ednoreshenie.bg/situacii/s10-razgovor-s-vazrasten/">
+<meta property="og:image" content="https://ednoreshenie.bg/og/situacii-s10-razgovor-s-vazrasten.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="На кого да кажа - ЕДНО РЕШЕНИЕ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ednoreshenie.bg/og/situacii-s10-razgovor-s-vazrasten.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Начало","item":"https://ednoreshenie.bg/"},{"@type":"ListItem","position":2,"name":"Ситуации","item":"https://ednoreshenie.bg/situacii/"},{"@type":"ListItem","position":3,"name":"На кого да кажа","item":"https://ednoreshenie.bg/situacii/s10-razgovor-s-vazrasten/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://ednoreshenie.bg/situacii/s10-razgovor-s-vazrasten/#resource","name":"На кого да кажа","description":"От няколко седмици нещо ти тежи. Опитал си неща, за които не си казвал на никого, и все по-често мислиш за това. Тази вечер майка ти пита защо си толкова мълчалив.","url":"https://ednoreshenie.bg/situacii/s10-razgovor-s-vazrasten/","inLanguage":"bg","learningResourceType":"интерактивна ситуация","interactivityType":"active","isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","audienceType":"Млади хора на 15-19 години","suggestedMinAge":15,"suggestedMaxAge":19},"about":[{"@type":"Thing","name":"Подкрепа"},{"@type":"Thing","name":"Емоции и стрес"}],"educationalUse":"превенция","publisher":{"@type":"Organization","@id":"https://ednoreshenie.bg/#organization","name":"Фондация „Център за обществена превенция и развитие“"},"image":"https://ednoreshenie.bg/assets/v-91d0cc2ad8/img/scenarios/s10-preview.webp"}</script>
+<style>.skip-link{position:absolute;left:8px;top:-100px;z-index:100;background:#12172B;color:#fff;padding:12px 16px;border-radius:8px;font:700 16px/1.2 system-ui,sans-serif}.skip-link:focus{top:8px}.demo-bar a{position:relative}.demo-bar a::after{content:"";position:absolute;inset:-12px -8px}</style>
+</head>
+<body><a class="skip-link" href="#main">Към съдържанието</a><div class="demo-bar"><a href="../">‹ Всички ситуации</a><a href="../../">Начало</a></div><main class="app" id="main">
+  <section class="info" aria-label="За ситуацията">
+    <div class="brand"><i></i>ЕДНО РЕШЕНИЕ</div>
+    <div><div class="kicker">Ситуация 10 · Разговор с възрастен</div><h1>На кого да кажа</h1></div>
+    <p>Вратата на стаята ти и бележките в телефона. Изборът решава колко ще се отвори вратата. Можеш сам да напишеш първото изречение.</p>
+    <p>Работи с докосване, мишка и клавиатура.</p>
+  </section>
+
+  <section class="phone" aria-label="Интерактивна ситуация">
+    <div class="top">
+      <span class="band">СИТУАЦИЯ 10</span>
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button type="button" class="tg" id="tCalm" aria-pressed="false">Без движение</button>
+    </div>
+    <div class="room" id="room"></div>
+    <div class="sheet" id="sheet" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const SOURCES={"who-ecig-2024":{"institution":"Световна здравна организация","title":"Tobacco: E-cigarettes (въпроси и отговори)","year":"2024","url":"https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"},"espad-2024":{"institution":"ESPAD","title":"ESPAD Report 2024 (данни за България)","year":"2024","url":"https://www.espad.org/sites/default/files/espad-report-2024.pdf"},"who-tobacco-2026":{"institution":"Световна здравна организация","title":"Tobacco and nicotine (информационен лист)","year":"2026","url":"https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco"},"who-alcohol-2024":{"institution":"Световна здравна организация","title":"Alcohol (информационен лист)","year":"2024","url":"https://www.who.int/news-room/fact-sheets/detail/alcohol"},"who-europe-alcohol-2024":{"institution":"СЗО, Регионален офис за Европа","title":"Alcohol use (информационен лист)","year":"2024","url":"https://www.who.int/europe/news-room/fact-sheets/item/alcohol-use"},"who-n2o-2023":{"institution":"СЗО, Експертен комитет по лекарствена зависимост","title":"Pre-review report: Nitrous oxide (46th ECDD)","year":"2023","url":"https://cdn.who.int/media/docs/default-source/46th-ecdd/nitrous-oxide_46th-ecdd_critical-review_public-version.pdf"},"euda-n2o":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"Recreational nitrous oxide use in Europe: situation, risks, responses","year":"","url":"https://www.euda.europa.eu/publications/topic-overviews/recreational-nitrous-oxide-use-europe-situation-risks-responses_en"},"ncpha-n2o-2025":{"institution":"Национален център по обществено здраве и анализи","title":"Райският газ - забавление с фатални последици","year":"2025","url":"https://ncpha.government.bg/post/2025-07-01-raiskiat-gaz-zabavlenie-s-fatalni-posledici-759.html"},"brc-first-aid":{"institution":"Български Червен кръст","title":"Първа помощ на пострадал","year":"","url":"https://www.redcross.bg/activities/activities4/first_help"},"erc-2025-first-aid":{"institution":"Европейски съвет по ресусцитация","title":"European Resuscitation Council Guidelines 2025: First Aid","year":"2025","url":"https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"},"euda-mdma-2025":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"MDMA - the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/mdma_en"},"euda-recreational-2022":{"institution":"Агенция на ЕС по наркотиците (тогава EMCDDA)","title":"Recreational settings and drugs: health and social responses","year":"2022","url":"https://www.euda.europa.eu/best-practice/briefings/nightlife-festival-and-other-recreational-settings"},"euda-sc-profile":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Synthetic cannabinoids and 'Spice' drug profile","year":"","url":"https://euda.europa.eu/publications/drug-profiles/synthetic-cannabinoids_en"},"euda-sc-spotlight":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Spotlight on… Synthetic cannabinoids","year":"2023","url":"https://www.euda.europa.eu/spotlights/synthetic-cannabinoids_en"},"euda-edr-2025-nps":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Нови психоактивни вещества: настоящата ситуация в Европа (Европейски доклад за наркотиците 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/new-psychoactive-substances_bg"},"who-ecdd-mdmb4en":{"institution":"Световна здравна организация, Експертен комитет по лекарствена зависимост","title":"Critical Review Report: MDMB-4en-PINACA","year":"2020","url":"https://cdn.who.int/media/docs/default-source/controlled-substances/43rd-ecdd/mdmb-4en-pinaca-review-2020_b19597c3-ac7e-44bc-b4db-a40150a428c8.pdf"},"ncpha-nps-2025":{"institution":"НЦОЗА","title":"Александър Панайотов: Всяка седмица в Европа излиза по едно ново психоактивно вещество","year":"2025","url":"https://ncpha.government.bg/post/2025-02-11-aleksandur-panaiotov-vsiaka-sedmica-v-evropa-izliza-po-edno-novo-psihoaktivno-veshtestvo-725.html"},"who-stress-2026":{"institution":"Световна здравна организация","title":"Stress (въпроси и отговори)","year":"2026","url":"https://www.who.int/news-room/questions-and-answers/item/stress"},"who-adolescent-mh-2025":{"institution":"Световна здравна организация","title":"Mental health of adolescents (информационен лист)","year":"2025","url":"https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"},"who-dwm-2020":{"institution":"Световна здравна организация","title":"Doing What Matters in Times of Stress: An Illustrated Guide","year":"2020","url":"https://www.who.int/publications/i/item/9789240003927"},"euda-edr-2025-deaths":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Drug-induced deaths: the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/drug-induced-deaths_en"},"cdc-alcohol-drugs-2025":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"Drinking Alcohol While Using Other Drugs Can Be Deadly","year":"2025","url":"https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html"},"nida-signs-2022":{"institution":"Национален институт за злоупотреба с наркотици на САЩ (NIDA)","title":"What Are the Signs of Having a Problem With Drugs?","year":"2022","url":"https://nida.nih.gov/drug-topics/parents-educators/conversation-starters/what-are-signs-having-problem-drugs"},"hc-help-friend-2024":{"institution":"Министерство на здравеопазването на Канада (Health Canada)","title":"How to talk to a family member or friend about their drug or alcohol use","year":"2024","url":"https://www.canada.ca/en/health-canada/services/substance-use/talking-about-drugs/help-friend.html"},"cdc-connectedness-2024":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"School Connectedness Helps Students Thrive","year":"2024","url":"https://www.cdc.gov/youth-behavior/school-connectedness/index.html"},"sacp-116111":{"institution":"Държавна агенция за закрила на детето","title":"Национална телефонна линия за деца 116 111","year":"","url":"https://sacp.government.bg/"}};
+const srcList=ids=>`<details class="srcd"><summary>Източници</summary><ol class="srcs">${ids.map(id=>SOURCES[id]).filter(Boolean).map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a><span>${x.institution}${x.year?', '+x.year:''}</span></li>`).join('')}</ol></details>`;
+
+(()=>{
+const $=s=>document.querySelector(s);
+const room=$('#room'), sheet=$('#sheet');
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setCalm(v){calm=v;document.documentElement.classList.toggle('calm',v);$('#tCalm').setAttribute('aria-pressed',String(v));}
+setCalm(calm);$('#tCalm').onclick=()=>setCalm(!calm);
+let timers=[];const later=(fn,ms)=>timers.push(setTimeout(fn,calm?Math.min(ms,60):ms));const clearT=()=>{timers.forEach(clearTimeout);timers=[];};
+function dots(i){$('#dots').querySelectorAll('i').forEach((x,k)=>x.className=k<i?'done':k===i?'now':'');}
+const seen=new Set(), path=[];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function scene(o){
+  if(!o.keep)clearT();dots(o.step);
+  sheet.innerHTML=(o.when?`<div class="when">${o.when}</div>`:'')+(o.pill?`<span class="pill ${o.pill[1]}">${o.pill[0]}</span>`:'')+(o.h?`<h2 tabindex="-1">${o.h}</h2>`:'')+(o.p?`<p>${o.p}</p>`:'')+(o.html||'');
+  if(o.btns!==null){const r=document.createElement('div');r.className='row';(o.btns||[{t:'Продължи',go:o.next,cls:'go wide'}]).forEach(b=>{const x=document.createElement('button');x.type='button';x.className='btn '+(b.cls||'');x.textContent=b.t;x.onclick=b.go;if(b.id)x.id=b.id;r.appendChild(x);});sheet.appendChild(r);}
+  sheet.scrollTop=0;if(o.after)o.after();
+  const h=sheet.querySelector('h2');if(h&&o.focus!==false&&document.activeElement&&document.activeElement!==document.body&&!room.contains(document.activeElement))h.focus({preventScroll:true});
+}
+
+/* ---------- вратата ---------- */
+const MOM='<svg class="who" id="mom" viewBox="0 0 56 150" aria-hidden="true"><circle cx="28" cy="22" r="15" fill="#5A4636"/><path d="M8 150 L10 62 Q28 44 46 62 L48 150Z" fill="#6B5A7A"/></svg>';
+let DEL=[], SENT=null;
+function roomHTML(o){const ang={closed:0,crack:-22,open:-68}[o.door||'closed'];
+  return `<div class="rh"><span>${o.place||'СТАЯТА ТИ'}</span><span>${o.time||''}</span></div>
+  ${o.car?`<div class="scene" role="img" aria-label="Предното стъкло на колата. Пътят вечерта."><svg viewBox="0 0 300 200" style="width:100%;max-width:340px;height:100%" aria-hidden="true"><rect x="10" y="20" width="280" height="130" rx="24" fill="#1C2433"/><path d="M150 60 L40 150 H260 Z" fill="#3A4254"/><path d="M150 70 V82 M150 95 V112 M150 125 V148" stroke="#FFD98A" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="52" r="4" fill="#FFD98A" opacity=".7"/><circle cx="236" cy="46" r="3" fill="#FFD98A" opacity=".6"/><rect x="0" y="150" width="300" height="50" rx="10" fill="#11151E"/><circle cx="80" cy="186" r="26" fill="none" stroke="#2C3445" stroke-width="8"/></svg></div>`:`<div class="scene" role="img" aria-label="Вратата на стаята ти е ${o.door==='open'?'отворена':o.door==='crack'?'открехната':'затворена'}.${o.who?' Зад нея е майка ти.':''}">
+   <div class="frame"><div class="hall">${MOM.replace('class="who"','class="who '+(o.who&&o.door!=='closed'?'on':'')+'"')}</div><div class="door" style="transform:rotateY(${ang}deg)"><i></i></div>
+   <span class="under ${o.light===false?'off':''}"></span>${o.feet?`<span class="foot" style="left:${o.feet}%"></span>`:''}</div></div>`}
+  ${o.voice?`<div class="voice"><small>${o.voice[0]}</small>${o.voice[1]}</div>`:''}
+  ${o.notes?notesHTML():''}${o.extra||''}`;}
+function notesHTML(){return `<div class="notes" aria-label="Бележки в телефона"><div class="nh"><span>БЕЛЕЖКИ</span><span>${DEL.length?DEL.length+' изтрити':''}</span></div>${DEL.map(d=>`<div class="del">${esc(d)}</div>`).join('')}${SENT?`<div class="sent">${esc(SENT)}</div>`:''}${!DEL.length&&!SENT?'<div class="hint" style="color:#9A8F72">Празно.</div>':''}</div>`;}
+function setRoom(o){room.innerHTML=roomHTML(o);room.scrollTop=0;}
+function writer(o){/* истинско писане: свое изречение или готово начало */
+  return `<label for="ta" class="hint">${o.label}</label><textarea id="ta" maxlength="240" placeholder="${o.ph||'Напиши едно изречение...'}"></textarea><div class="starts" role="group" aria-label="Готови начала">${o.starts.map(s=>`<button type="button">${s}</button>`).join('')}</div>`;}
+function bindWriter(btnId){const ta=$('#ta'),b=$('#'+btnId);const upd=()=>{b.disabled=ta.value.trim().length<3;};ta.oninput=upd;upd();
+  sheet.querySelectorAll('.starts button').forEach(x=>x.onclick=()=>{ta.value=x.textContent;upd();ta.focus();});}
+
+const OPTS=[
+ {id:'a',t:'„Нищо ми няма.“',s:'И се прибирам в стаята.'},
+ {id:'b',t:'„Има нещо, но не съм готов.“',s:'Още не мога да го кажа.'},
+ {id:'c',t:'Ще кажа на друг възрастен.',s:'На някого, на когото вярвам повече.'}
+];
+const NAMES={a:'Каза „нищо ми няма“',b:'Каза, че има нещо, но не си готов',c:'Избра друг възрастен'};
+const ADULTS=[
+ {id:'iva',ini:'И',n:'Леля Ива',d:'По-малката сестра на мама. Винаги те е разбирала.',c:'#B5487E',r:'Радвам се, че ми писа. Нищо не съм казала на никого. Искаш ли в събота да се видим само двамата?',after:'Ива те изслушва. После пита: „Искаш ли да съм до теб, когато кажеш на мама?“'},
+ {id:'pet',ini:'П',n:'Треньорът Петров',d:'Тренира те от три години. Говори малко, но слуша.',c:'#1F7A5A',r:'Ела 15 минути преди тренировката. Ще говорим.',after:'Петров не те съди. Казва ти, че не е специалист, и ти помага да си запишеш час при училищния психолог.'},
+ {id:'dim',ini:'Д',n:'Г-жа Димова, училищният психолог',d:'Кабинетът ѝ е на втория етаж. Никога не си ходил.',c:'#2D5BFF',r:'Благодаря, че писа. Утре в 13:30 съм свободна. Ела, когато ти е удобно.',after:'Г-жа Димова ти казва честно какво остава между вас и в кои случаи трябва да потърси помощ от други. После правите план заедно.'}
+];
+
+const S={
+ s1:()=>{DEL=[];SENT=null;setRoom({time:'22:10',door:'closed',voice:null});
+   scene({step:0,when:'22:10 · СТАЯТА ТИ',h:'Нещо ти тежи от седмици',p:'Опитал си неща, за които не си казал на никого. Мислиш за това все по-често. Тази вечер не излизаш за вечеря.',next:()=>S.s2()});},
+ s2:()=>{setRoom({time:'22:14',door:'closed',feet:52,voice:['МАЙКА ТИ, ЗАД ВРАТАТА','*чука* Добре ли си? Виждам, че нещо те мъчи.']});
+   scene({step:0,when:'22:14',h:'Почукване',p:'Светлината под вратата се прекъсва. Тя стои отвън и чака.',next:()=>S.choose()});},
+ choose:()=>{setRoom({time:'22:14',door:'closed',feet:52,voice:['МАЙКА ТИ','Добре ли си?']});
+   scene({step:1,when:'22:15 · ТВОЯТ ОТГОВОР',h:'Какво отговаряш?',btns:null,
+   html:`<div class="opts">${OPTS.map((o,i)=>`<button type="button" class="opt${seen.has(o.id)?' seen':''}" data-o="${o.id}"><b>${i+1}</b><span>${o.t}</span><small>${o.s}</small></button>`).join('')}</div>`,
+   after:()=>sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>S.pick(b.dataset.o))});},
+ pick:id=>{clearT();seen.add(id);DEL=[];SENT=null;S._p=id;S[id+'1']();},
+
+ /* а) вратата остава затворена; пишеш и триеш */
+ a1:()=>{setRoom({time:'22:15',door:'closed',feet:52,voice:['ТИ','Нищо ми няма.']});later(()=>setRoom({time:'22:16',door:'closed',feet:90,voice:['МАЙКА ТИ','...Добре. Лека нощ.']}),1300);
+   scene({step:2,keep:1,when:'22:16',h:'Стъпките се отдалечават',p:'Отваряш бележките в телефона. Опитваш се да напишеш какво става.',
+   html:writer({label:'Напиши нещо, което не можа да кажеш.',starts:['Мамо, има нещо...','Не съм добре от няколко седмици.','Опитах неща, за които не съм казал.']}),btns:[{t:'Изтривам го',go:()=>S.a2(),cls:'go wide',id:'w1'}],after:()=>bindWriter('w1')});},
+ a2:()=>{DEL.push($('#ta').value.trim());setRoom({time:'ВТОРА НОЩ',door:'closed',light:true,feet:52,notes:1,voice:['МАЙКА ТИ','Лека нощ.']});
+   scene({step:2,when:'ВТОРАТА НОЩ',h:'Тя вече само казва „лека нощ“',p:'Пак отваряш бележките.',
+   html:writer({label:'Опитай пак.',starts:['Не знам как да ти кажа.','Страх ме е, че ще се ядосаш.']}),btns:[{t:'Изтривам го',go:()=>S.a3(),cls:'go wide',id:'w2'}],after:()=>bindWriter('w2')});},
+ a3:()=>{DEL.push($('#ta').value.trim());setRoom({time:'ТРЕТА НОЩ',door:'closed',light:false,notes:1});
+   scene({step:2,when:'ТРЕТАТА НОЩ',h:'Никой не чука',p:'Светлината в коридора е угасена. В петък пак опитваш нещата, за които не си казал. В събота сутринта ти е по-зле от всякога.',
+   btns:[{t:'Отварям вратата',go:()=>S.a4(),cls:'go'},{t:'Оставам вътре',go:()=>S.a5()}]});},
+ a4:()=>{path.push(NAMES.a+', после отвори вратата');S._late=1;S.b2(true);},
+ a5:()=>{path.push(NAMES.a);setRoom({time:'НЕДЕЛЯ',door:'closed',light:false,notes:1});
+   scene({step:2,pill:['По-рисков път','risk'],when:'НЕДЕЛЯ',h:'Всичко остава вътре',p:'Две изтрити изречения. Нито едно не стигна до човек. Не е късно: вратата се отваря отвътре.',
+   btns:[{t:'Какво помага',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]});},
+
+ /* б) открехваш; на другия ден в колата казваш първото изречение */
+ b1:()=>{setRoom({time:'22:15',door:'crack',who:1,voice:['ТИ','Има нещо... но още не съм готов да говоря.']});
+   later(()=>setRoom({time:'22:16',door:'crack',who:1,voice:['МАЙКА ТИ','Добре. Няма да те притискам. Когато си готов, тук съм.']}),1400);
+   scene({step:2,keep:1,when:'22:16',h:'Вратата се открехва',p:'Тя не влиза. Но и не си тръгва веднага.',next:()=>{path.push(NAMES.b);S.b2();}});},
+ b2:(late)=>{setRoom({place:'В КОЛАТА',time:late?'СЪБОТА':'НА ДРУГИЯ ДЕН',car:1,extra:'<p class="hint" style="color:#C6CBDA;text-align:center">По-лесно се говори, когато не се гледате в очите.</p>'});
+   scene({step:2,when:late?'СЪБОТА, В КОЛАТА':'НА ДРУГИЯ ДЕН, В КОЛАТА',h:'Едно изречение е достатъчно',
+   html:writer({label:'Какво ще ѝ кажеш? Напиши го със свои думи или започни с готово.',starts:['Има нещо, за което ми е трудно да говоря.','Не съм добре и не знам какво да правя.','Опитах неща и ме е страх.']}),btns:[{t:'Казвам го',go:()=>S.b3(),cls:'go wide',id:'w3'}],after:()=>bindWriter('w3')});},
+ b3:()=>{SENT=$('#ta').value.trim();
+   setRoom({place:'В КОЛАТА',time:'',car:1,voice:['ТИ',esc(SENT)]});
+   later(()=>{room.insertAdjacentHTML('beforeend','<div class="voice"><small>МАЙКА ТИ</small>*спира колата встрани* Благодаря, че ми каза. Не съм ядосана. Изплашена съм, но съм тук. Какво ще ти помогне?</div>');},1300);
+   scene({step:2,keep:1,pill:S._late?['Смесен резултат, но вратата се отвори','mixed']:['По-защитен път','protective'],when:'В КОЛАТА',h:'Първото изречение е най-трудното',
+   p:S._late?'Мина една тежка седмица. Но отвори вратата. Тя не знае всичко, но вече знае достатъчно, за да помогне.':'Не разказа всичко. Не беше нужно. Майка ти предлага да отидете заедно при личния лекар или училищния психолог.',
+   btns:[{t:'Какво помага',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>{S._late=0;S.choose();}}]});},
+
+ /* в) друг възрастен */
+ c1:()=>{setRoom({time:'22:15',door:'closed',feet:80,voice:['ТИ','Добре съм. Лека нощ.'],extra:`<div class="adults" role="group" aria-label="На кого да пишеш">${ADULTS.map(a=>`<button type="button" class="adult" aria-pressed="false" data-a="${a.id}"><i style="background:${a.c}">${a.ini}</i><span><b>${a.n}</b><small>${a.d}</small></span></button>`).join('')}</div>`});
+   scene({step:2,when:'22:20',h:'На кого вярваш?',p:'Не на мама, поне не още. Избери на кого да пишеш.',btns:[{t:'Пиша му',go:()=>S.c2(),cls:'go wide',id:'pickA'}],
+   after:()=>{$('#pickA').disabled=true;room.querySelectorAll('.adult').forEach(b=>b.onclick=()=>{room.querySelectorAll('.adult').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');S._a=ADULTS.find(a=>a.id===b.dataset.a);$('#pickA').disabled=false;$('#pickA').textContent='Пиша на '+S._a.n.replace('Г-жа ','г-жа ');});}});},
+ c2:()=>{const A=S._a;setRoom({place:'СЪОБЩЕНИЕ ДО: '+A.n.toUpperCase(),time:'22:24',door:'closed',light:true,notes:1});
+   scene({step:2,when:'22:24',h:'Напиши първото съобщение',html:writer({label:'Какво ще напишеш на '+A.n.replace('Г-жа ','г-жа ')+'?',starts:['Може ли да поговорим? Насаме.','Имам нужда от съвет за нещо важно.','Не съм добре от известно време.']}),btns:[{t:'Изпращам',go:()=>S.c3(),cls:'go wide',id:'w4'}],after:()=>bindWriter('w4')});},
+ c3:()=>{const A=S._a;SENT=$('#ta').value.trim();path.push(NAMES.c+': '+A.n);
+   setRoom({place:'СЪОБЩЕНИЕ ДО: '+A.n.toUpperCase(),time:'22:24',door:'closed',light:true,notes:1});
+   later(()=>room.insertAdjacentHTML('beforeend',`<div class="voice"><small>${A.n.toUpperCase()}, 22:31</small>${A.r}</div>`),1200);
+   scene({step:2,keep:1,when:'22:31',h:'Отговор след седем минути',p:'Изпратено. Ръцете ти треперят, но вече не е само твое.',next:()=>S.c4()});},
+ c4:()=>{const A=S._a;setRoom({place:'СЛЕД РАЗГОВОРА',time:'',door:'open',who:0,voice:[A.n.toUpperCase(),A.after]});
+   scene({step:2,pill:['По-защитен път','protective'],when:'ДВА ДНИ ПО-КЪСНО',h:'Не е нужно първият да е родител',p:'Избра човек, на когото вярваш. Той не реши всичко, но ти помогна да направиш следващата стъпка.',
+   btns:[{t:'Какво помага',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]});},
+
+ /* обяснение: ключовете */
+ ex:()=>{const K=[
+    ['Подкрепа','Подкрепящата среда в семейството, училището и общността е важна за психичното здраве на младите<sup class="rf">[1]</sup>.'],
+    ['Връзка','Учениците, които усещат, че за тях се грижат в училище, по-рядко имат лошо психично здраве и по-рядко употребяват вещества<sup class="rf">[2]</sup>.'],
+    ['Рано','Младите са особено уязвими към модели на употреба, които остават за години<sup class="rf">[1]</sup>. Колкото по-рано кажеш на някого, толкова по-рано може да ти помогне.']];
+   const KEY='<svg viewBox="0 0 44 78" aria-hidden="true"><circle cx="22" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="5"/><path d="M22 28 V72 M22 58 H32 M22 66 H30" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+   setRoom({place:'КАКВО ПОМАГА',door:'open',who:0,extra:`<div class="keys" role="group" aria-label="Ключове">${K.map((k,i)=>`<button type="button" class="key" aria-pressed="false" data-i="${i}">${KEY}${k[0]}</button>`).join('')}</div>`});
+   scene({step:3,when:'ЗДРАВНО ОБЯСНЕНИЕ',h:'Три ключа за вратата',p:'Докосни всеки ключ.',html:'<div id="kbox"></div>'+srcList(['who-adolescent-mh-2025','cdc-connectedness-2024','sacp-116111']),
+     btns:[{t:'По-доброто решение',go:()=>S.bt(),cls:'go wide'}],
+     after:()=>room.querySelectorAll('.key').forEach(b=>b.onclick=()=>{room.querySelectorAll('.key').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const k=K[+b.dataset.i];$('#kbox').innerHTML=`<div class="fact"><b>${k[0]}</b><span>${k[1]}</span></div>`;})});},
+ bt:()=>{setRoom({door:'open',who:1});
+   scene({step:4,when:'ПО-ДОБРОТО РЕШЕНИЕ',h:'Не е нужно да разкажеш всичко. Нужно е да започнеш.',
+   html:`<ol class="st"><li><b>Избери човека и момента.</b> Родител, роднина, треньор, учител, училищен психолог, личен лекар.</li><li><b>Започни с едно изречение.</b> „Има нещо, за което ми е трудно да говоря.“</li><li><b>Ако е по-лесно, напиши го.</b> Съобщението също е начало.</li></ol>`+
+     `<div class="help"><span>Ако няма с кого да говориш сега:</span><span><b>116 111</b> Национална телефонна линия за деца, безплатна и денонощна<sup class="rf">[3]</sup></span><span><b>112</b> при спешен случай</span></div>`,
+   btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
+ end:()=>{const left=OPTS.filter(o=>!seen.has(o.id));setRoom({door:'open',who:0,notes:1});
+   scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
+   html:`<ol class="path"><li><span>Почукване: „Добре ли си?“</span></li>${path.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}<li><span>Видя какво помага</span></li></ol>`+(left.length?'<p class="hint">Пробвай другите пътища.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   btns:[...left.map(o=>({t:'Пробвай: '+o.t,go:()=>{S.choose();S.pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
+};
+S.s1();
+})();
+</script>
+</body></html>

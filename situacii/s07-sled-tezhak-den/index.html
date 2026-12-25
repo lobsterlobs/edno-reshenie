@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>След много тежък ден | ЕДНО РЕШЕНИЕ</title>
+<style>@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Оформление: „вътрешен монитор". Горе пулсът и напрежението на героя, в средата мислите му (живa типография: при напрежение са големи, червени и се блъскат, при спокойствие са малко и тихи), отдолу графиката на вечерта с плъзгач по часовете и листът с текста.
+   Изборът променя кривата на напрежението. Участникът сам превърта вечерта и вижда как се менят тялото, мислите и действията. */
+:root{
+  --paper:#F3F4F6; --sheet:#FFFFFF; --ink:#111318; --muted:#5B6070; --line:#DADDE4;
+  --hot:#D7262B; --hot-soft:#FCE3E2; --cool:#2D5BFF; --cool-soft:#E3E9FF; --mid:#8A5A00;
+  --calm:#1F7A5A; --calm-soft:#DCF1E7; --amber-soft:#FBEFD2; --risk-soft:#FFE3DA; --risk:#B8340F;
+  --f-serif:'ER Serif','Source Serif 4',Georgia,serif; --f-sans:'ER Sans','Source Sans 3',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --t:.8; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;background:#E3E5EA;color:var(--ink)}
+body{font:17px/1.45 var(--f-sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}
+.app{max-width:1000px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center;padding-block:24px}
+.info{display:grid;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px}
+.brand i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.brand i::after{content:"";width:7px;height:7px;border-radius:50%;background:#F2542D}
+.kicker{font-size:13px;color:var(--muted);font-weight:600}
+h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
+.draft{justify-self:start;font-size:12px;color:var(--muted);border:1px dashed #C4C9D6;border-radius:6px;padding:2px 8px}
+.info p{margin:0;color:var(--muted);max-width:42ch}
+
+.phone{position:relative;height:min(860px,calc(100dvh - 48px));min-height:600px;border-radius:26px;overflow:hidden;background:var(--paper);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;box-shadow:0 20px 50px -28px rgba(20,23,38,.6)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ink);color:#fff}
+.band{font-size:11px;font-weight:800;letter-spacing:.1em;background:#F2542D;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.dots{display:flex;gap:4px;flex:1}
+.dots i{height:3px;flex:1;border-radius:9px;background:#343746}
+.dots i.done{background:#fff}.dots i.now{background:#F2542D}
+.tg{border:1.5px solid #3D4050;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tg[aria-pressed="true"]{background:#fff;color:var(--ink)}
+
+/* мониторът */
+.mon{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;background:var(--sheet);border-bottom:1px solid var(--line)}
+.bpm{display:grid;line-height:1}
+.bpm b{font:800 30px/1 var(--f-sans);font-variant-numeric:tabular-nums;color:var(--ink);transition:color .6s}
+.bpm small{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-top:3px}
+.ekg{height:38px;width:100%;display:block}
+.ekg path{fill:none;stroke:var(--hot);stroke-width:2;stroke-linejoin:round;transition:stroke .6s}
+.meter{display:grid;gap:4px;justify-items:end}
+.meter small{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.meter .bar{width:84px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:50%;background:var(--hot);border-radius:9px;transition:width .6s,background .6s}
+.cond{grid-column:1/-1;font-size:12px;font-style:italic;color:var(--muted);margin-top:-4px}
+.clock{font:800 14px var(--f-sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* мислите */
+.mind{position:relative;overflow:hidden;min-height:0;background:var(--paper)}
+.mind.small .where{display:none}
+.mind .where{position:absolute;left:12px;bottom:8px;background:var(--paper);padding:2px 6px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);z-index:2}
+.th{position:absolute;border:0;background:none;padding:2px 4px;margin:0;font-family:var(--f-serif);font-style:italic;font-weight:600;line-height:1.05;white-space:nowrap;cursor:default;color:var(--ink);opacity:0;transform:translateY(-50%) scale(.96);transform-origin:left center;transition:opacity .7s,transform .7s,color .7s,font-size .7s;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.th.on{opacity:1;transform:translateY(-50%) scale(1)}
+.th.hot{color:var(--hot)}
+.th.cool{color:#7A8090;font-weight:400}
+.th.tap{cursor:pointer}
+.th.tap:hover{text-decoration:line-through}
+.shake .th.hot.on{animation:jit 2.2s ease-in-out infinite}
+@keyframes jit{25%{margin-left:-2px}50%{margin-top:2px}75%{margin-left:2px}}
+.act{position:absolute;right:10px;top:8px;z-index:2;background:rgba(243,244,246,.92);padding:3px 6px;border-radius:8px;max-width:56%;text-align:right;font:700 13px/1.3 var(--f-sans);color:var(--muted)}
+.act b{display:block;color:var(--ink);font-size:15px}
+
+/* графиката на вечерта */
+.eve{background:var(--sheet);border-top:1px solid var(--line);padding:8px 16px 6px;display:grid;gap:2px}
+.eve[hidden]{display:none}
+.eve svg{width:100%;height:auto;max-height:110px;display:block;overflow:visible;touch-action:none;cursor:ew-resize}
+.eve .ax{font:700 12.5px var(--f-sans);fill:var(--muted)}
+.eve .grid{stroke:var(--line);stroke-width:1}
+.eve .cur{fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.eve .ghost{fill:none;stroke:#C9CDD6;stroke-width:2;stroke-dasharray:4 4}
+.eve .ph{stroke:var(--ink);stroke-width:2}
+.eve .phc{fill:var(--ink)}
+.eve .gate{fill:var(--sheet);stroke:var(--ink);stroke-width:2}
+.eve .ev{fill:var(--ink)}
+.rng{width:100%;accent-color:var(--ink);height:28px;margin:0;cursor:pointer}
+
+/* листът */
+.sheet{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:9px;max-height:min(46vh,420px);overflow:auto;background:var(--sheet);border-top:1px solid var(--line)}
+.when{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.sheet h2{font:700 20px/1.2 var(--f-serif);margin:0;text-wrap:balance}
+.sheet p{margin:0;font-size:15.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.go{background:var(--ink);color:#fff}
+.btn.wide{flex:1}
+.q{border-left:4px solid var(--hot);padding:2px 0 2px 10px;font:600 17px/1.3 var(--f-serif)}
+.q small{display:block;font:700 11px var(--f-sans);letter-spacing:.08em;color:var(--hot);text-transform:uppercase}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt b{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.opt span{font-weight:700}.opt small{color:var(--muted);font-size:13px}
+.opt.seen{opacity:.55}
+.pill{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.risk{background:var(--risk-soft);color:var(--risk)}.pill.protective{background:var(--calm-soft);color:var(--calm)}.pill.mixed{background:var(--amber-soft);color:var(--mid)}
+.hint{font-size:13.5px;color:var(--muted)}
+.hold{position:relative;overflow:hidden;border:2px solid var(--cool);color:var(--cool);background:#fff;border-radius:14px;min-height:56px;font-weight:800;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold i{position:absolute;inset:0;background:var(--cool-soft);transform-origin:left;transform:scaleX(0)}
+.hold span{position:relative}
+.breath{display:flex;gap:6px}.breath i{flex:1;height:8px;border-radius:9px;background:var(--line)}.breath i.on{background:var(--cool)}
+.fact{display:grid;gap:3px;border-left:4px solid var(--cool);background:#F6F8FF;border-radius:0 10px 10px 0;padding:8px 11px;font-size:14.5px}
+.fact b{font-size:11px;letter-spacing:.08em;color:var(--cool);text-transform:uppercase}
+.fact sup{font-size:11px;color:var(--muted)}
+.srcd summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.srcd summary::-webkit-details-marker{display:none}
+.srcd summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1.5px solid currentColor;font-weight:800;opacity:.7}
+.srcd[open] summary::before{content:"-"}
+.srcs{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px}
+.srcs li{display:grid;gap:1px}.srcs a{font-weight:700;color:inherit;text-underline-offset:3px}.srcs span{opacity:.7;font-size:12px}
+ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding-bottom:9px;position:relative;font-size:15px}
+.path li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink);margin:5px 0 0 5px}
+.path li::after{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}
+.path li:last-child::after{display:none}
+.path small{display:block;color:var(--muted);font-size:13px}
+.hs{position:absolute;z-index:3;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:800 13px var(--f-sans);cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center}
+.hs.done{background:var(--ink);color:#fff}
+.cmp{position:absolute;inset:0;padding:14px 16px 10px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.cmp h3{margin:0;font:700 18px/1.2 var(--f-serif)}
+.cmp .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted)}
+.cmp .lg span{display:flex;gap:5px;align-items:center}.cmp .lg i{width:16px;height:3px;border-radius:2px;display:block}
+.cmp svg{width:100%;height:100%;overflow:visible}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:860px){
+  body{padding-left:0;padding-right:0}
+  .app{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+  .info{display:none}
+  .phone{height:100dvh;min-height:0;border-radius:0;box-shadow:none}
+  .top{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .sheet,.mon,.eve{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+.demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Скарал си се жестоко вкъщи, а на контролното си получил оценка, която не си очаквал. Излизаш да се разходиш и срещаш позната компания на пейките. Имат...">
+<link rel="canonical" href="https://ednoreshenie.bg/situacii/s07-sled-tezhak-den/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ЕДНО РЕШЕНИЕ">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="След много тежък ден">
+<meta property="og:description" content="Скарал си се жестоко вкъщи, а на контролното си получил оценка, която не си очаквал. Излизаш да се разходиш и срещаш позната компания на пейките. Имат...">
+<meta property="og:url" content="https://ednoreshenie.bg/situacii/s07-sled-tezhak-den/">
+<meta property="og:image" content="https://ednoreshenie.bg/og/situacii-s07-sled-tezhak-den.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="След много тежък ден - ЕДНО РЕШЕНИЕ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ednoreshenie.bg/og/situacii-s07-sled-tezhak-den.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Начало","item":"https://ednoreshenie.bg/"},{"@type":"ListItem","position":2,"name":"Ситуации","item":"https://ednoreshenie.bg/situacii/"},{"@type":"ListItem","position":3,"name":"След много тежък ден","item":"https://ednoreshenie.bg/situacii/s07-sled-tezhak-den/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://ednoreshenie.bg/situacii/s07-sled-tezhak-den/#resource","name":"След много тежък ден","description":"Скарал си се жестоко вкъщи, а на контролното си получил оценка, която не си очаквал. Излизаш да се разходиш и срещаш позната компания на пейките. Имат бира и още нещо.","url":"https://ednoreshenie.bg/situacii/s07-sled-tezhak-den/","inLanguage":"bg","learningResourceType":"интерактивна ситуация","interactivityType":"active","isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","audienceType":"Млади хора на 15-19 години","suggestedMinAge":15,"suggestedMaxAge":19},"about":[{"@type":"Thing","name":"Емоции и стрес"},{"@type":"Thing","name":"Алкохол"}],"educationalUse":"превенция","publisher":{"@type":"Organization","@id":"https://ednoreshenie.bg/#organization","name":"Фондация „Център за обществена превенция и развитие“"},"image":"https://ednoreshenie.bg/assets/v-91d0cc2ad8/img/scenarios/s07-preview.webp"}</script>
+<style>.skip-link{position:absolute;left:8px;top:-100px;z-index:100;background:#12172B;color:#fff;padding:12px 16px;border-radius:8px;font:700 16px/1.2 system-ui,sans-serif}.skip-link:focus{top:8px}.demo-bar a{position:relative}.demo-bar a::after{content:"";position:absolute;inset:-12px -8px}</style>
+</head>
+<body><a class="skip-link" href="#main">Към съдържанието</a><div class="demo-bar"><a href="../">‹ Всички ситуации</a><a href="../../">Начало</a></div><main class="app" id="main">
+  <section class="info" aria-label="За ситуацията">
+    <div class="brand"><i></i>ЕДНО РЕШЕНИЕ</div>
+    <div><div class="kicker">Ситуация 7 · Емоции, алкохол</div><h1>След много тежък ден</h1></div>
+    <p>Виждаш вечерта отвътре: пулса, напрежението и мислите на героя. След избора сам превърташ часовете и гледаш как се променя всичко.</p>
+    <p>Работи с докосване, мишка и клавиатура.</p>
+  </section>
+
+  <section class="phone" aria-label="Интерактивна ситуация">
+    <div class="top">
+      <span class="band">СИТУАЦИЯ 7</span>
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button type="button" class="tg" id="tCalm" aria-pressed="false">Без движение</button>
+    </div>
+    <div class="mon" id="mon" role="img" aria-label="Пулс и напрежение">
+      <div class="bpm"><b id="bpm">104</b><small>УДАРА/МИН</small></div>
+      <svg class="ekg" viewBox="0 0 200 38" preserveAspectRatio="none" aria-hidden="true"><path id="ekgp" d=""/></svg>
+      <div class="meter"><span class="clock" id="clock">19:40</span><div class="bar"><i id="bar"></i></div><small>НАПРЕЖЕНИЕ</small></div>
+      <span class="cond">Условни стойности, част от художествената симулация</span>
+    </div>
+    <div class="mind" id="mind"><div class="act" id="act" aria-live="off"></div><span class="where" id="where"></span></div>
+    <div class="eve" id="eve" hidden></div>
+    <div class="sheet" id="sheet" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const SOURCES={"who-ecig-2024":{"institution":"Световна здравна организация","title":"Tobacco: E-cigarettes (въпроси и отговори)","year":"2024","url":"https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"},"espad-2024":{"institution":"ESPAD","title":"ESPAD Report 2024 (данни за България)","year":"2024","url":"https://www.espad.org/sites/default/files/espad-report-2024.pdf"},"who-tobacco-2026":{"institution":"Световна здравна организация","title":"Tobacco and nicotine (информационен лист)","year":"2026","url":"https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco"},"who-alcohol-2024":{"institution":"Световна здравна организация","title":"Alcohol (информационен лист)","year":"2024","url":"https://www.who.int/news-room/fact-sheets/detail/alcohol"},"who-europe-alcohol-2024":{"institution":"СЗО, Регионален офис за Европа","title":"Alcohol use (информационен лист)","year":"2024","url":"https://www.who.int/europe/news-room/fact-sheets/item/alcohol-use"},"who-n2o-2023":{"institution":"СЗО, Експертен комитет по лекарствена зависимост","title":"Pre-review report: Nitrous oxide (46th ECDD)","year":"2023","url":"https://cdn.who.int/media/docs/default-source/46th-ecdd/nitrous-oxide_46th-ecdd_critical-review_public-version.pdf"},"euda-n2o":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"Recreational nitrous oxide use in Europe: situation, risks, responses","year":"","url":"https://www.euda.europa.eu/publications/topic-overviews/recreational-nitrous-oxide-use-europe-situation-risks-responses_en"},"ncpha-n2o-2025":{"institution":"Национален център по обществено здраве и анализи","title":"Райският газ - забавление с фатални последици","year":"2025","url":"https://ncpha.government.bg/post/2025-07-01-raiskiat-gaz-zabavlenie-s-fatalni-posledici-759.html"},"brc-first-aid":{"institution":"Български Червен кръст","title":"Първа помощ на пострадал","year":"","url":"https://www.redcross.bg/activities/activities4/first_help"},"erc-2025-first-aid":{"institution":"Европейски съвет по ресусцитация","title":"European Resuscitation Council Guidelines 2025: First Aid","year":"2025","url":"https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"},"euda-mdma-2025":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"MDMA - the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/mdma_en"},"euda-recreational-2022":{"institution":"Агенция на ЕС по наркотиците (тогава EMCDDA)","title":"Recreational settings and drugs: health and social responses","year":"2022","url":"https://www.euda.europa.eu/best-practice/briefings/nightlife-festival-and-other-recreational-settings"},"euda-sc-profile":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Synthetic cannabinoids and 'Spice' drug profile","year":"","url":"https://euda.europa.eu/publications/drug-profiles/synthetic-cannabinoids_en"},"euda-sc-spotlight":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Spotlight on… Synthetic cannabinoids","year":"2023","url":"https://www.euda.europa.eu/spotlights/synthetic-cannabinoids_en"},"euda-edr-2025-nps":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Нови психоактивни вещества: настоящата ситуация в Европа (Европейски доклад за наркотиците 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/new-psychoactive-substances_bg"},"who-ecdd-mdmb4en":{"institution":"Световна здравна организация, Експертен комитет по лекарствена зависимост","title":"Critical Review Report: MDMB-4en-PINACA","year":"2020","url":"https://cdn.who.int/media/docs/default-source/controlled-substances/43rd-ecdd/mdmb-4en-pinaca-review-2020_b19597c3-ac7e-44bc-b4db-a40150a428c8.pdf"},"ncpha-nps-2025":{"institution":"НЦОЗА","title":"Александър Панайотов: Всяка седмица в Европа излиза по едно ново психоактивно вещество","year":"2025","url":"https://ncpha.government.bg/post/2025-02-11-aleksandur-panaiotov-vsiaka-sedmica-v-evropa-izliza-po-edno-novo-psihoaktivno-veshtestvo-725.html"},"who-stress-2026":{"institution":"Световна здравна организация","title":"Stress (въпроси и отговори)","year":"2026","url":"https://www.who.int/news-room/questions-and-answers/item/stress"},"who-adolescent-mh-2025":{"institution":"Световна здравна организация","title":"Mental health of adolescents (информационен лист)","year":"2025","url":"https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"},"who-dwm-2020":{"institution":"Световна здравна организация","title":"Doing What Matters in Times of Stress: An Illustrated Guide","year":"2020","url":"https://www.who.int/publications/i/item/9789240003927"},"euda-edr-2025-deaths":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Drug-induced deaths: the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/drug-induced-deaths_en"},"cdc-alcohol-drugs-2025":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"Drinking Alcohol While Using Other Drugs Can Be Deadly","year":"2025","url":"https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html"},"nida-signs-2022":{"institution":"Национален институт за злоупотреба с наркотици на САЩ (NIDA)","title":"What Are the Signs of Having a Problem With Drugs?","year":"2022","url":"https://nida.nih.gov/drug-topics/parents-educators/conversation-starters/what-are-signs-having-problem-drugs"},"hc-help-friend-2024":{"institution":"Министерство на здравеопазването на Канада (Health Canada)","title":"How to talk to a family member or friend about their drug or alcohol use","year":"2024","url":"https://www.canada.ca/en/health-canada/services/substance-use/talking-about-drugs/help-friend.html"},"cdc-connectedness-2024":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"School Connectedness Helps Students Thrive","year":"2024","url":"https://www.cdc.gov/youth-behavior/school-connectedness/index.html"},"sacp-116111":{"institution":"Държавна агенция за закрила на детето","title":"Национална телефонна линия за деца 116 111","year":"","url":"https://sacp.government.bg/"}};
+const srcList=ids=>`<details class="srcd"><summary>Източници</summary><ol class="srcs">${ids.map(id=>SOURCES[id]).filter(Boolean).map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a><span>${x.institution}${x.year?', '+x.year:''}</span></li>`).join('')}</ol></details>`;
+
+(()=>{
+const $=s=>document.querySelector(s);
+const mind=$('#mind'), sheet=$('#sheet'), eve=$('#eve');
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setCalm(v){calm=v;document.documentElement.classList.toggle('calm',v);$('#tCalm').setAttribute('aria-pressed',String(v));mind.classList.toggle('shake',!v&&T>62);}
+$('#tCalm').onclick=()=>setCalm(!calm);
+let timers=[];const later=(fn,ms)=>timers.push(setTimeout(fn,calm?Math.min(ms,60):ms));const clearT=()=>{timers.forEach(clearTimeout);timers=[];};
+function dots(i){$('#dots').querySelectorAll('i').forEach((x,k)=>x.className=k<i?'done':k===i?'now':'');}
+const seen=new Set(), path=[], curves={};
+
+/* ---------- състояние: напрежение, пулс, мисли ---------- */
+let T=70, HOT=[], COOL=[];
+const fmt=h=>{h=((h%24)+24)%24;const H=Math.floor(h),M=Math.round((h-H)*60);return String(H).padStart(2,'0')+':'+String(M===60?0:M).padStart(2,'0');};
+function ekg(t){const amp=4+t*.13,beats=Math.round(3+t/22);let d='M0 19';const w=200/beats;for(let i=0;i<beats;i++){const x=i*w;d+=` L${(x+w*.35).toFixed(1)} 19 L${(x+w*.42).toFixed(1)} ${(19-amp*.35).toFixed(1)} L${(x+w*.5).toFixed(1)} ${(19+amp*.25).toFixed(1)} L${(x+w*.56).toFixed(1)} ${(19-amp).toFixed(1)} L${(x+w*.63).toFixed(1)} ${(19+amp*.5).toFixed(1)} L${(x+w*.7).toFixed(1)} 19`;}return d+' L200 19';}
+function setState(t,clock){
+  T=Math.max(5,Math.min(98,t));
+  const bpm=Math.round(64+T*.46);$('#bpm').textContent=bpm;
+  const hot=T>60,mid=T>38;
+  $('#bpm').style.color=hot?'var(--hot)':mid?'var(--ink)':'var(--cool)';
+  const bar=$('#bar');bar.style.width=T+'%';bar.style.background=hot?'var(--hot)':mid?'#E08A1E':'var(--cool)';
+  $('#ekgp').setAttribute('d',ekg(T));$('#ekgp').style.stroke=hot?'var(--hot)':mid?'#E08A1E':'var(--cool)';
+  if(clock!=null)$('#clock').textContent=fmt(clock);
+  $('#mon').setAttribute('aria-label',`Условни стойности: пулс ${bpm}, напрежение ${Math.round(T)} от 100.`);
+  mind.classList.toggle('shake',!calm&&hot);
+  thoughts();
+}
+/* мислите: колкото по-високо е напрежението, толкова повече, по-големи и по-червени */
+function thoughts(){
+  const H=mind.clientHeight||300,W=mind.clientWidth||360,small=H<200;mind.classList.toggle('small',small);
+  const rows=small?Math.max(1,Math.min(4,Math.floor((H-30)/30))):Math.max(2,Math.min(9,Math.floor((H-80)/30)));
+  const nHot=Math.min(rows,Math.round(T/10)),nCool=Math.max(0,Math.min(rows-nHot,Math.round((60-T)/14)));
+  const want=[...HOT.slice(0,Math.min(HOT.length,nHot)).map(t=>[t,'hot']),...COOL.slice(0,Math.min(COOL.length,nCool)).map(t=>[t,'cool'])].slice(0,rows);
+  // редовете се разбъркват, за да не стоят мислите подредени
+  const order=[...Array(rows).keys()].sort((a,b)=>((a*7)%rows)-((b*7)%rows));
+  const els=[...mind.querySelectorAll('.th')];
+  want.forEach(([txt,k],i)=>{let el=els[i];if(!el){el=document.createElement('span');el.className='th';el.setAttribute('aria-hidden','true');mind.appendChild(el);}
+    const r=order[i],y=small?28+r*30:50+r*((H-84)/Math.max(1,rows-1||1)),x=r===0?4:(i%2?42:6)+((i*13)%11);
+    el.style.left=x+'%';el.style.top=y.toFixed(0)+'px';el.style.maxWidth=(r===0?52:100-x-3)+'%';
+    if(el.textContent!==txt)el.textContent=txt;
+    el.className='th '+k+(el.dataset.tap?' tap':'');
+    const size=k==='hot'?15+T*.11+(i%3)*2:14;el.style.fontSize=size.toFixed(0)+'px';
+    requestAnimationFrame(()=>el.classList.add('on'));});
+  els.slice(want.length).forEach(el=>{el.classList.remove('on');});
+}
+function clearMind(){mind.querySelectorAll('.th').forEach(e=>e.remove());}
+function act(b,s){$('#act').innerHTML=b?`<b>${b}</b>${s||''}`:'';}
+function where(t){$('#where').textContent=t||'';}
+
+/* ---------- лист ---------- */
+function scene(o){
+  if(!o.keep)clearT();dots(o.step);
+  sheet.innerHTML=(o.when?`<div class="when">${o.when}</div>`:'')+(o.pill?`<span class="pill ${o.pill[1]}">${o.pill[0]}</span>`:'')+(o.h?`<h2 tabindex="-1">${o.h}</h2>`:'')+(o.p?`<p>${o.p}</p>`:'')+(o.html||'');
+  if(o.btns!==null){const r=document.createElement('div');r.className='row';(o.btns||[{t:'Продължи',go:o.next,cls:'go wide'}]).forEach(b=>{const x=document.createElement('button');x.type='button';x.className='btn '+(b.cls||'');x.textContent=b.t;x.onclick=b.go;r.appendChild(x);});sheet.appendChild(r);}
+  sheet.scrollTop=0;if(o.after)o.after();
+  requestAnimationFrame(()=>{if(mind.querySelector('.th'))thoughts();});
+  const h=sheet.querySelector('h2');if(h&&o.focus!==false&&document.activeElement&&document.activeElement!==document.body)h.focus({preventScroll:true});
+}
+const q=(w,t)=>`<div class="q"><small>${w}</small>${t}</div>`;
+
+/* ---------- кривите на вечерта: [час, напрежение] ---------- */
+const H0=19.5,H1=31.5; // 19:30 до 07:30 на следващия ден
+const STRESS=['3 по математика','„Пак ли?“','той изобщо не слуша','утре пак ще почне','всички ще разберат','защо изобщо се опитвам','не мога да мисля','писна ми','за какво ми е това','какво ще кажа утре'];
+const PATHS={
+ a:{name:'Взе бирата',tone:['По-рисков път','risk'],gate:21.6,
+   pts:[[19.5,74],[20.6,80],[21.0,58],[21.6,44]],
+   yes:[[22.3,36],[23.4,64],[24.6,72],[27,66],[31,86]],no:[[22.3,46],[23.4,60],[24.6,64],[27,58],[31,76]],
+   ev:[[20.6,'Пейките до блока','Боби подава бира: „Изглеждаш ужасно. Вземи, ще ти олекне.“'],[21.0,'Първата глътка','Нищо не се е променило. Но за малко шумът намалява.'],[21.6,'„Още една?“',''],[22.3,'Тихо е','Не мислиш. Добре е. Още е 22 часа.'],[23.4,'Вкъщи','Майка ти усеща миризмата. Караницата почва отначало, по-силно.'],[24.6,'В леглото','Заспиваш трудно. Будиш се посред нощ.'],[31,'07:00 сутринта','Главата тежи. Двойката и караницата са си там. Плюс нова: снощи.']],
+   hot:['и снощи','какво казах на мама','главата ми','пак съм зле'],cool:['не мисля','тихо е']},
+ b:{name:'Седна при тях, но отказа',tone:['По-защитен път','protective'],gate:21.4,
+   pts:[[19.5,74],[20.6,80],[21.0,72],[21.4,66]],
+   yes:[[22.2,46],[23.4,40],[24.6,30],[27,26],[31,46]],no:[[22.2,58],[23.4,52],[24.6,44],[27,40],[31,56]],
+   ev:[[20.6,'Пейките до блока','Боби подава бира: „Вземи, ще ти олекне.“'],[21.0,'Отказваш','„Не, мерси.“ Боби: „Сериозно ли?“ После никой не се занимава.'],[21.4,'„Какво стана бе?“',''],[22.2,'Смеете се','На нещо глупаво. Раменете ти падат.'],[23.4,'Вкъщи','Майка ти е будна. Казваш „лека нощ“, спокойно.'],[24.6,'Сън','Заспиваш.'],[31,'07:00 сутринта','Двойката е там. Но мислиш ясно: ще питаш за поправка.']],
+   hot:['пак ще се караме','двойката'],cool:['добре че казах','смешен е Боби','утре ще питам','спя']},
+ c:{name:'Продължи и звънна на човек',tone:['По-защитен път','protective'],gate:null,
+   pts:[[19.5,74],[20.6,80]],after:[[21.2,54],[21.8,44],[22.6,36],[23.6,30],[25,24],[27,22],[31,38]],
+   ev:[[20.6,'Подминаваш пейките','Минаваш покрай Боби и компанията. Не спираш.'],[21.2,'Звъниш на Ники','Братовчед ти. „Чакай, разкажи от началото.“'],[21.8,'Двайсет минути','Не решава нищо. Но вече не го носиш сам.'],[22.6,'Прибираш се пеша','Ходенето помага.'],[23.6,'Пишеш на мама','„Утре ще поговорим ли? Спокойно.“ Тя: „Да. Лека нощ.“'],[25,'Сън',''],[31,'07:00 сутринта','Имаш план за разговора и за поправката.']],
+   hot:['двойката'],cool:['утре говорим','не съм сам','поправка в петък','спя','добре е']}
+};
+let P=null,pick2=null,pts=[],evIdx=-1,playH=H0;
+const X=h=>(h-H0)/(H1-H0)*320+20, Y=t=>70-t*.62;
+function curveAt(h,arr){if(h<=arr[0][0])return arr[0][1];for(let i=1;i<arr.length;i++){if(h<=arr[i][0]){const [a,b]=[arr[i-1],arr[i]];const k=(h-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*k;}}return arr[arr.length-1][1];}
+const dOf=(arr,upto)=>{let d='',last=null;for(const p of arr){if(p[0]>upto){const v=curveAt(upto,arr);d+=`L${X(upto).toFixed(1)} ${Y(v).toFixed(1)}`;break;}d+=(d?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);last=p;}return d;};
+function drawEve(){
+  const gH=P.gate&&!pick2?P.gate:H1, ghost=pick2||P.gate===null?pts:[...pts];
+  eve.innerHTML=`<svg viewBox="0 0 360 90" id="esvg" aria-hidden="true">
+   ${[20,22,24,26,28,30].map(h=>`<line class="grid" x1="${X(h-0.5)}" x2="${X(h-0.5)}" y1="6" y2="72"/>`).join('')}${[19.5,23.5,27.5,31.5].map(h=>`<text class="ax" x="${X(h)}" y="86" text-anchor="${h===19.5?'start':h===31.5?'end':'middle'}">${fmt(h)}</text>`).join('')}
+   ${P.ev.map(e=>`<circle class="ev" cx="${X(e[0]).toFixed(1)}" cy="74" r="2.5"/>`).join('')}
+   ${P.gate&&!pick2?`<circle class="gate" cx="${X(P.gate).toFixed(1)}" cy="${Y(curveAt(P.gate,pts)).toFixed(1)}" r="6"/>`:''}
+   <path class="cur" d="${dOf(pts,playH)}"/>
+   <line class="ph" x1="${X(playH).toFixed(1)}" x2="${X(playH).toFixed(1)}" y1="4" y2="74"/><circle class="phc" cx="${X(playH).toFixed(1)}" cy="${Y(curveAt(playH,pts)).toFixed(1)}" r="5"/></svg>
+   <input type="range" class="rng" id="rng" min="${H0}" max="${H1}" step="0.05" value="${playH}" aria-label="Превърти вечерта. Сега е ${fmt(playH)}." aria-valuetext="${fmt(playH)}">`;
+  const r=$('#rng');r.oninput=()=>scrub(+r.value);
+  const sv=$('#esvg');const drag=e=>{const b=sv.getBoundingClientRect();const h=H0+((e.clientX-b.left)/b.width*360-20)/320*(H1-H0);scrub(h);};
+  sv.onpointerdown=e=>{sv.setPointerCapture(e.pointerId);drag(e);sv.onpointermove=drag;};sv.onpointerup=()=>{sv.onpointermove=null;};
+}
+function scrub(h){
+  const lim=P.gate&&!pick2?P.gate:H1;h=Math.max(H0,Math.min(lim,h));
+  playH=h;const v=curveAt(h,pts);
+  const pE=P.ev.filter(e=>e[0]<=h+0.001);const e=pE[pE.length-1];
+  HOT=e&&h>=23&&P.hot?[...P.hot,...STRESS].slice(0,10):STRESS;COOL=h>=21?P.cool:[];
+  setState(v,h);
+  const svg=$('#esvg');if(svg){svg.querySelector('.cur').setAttribute('d',dOf(pts,h));const x=X(h).toFixed(1),y=Y(v).toFixed(1);const ph=svg.querySelector('.ph');ph.setAttribute('x1',x);ph.setAttribute('x2',x);const c=svg.querySelector('.phc');c.setAttribute('cx',x);c.setAttribute('cy',y);}
+  const r=$('#rng');if(r){if(Math.abs(+r.value-h)>.01)r.value=h;r.setAttribute('aria-valuetext',fmt(h));}
+  const idx=pE.length-1;
+  if(idx!==evIdx){evIdx=idx;showEv(e);}
+  if(P.gate&&!pick2&&h>=P.gate-0.001)S[P.id+'Gate']();
+  else if(h>=H1-0.05&&idx===P.ev.length-1)S.endOf();
+}
+function showEv(e){if(!e)return;act(e[1],'');
+  scene({step:2,keep:1,focus:false,when:fmt(e[0])+' · '+P.name.toUpperCase(),h:e[1],p:e[2]||'',btns:[],html:`<p class="hint">Плъзгай по графиката или по лентата, за да превърташ вечерта.</p>`});
+  const row=sheet.querySelector('.row');row&&row.remove();}
+
+/* ---------- сцени ---------- */
+const OPTS=[
+ {id:'a',t:'Вземам.',s:'Точно сега имам нужда да не мисля.'},
+ {id:'b',t:'Сядам при тях, но отказвам.',s:'Просто да не съм сам.'},
+ {id:'c',t:'Продължавам и звъня на някого.',s:'На човек, на когото имам доверие.'}
+];
+let taps=0;
+const S={
+ s1:()=>{eve.hidden=true;clearMind();HOT=STRESS.slice(0,4);COOL=[];setState(58,19.67);where('ВКЪЩИ · КУХНЯТА');act('');
+   scene({step:0,when:'19:40',h:'Тежък ден',p:'Двойка на контролното. Вкъщи разбират и започва караница.',html:q('Майка ти','Пак ли? Какво правиш по цял ден?'),next:()=>S.s2()});},
+ s2:()=>{HOT=STRESS;setState(76,19.75);where('ВКЪЩИ');
+   scene({step:0,when:'19:45',h:'Затръшваш вратата',p:'Мислите не спират. Опитай да ги изгониш: докосни ги.',btns:[{t:'Излизам навън',go:()=>S.s3(),cls:'go wide'}],
+     after:()=>{taps=0;mind.querySelectorAll('.th').forEach(el=>{el.dataset.tap=1;el.classList.add('tap');el.removeAttribute('aria-hidden');el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Мисъл: '+el.textContent+'. Опитай да я махнеш.');
+       const kill=()=>{if(!el.classList.contains('on'))return;el.classList.remove('on');taps++;later(()=>{el.classList.add('on');setState(T+3,null);},calm?0:1100);if(taps===3)sheet.querySelector('p').textContent='Връщат се. И стават по-силни. Натискането не помага.';};
+       el.onclick=kill;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();kill();}};});}});},
+ s3:()=>{mind.querySelectorAll('.th').forEach(el=>{delete el.dataset.tap;el.classList.remove('tap');el.onclick=null;el.removeAttribute('role');el.tabIndex=-1;el.setAttribute('aria-hidden','true');});
+   setState(80,20.6);where('ПЕЙКИТЕ ДО БЛОКА');act('Боби и компанията','бира в ръцете');
+   scene({step:0,when:'20:35',h:'Пейките до блока',p:'Позната компания. Имат бира.',html:q('Боби','Изглеждаш ужасно. Вземи, ще ти олекне за пет минути.'),next:()=>S.choose()});},
+ choose:()=>{eve.hidden=true;HOT=STRESS;COOL=[];setState(80,20.6);where('ПЕЙКИТЕ ДО БЛОКА');act('Боби чака','с протегната кутия');
+   scene({step:1,when:'20:36 · ТВОЯТ ХОД',h:'Какво правиш?',btns:null,
+   html:`<div class="opts">${OPTS.map((o,i)=>`<button type="button" class="opt${seen.has(o.id)?' seen':''}" data-o="${o.id}"><b>${i+1}</b><span>${o.t}</span><small>${o.s}</small></button>`).join('')}</div>`,
+   after:()=>sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>S.go(b.dataset.o))});},
+ go:id=>{clearT();seen.add(id);P={...PATHS[id],id};pick2=null;pts=[...P.pts];evIdx=-1;playH=20.6;
+   if(id==='c'){S.breathe();return;}
+   eve.hidden=false;drawEve();scrub(20.6);showEv(P.ev[0]);
+   scene({step:2,keep:1,when:'20:36 · '+P.name.toUpperCase(),h:P.ev[0][1],p:P.ev[0][2],btns:[],html:`<p class="hint">Превърти вечерта: плъзгай по графиката отдолу. Гледай пулса и мислите.</p>`});
+   sheet.querySelector('.row')&&sheet.querySelector('.row').remove();},
+ /* в) преди да звънне: дишане със задържане */
+ breathe:()=>{eve.hidden=true;where('ПО УЛИЦАТА');act('Подминаваш пейките','телефонът в ръка');let n=0;
+   scene({step:2,when:'20:40 · '+P.name.toUpperCase(),h:'Преди да звъннеш',p:'Гласът ти трепери. Задръж бутона и издишай бавно, докато се напълни.',
+   html:`<button type="button" class="hold" id="hold"><i id="holdf"></i><span id="holdt">Задръж и издишай</span></button><div class="breath" aria-hidden="true"><i></i><i></i><i></i></div><p class="hint" id="bh">0 от 3</p>`,btns:[{t:'Звъни сега',go:()=>S.cGo(),cls:'wide'}],
+   after:()=>{const b=$('#hold'),f=$('#holdf');let st=0,raf=0;const D=calm?900:3200;
+     const tick=()=>{const k=Math.min(1,(performance.now()-st)/D);f.style.transform=`scaleX(${k})`;if(k>=1){done();return;}raf=requestAnimationFrame(tick);};
+     const start=e=>{if(st||n>=3)return;e&&e.preventDefault();st=performance.now();$('#holdt').textContent='Издишай бавно...';raf=requestAnimationFrame(tick);};
+     const stop=()=>{if(!st)return;cancelAnimationFrame(raf);st=0;f.style.transform='scaleX(0)';$('#holdt').textContent=n>=3?'Готово':'Задръж и издишай';};
+     const done=()=>{cancelAnimationFrame(raf);st=0;n++;f.style.transform='scaleX(0)';sheet.querySelectorAll('.breath i').forEach((x,i)=>x.classList.toggle('on',i<n));$('#bh').textContent=n+' от 3';setState(T-8,20.62+n*.03);$('#holdt').textContent=n>=3?'Готово':'Още веднъж';
+       if(n>=3){const g=sheet.querySelector('.row .btn');g.textContent='Звъни на Ники';g.classList.add('go');g.focus();}};
+     b.addEventListener('pointerdown',start);b.addEventListener('pointerup',stop);b.addEventListener('pointerleave',stop);b.addEventListener('pointercancel',stop);
+     b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e);});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop();});
+     b.addEventListener('contextmenu',e=>e.preventDefault());}});},
+ cGo:()=>{const t0=T;pts=[[19.5,74],[20.6,80],[20.75,t0],...P.after.map(([h,v])=>[h,Math.min(v,v-(80-t0)*.25)])];playH=20.75;evIdx=-1;
+   P.ev=[[20.75,'Подминаваш пейките','Не спираш. Пулсът ти е '+$('#bpm').textContent+'.'],...PATHS.c.ev.slice(1)];
+   eve.hidden=false;drawEve();scrub(20.75);},
+ aGate:()=>{scene({step:2,keep:1,when:'21:36 · ВЗЕ БИРАТА',h:'„Още една?“',html:q('Боби','Е, видя ли? Дръж още една.'),
+   btns:[{t:'Давай',go:()=>S.g2('yes')},{t:'Не, стига ми',go:()=>S.g2('no')}]});},
+ bGate:()=>{scene({step:2,keep:1,when:'21:24 · СЕДНА ПРИ ТЯХ',h:'„Какво стана бе?“',html:q('Ема','Сериозно, изглеждаш ужасно. Какво стана?'),
+   btns:[{t:'Разказвам им',go:()=>S.g2('yes')},{t:'„Нищо, остави“',go:()=>S.g2('no')}]});},
+ g2:k=>{pick2=k;pts=[...P.pts,...P[k]];
+   const extra=P.id==='a'?(k==='yes'?'Взе втора.':'Спря след първата.'):(k==='yes'?'Разказа какво стана.':'Не разказа нищо.');
+   P.ev=P.ev.map(e=>e[0]===P.gate?[e[0],e[1],extra]:e);
+   if(P.id==='b'&&k==='no')P.ev=P.ev.map(e=>e[0]===22.2?[22.2,'Мълчиш','Седиш с тях. Малко по-леко е, но мислите си стоят.']:e);
+   if(P.id==='a'&&k==='no')P.ev=P.ev.map(e=>e[0]===22.3?[22.3,'Тихо е','За малко. После шумът се връща.']:e);
+   drawEve();scrub(P.gate+0.05);},
+ endOf:()=>{if(S._ended===P.id+pick2)return;S._ended=P.id+pick2;
+   curves[P.id]=pts.slice();path.push(P.name+(pick2?(P.id==='a'?(pick2==='yes'?', и втора':', само една'):(pick2==='yes'?', и разказа':', но мълча')):''));
+   const end=Math.round(curveAt(H1,pts));
+   scene({step:2,keep:1,pill:P.id==='a'?P.tone:(P.id==='b'&&pick2==='no'?['Смесен резултат','mixed']:P.tone),when:'07:00 · СУТРИНТА',h:P.ev[P.ev.length-1][1],p:P.ev[P.ev.length-1][2]+` Напрежение сутринта (условно): ${end} от 100.`,
+     btns:[{t:'Облекчение или справяне?',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>{S._ended=null;S.choose();}}]});},
+
+ /* обяснение: сравнение на кривите + точки с факти */
+ ex:()=>{eve.hidden=true;clearMind();act('');where('');
+   const FACTS=[
+    ['1','Краткото отпускане',21.4,'Алкохолът е психоактивно и токсично вещество, което може да предизвика зависимост<sup>[2]</sup>. За малко притъпява, но не променя причината за стреса.'],
+    ['2','Връщането',23.6,'Алкохолът е свързан с тревожност и депресия. Няма консумация на алкохол, която да е без риск<sup>[2]</sup>.'],
+    ['3','Нощта',25.2,'Сънят помага на тялото да се възстанови от стреса. СЗО съветва да не пием алкохол преди лягане<sup>[1]</sup>.'],
+    ['4','Навикът',28.5,'Рисковото поведение е неполезен начин да се справяш с трудни емоции. Младите са особено уязвими към модели на употреба, които остават за години<sup>[3]</sup>.'],
+    ['5','Справянето',22.4,'Движението намалява стреса. Връзката с други хора повдига настроението<sup>[1]</sup>. Хроничният стрес може да увеличи употребата на алкохол<sup>[1]</sup>.']];
+   const ALL={a:[...PATHS.a.pts,...PATHS.a.yes],b:[...PATHS.b.pts,...PATHS.b.yes],c:[[19.5,74],[20.6,80],...PATHS.c.after]};
+   const cur=k=>curves[k]||ALL[k];
+   const col={a:'var(--hot)',b:'#E08A1E',c:'var(--cool)'};
+   mind.innerHTML=`<div class="cmp"><h3>Облекчение или справяне?</h3><div style="position:relative;min-height:0"><svg viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true">${['a','b','c'].map(k=>`<path d="${dOf(cur(k),H1)}" fill="none" stroke="${col[k]}" stroke-width="${curves[k]?3:2}" ${curves[k]?'':'stroke-dasharray="4 4" opacity=".55"'} vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+     ${FACTS.map(([n,t,h])=>{const k=n==='5'?'c':'a';const v=curveAt(h,cur(k));return `<button type="button" class="hs" data-f="${n}" style="left:${(X(h)/360*100).toFixed(1)}%;top:${(Y(v)/90*100).toFixed(1)}%" aria-label="${t}">${n}</button>`;}).join('')}</div>
+     <div class="lg"><span><i style="background:var(--hot)"></i>Бирата</span><span><i style="background:#E08A1E"></i>Компания без бира</span><span><i style="background:var(--cool)"></i>Разговор</span><span>Условни криви</span></div></div><span class="where" id="where"></span>`;
+   const show=n=>{const f=FACTS.find(x=>x[0]===n);mind.querySelectorAll('.hs').forEach(b=>{if(b.dataset.f===n)b.classList.add('done');});const box=$('#fbox');box.innerHTML=`<div class="fact"><b>${f[1]}</b><span>${f[3]}</span></div>`;};
+   HOT=[];COOL=[];setState(40,null);
+   scene({step:3,when:'ЗДРАВНО ОБЯСНЕНИЕ',h:'Докосни точките по кривите',p:'Отпускането от алкохола е кратко. Справянето е по-бавно, но остава.',
+     html:`<div id="fbox"><p class="hint">Пунктирът е път, който още не си минал.</p></div>`+srcList(['who-stress-2026','who-alcohol-2024','who-adolescent-mh-2025','who-dwm-2020']),
+     btns:[{t:'По-доброто решение',go:()=>S.bt(),cls:'go wide'}],after:()=>{mind.querySelectorAll('.hs').forEach(b=>b.onclick=()=>show(b.dataset.f));}});},
+ bt:()=>{mind.innerHTML='<div class="act" id="act"></div><span class="where" id="where"></span>';HOT=['двойката'];COOL=['20 минути','разходка','един човек','утре'];setState(30,null);
+   scene({step:4,when:'ПО-ДОБРОТО РЕШЕНИЕ',h:'Когато ти е най-зле, отложи решението',
+   html:`<ol class="st"><li><b>Дай си 20 минути.</b> Острата емоция спада по-бързо, отколкото изглежда.</li><li><b>Движи се.</b> Ходене, тичане, каквото и да е.</li><li><b>Кажи на един човек.</b> Не е нужно той да го решава.</li></ol>`+
+     `<p class="hint">СЗО има кратко ръководство с упражнения за стрес, по няколко минути на ден<sup>[4]</sup>. Ако тежестта не минава седмици, говори с училищния психолог.</p>`,
+   btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
+ end:()=>{const left=OPTS.filter(o=>!seen.has(o.id));
+   scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
+   html:`<ol class="path"><li><span>Тежък ден, караница, излизаш</span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Сравни облекчението със справянето</span></li></ol>`+(left.length?'<p class="hint">Пробвай другите пътища. Всеки води до различна вечер.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   btns:[...left.map(o=>({t:'Пробвай: '+o.t,go:()=>{S.choose();S.go(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;for(const k in curves)delete curves[k];S._ended=null;S.s1();},cls:left.length?'':'go wide'}]});}
+};
+setCalm(calm);S.s1();
+})();
+</script>
+</body></html>

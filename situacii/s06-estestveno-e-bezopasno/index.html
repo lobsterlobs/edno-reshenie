@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Естествено е, значи е безопасно | ЕДНО РЕШЕНИЕ</title>
+<style>@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Оформление: дигитално работно място „Дело № 06“. Горе етапите, в средата бюрото със скрийншота, отдолу таблата с уликите.
+   След избора бюрото показва последствието. Обяснението е механизмът „Двете страни“: плъзгач, който разкрива какво знаем под рекламното твърдение. */
+:root{
+  --desk:#23252D; --desk-2:#2C2F38; --paper:#FFFFFF; --ink:#16171E; --muted:#5D6070; --line:#E0E1E8;
+  --marker:#E8392B; --note:#FFE27A; --tray:#F4F1E8; --tray-line:#DDD7C6;
+  --ad1:#ECE9EC; --ad2:#E2DEDC; --ad-ink:#4A3C44; --fact:#14151B; --fact-ink:#E8E9EF; --fact-hi:#FF8A6B;
+  --me:#3D4BA8; --risk:#B8340F; --risk-soft:#FFE3DA; --calm:#1F7A5A; --calm-soft:#DCF1E7; --amber:#8A5A00; --amber-soft:#FBEFD2;
+  --f-serif:'ER Serif','Source Serif 4',Georgia,serif; --f-sans:'ER Sans','Source Sans 3',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;background:#E4E5EB;color:var(--ink)}
+body{font:17px/1.45 var(--f-sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--me);outline-offset:3px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}
+.app{max-width:1000px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:center;padding-block:24px}
+.info{display:grid;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px}
+.brand i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.brand i::after{content:"";width:7px;height:7px;border-radius:50%;background:#F2542D}
+.kicker{font-size:13px;color:var(--muted);font-weight:600}
+h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
+.draft{justify-self:start;font-size:12px;color:var(--muted);border:1px dashed #C4C9D6;border-radius:6px;padding:2px 8px}
+.info p{margin:0;color:var(--muted);max-width:42ch}
+
+.phone{position:relative;height:min(860px,calc(100dvh - 48px));min-height:600px;border-radius:26px;overflow:hidden;background:var(--desk);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 20px 50px -28px rgba(20,23,38,.6)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#121318;color:#fff}
+.band{font-size:11px;font-weight:800;letter-spacing:.1em;background:var(--marker);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.dots{display:flex;gap:4px;flex:1}
+.dots i{height:3px;flex:1;border-radius:9px;background:#343746}
+.dots i.done{background:#fff}.dots i.now{background:var(--marker)}
+.tg{border:1.5px solid #3D4050;background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tg[aria-pressed="true"]{background:#fff;color:var(--ink)}
+
+/* бюрото */
+.desk{position:relative;min-height:0;overflow:auto;overscroll-behavior:contain;background:
+  radial-gradient(circle at 15% 10%,rgba(255,255,255,.05),transparent 45%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/22px 22px,
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/22px 22px,var(--desk)}
+.case{position:relative;min-height:100%;padding:44px 22px 34px}
+.deskhead{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;color:#C9CBD6;font-size:12px;font-weight:800;letter-spacing:.08em}
+.deskhead em{font-style:normal;background:#3A3D48;color:#fff;padding:3px 8px;border-radius:6px}
+.deskhead em.hot{background:var(--marker)}
+.ink{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3}
+.ink path{fill:none;stroke:var(--marker);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ink .draw{animation:draw .55s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tagn{position:absolute;z-index:4;pointer-events:none;background:#1B1C22;color:var(--note);font:italic 600 14px/1.15 var(--f-serif);padding:3px 8px;border-radius:6px;white-space:nowrap;transform:rotate(-2deg);box-shadow:0 4px 10px -4px rgba(0,0,0,.6);animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.7) rotate(-2deg);opacity:0}}
+
+/* скрийншотът */
+.shot{position:relative;background:var(--paper);border-radius:14px;padding:12px;transform:rotate(-1.2deg);box-shadow:0 18px 30px -16px rgba(0,0,0,.7);transition:transform .6s,opacity .6s;max-width:400px;margin:0 auto}
+.shot .tape{position:absolute;top:-10px;left:40%;width:24%;height:20px;background:rgba(255,236,170,.75);transform:rotate(3deg)}
+.fic{position:absolute;bottom:-22px;right:4px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#C9CBD6}
+.sbar{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:#8A8D9A;margin-bottom:8px}
+.sbar b{color:#6A3CF0;font-size:13px}
+.ck{border:0;background:none;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;text-align:inherit;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.ck:hover{background:rgba(232,57,43,.06)}
+.ck.found:hover{background:none}
+.shead{display:flex;align-items:center;gap:9px;width:100%}
+.shead i{width:32px;height:32px;border-radius:50%;background:#6E7F5E;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:12px;flex:none}
+.shead span{display:grid;line-height:1.15}.shead b{font-size:14px}.shead small{font-size:11px;color:#777}
+.drawer{display:none;margin:8px 0 2px;background:#F4F4F7;border-radius:10px;padding:8px 10px;font-size:13px}
+.drawer.open{display:grid;gap:3px;animation:pop .25s ease-out}
+.drawer div{display:flex;justify-content:space-between;gap:10px}
+.drawer span{color:#777}.drawer b{text-align:right}
+.drawer b.no{color:var(--marker)}
+.img{position:relative;margin:10px 0;aspect-ratio:4/3;border-radius:10px;background:#DCDCDF;filter:grayscale(1);display:grid;place-items:center;overflow:hidden}
+.img svg{width:34%}
+.bd{position:absolute;font-weight:700;font-size:12px;padding:4px 9px;border-radius:6px;background:#F2F2F4;color:#444;border:1px solid #C9C9CF}
+.bd.nat{left:5%;top:7%}.bd.law{right:5%;top:7%}.bd.lab{left:5%;bottom:7%}.bd.sale{right:5%;bottom:7%}
+.wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font:900 15px/1 var(--f-sans);letter-spacing:.14em;color:rgba(30,30,40,.28);border:2px solid rgba(30,30,40,.22);padding:4px 10px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.cap{font-size:14px;line-height:1.35}
+.meta{display:flex;gap:12px;align-items:center;font-size:12.5px;color:#777;font-weight:700;margin-top:6px}
+.meta .ck{color:#3D4BA8;text-decoration:underline;text-underline-offset:3px}
+.cms{margin-top:8px;font-size:12.5px;color:#333;display:grid;gap:2px;width:100%}
+.cms em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--marker);background:var(--risk-soft);padding:0 5px;border-radius:4px;margin-left:4px;display:none}
+.cms.open em{display:inline}
+.stamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-12deg);border:4px solid var(--marker);color:var(--marker);font:900 26px/1 var(--f-sans);letter-spacing:.08em;padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.85);z-index:5;animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:translate(-50%,-50%) rotate(-12deg) scale(1.8);opacity:0}}
+
+/* последствия на бюрото */
+.pile{position:relative;height:440px;max-width:400px;margin:0 auto}
+.mini{position:absolute;width:62%;background:#fff;border-radius:10px;padding:8px;font-size:11.5px;box-shadow:0 12px 22px -12px rgba(0,0,0,.7);transition:transform .7s cubic-bezier(.3,.9,.3,1),opacity .5s}
+.mini .h{display:flex;gap:6px;align-items:center;font-weight:800}.mini .h i{width:18px;height:18px;border-radius:50%;background:#6E7F5E;display:block}
+.mini .h small{margin-left:auto;font-size:9.5px;color:#6A3CF0;background:#EEE6FE;padding:1px 5px;border-radius:5px}
+.mini .im{aspect-ratio:4/3;border-radius:6px;background:#DCDCDF;filter:grayscale(1);margin:6px 0;display:grid;place-items:center}
+.mini .im svg{width:30%}
+.mini .l{display:inline-block;margin-top:4px;font-weight:800;font-size:10.5px;padding:1px 6px;border-radius:5px;background:#F0F0F3;color:#777;transition:background .4s,color .4s}
+.same .mini .l{background:var(--risk-soft);color:var(--risk)}
+.poke{position:sticky;bottom:8px;margin:10px auto 0;max-width:300px;z-index:7;background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 10px 22px -10px rgba(0,0,0,.6);animation:drop .35s ease-out}.poke b{display:block;font-size:11px;color:var(--muted)}
+.new{background:#16171E;color:#fff;border-radius:10px;padding:8px 11px;display:grid;gap:2px;font-size:14.5px;animation:pop .3s ease-out}.new b{font-size:11px;letter-spacing:.08em;color:var(--note)}.new sup{font-size:10px;color:#9A9DAD}
+.notif{position:absolute;left:4%;right:4%;top:6px;z-index:6;background:#3A1309;color:#fff;border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 12px 24px -10px rgba(0,0,0,.6);animation:drop .45s cubic-bezier(.2,.8,.3,1)}
+.notif b{display:block;font-size:11px;letter-spacing:.08em;color:#F3B3A3}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.chat{max-width:400px;margin:0 auto;display:grid;gap:8px}
+.msg{justify-self:start;max-width:88%;background:#fff;border-radius:14px;padding:8px 12px;font-size:14.5px;animation:pop .3s ease-out}
+.msg small{display:block;font-weight:800;font-size:11px;color:var(--muted)}
+.msg.me{justify-self:end;background:var(--me);color:#fff}.msg.me small{color:#C9CEF0}
+.msg ul{margin:4px 0 0;padding-left:18px}
+.net svg{width:100%;max-width:420px;display:block;margin:0 auto}
+.nd{transition:fill .35s}
+.rp{font:700 12px var(--f-sans)}
+.netc{color:#fff;font-weight:700;font-size:13px;text-align:center}
+.netc b{font-size:20px;font-variant-numeric:tabular-nums}
+
+/* „Двете страни“ */
+.twin{position:relative;width:100%;max-width:400px;margin:0 auto;height:100%;min-height:330px;border-radius:16px;overflow:hidden;box-shadow:0 18px 30px -16px rgba(0,0,0,.7);touch-action:pan-y;user-select:none;cursor:ew-resize}
+.side{position:absolute;inset:0;padding:22px 20px;display:grid;align-content:center;gap:10px}
+.ad{background:linear-gradient(160deg,var(--ad1),var(--ad2));color:var(--ad-ink)}
+.ad .k,.fx .k{font-size:11px;font-weight:800;letter-spacing:.1em}
+.ad .claim{font:800 30px/1.1 var(--f-sans);letter-spacing:-.01em}
+.ad .sub{font-size:13px;color:#7A4A5C}
+.ad .fic2{position:absolute;bottom:12px;left:20px;font-size:11px;font-weight:700;color:#A06A80}
+.fx{background:var(--fact);color:var(--fact-ink);clip-path:inset(0 100% 0 0)}
+.fx .k{color:var(--fact-hi)}
+.fx h3{margin:0;font:700 21px/1.2 var(--f-serif);color:#fff;text-wrap:balance}
+.fx p{margin:0;font-size:15px;line-height:1.45}
+.fx sup{font-size:10px;font-weight:800;color:#9A9DAD}
+.hdl{position:absolute;top:0;bottom:0;width:0;z-index:3;left:0}
+.hdl::before{content:"";position:absolute;top:0;bottom:0;left:-2px;width:4px;background:var(--marker)}
+.hdl span{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--marker);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.rng{width:100%;accent-color:var(--marker);height:32px;cursor:pointer}
+.pager{display:flex;gap:6px;align-items:center}
+.pager i{width:28px;height:6px;border-radius:9px;background:var(--tray-line)}.pager i.on{background:var(--marker)}.pager i.seen{background:#9A9DAD}
+
+/* таблата отдолу */
+.sheet{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:9px;max-height:min(52vh,460px);overflow:auto;background:var(--tray);border-top:1px solid var(--tray-line);box-shadow:0 -12px 24px -18px rgba(0,0,0,.5)}
+.when{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.sheet h2{font:700 20px/1.2 var(--f-serif);margin:0;text-wrap:balance}
+.sheet p{margin:0;font-size:15.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.go{background:var(--ink);color:#fff}
+.btn.wide{flex:1}
+.btn.ghost{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:800;border:2px dashed #BDB6A2;border-radius:99px;padding:2px 10px;color:#8F8873}
+.chip.on{border:2px solid var(--marker);background:var(--marker);color:#fff;animation:pop .3s ease-out}
+.cnt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cnt b{font:700 20px/1.2 var(--f-serif)}
+.cnt span{font-size:13px;font-weight:800;color:var(--marker);white-space:nowrap}
+.fnd{border-left:4px solid var(--marker);background:#fff;border-radius:0 10px 10px 0;padding:7px 10px;display:grid;gap:2px}
+.fnd b{font-size:12px;letter-spacing:.06em;color:var(--marker);text-transform:uppercase}
+.fnd p{font-size:14.5px}
+.hint{font-size:13.5px;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;align-items:center;text-align:left;border:2px solid var(--tray-line);background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt b{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.opt span{font-weight:700}.opt small{color:var(--muted);font-size:13px}
+.opt.seen{opacity:.55}
+.pill{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.risk{background:var(--risk-soft);color:var(--risk)}.pill.protective{background:var(--calm-soft);color:var(--calm)}.pill.mixed{background:var(--amber-soft);color:var(--amber)}
+.srcd summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.srcd summary::-webkit-details-marker{display:none}
+.srcd summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1.5px solid currentColor;font-weight:800;opacity:.7}
+.srcd[open] summary::before{content:"-"}
+.srcs{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px}
+.srcs li{display:grid;gap:1px}.srcs a{font-weight:700;color:inherit;text-underline-offset:3px}.srcs span{opacity:.7;font-size:12px}
+ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding-bottom:9px;position:relative;font-size:15px}
+.path li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--marker);margin:5px 0 0 5px}
+.path li::after{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--tray-line)}
+.path li:last-child::after{display:none}
+.path small{display:block;color:var(--muted);font-size:13px}
+.emerg{border:2px solid var(--risk);border-radius:12px;padding:8px 12px;font-size:14.5px;background:#fff}
+.emerg b{color:var(--risk)}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:860px){
+  body{padding-left:0;padding-right:0}
+  .app{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+  .info{display:none}
+  .phone{height:100dvh;min-height:0;border-radius:0;box-shadow:none}
+  .top{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .sheet{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .case{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+}
+.demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Приятелка ти праща скрийншот на реклама за „билкова смес“: „100% натурално, законно, без последствия“. Пита дали би пробвал. Преди да отговориш...">
+<link rel="canonical" href="https://ednoreshenie.bg/situacii/s06-estestveno-e-bezopasno/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ЕДНО РЕШЕНИЕ">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="„Естествено е, значи е безопасно“">
+<meta property="og:description" content="Приятелка ти праща скрийншот на реклама за „билкова смес“: „100% натурално, законно, без последствия“. Пита дали би пробвал. Преди да отговориш...">
+<meta property="og:url" content="https://ednoreshenie.bg/situacii/s06-estestveno-e-bezopasno/">
+<meta property="og:image" content="https://ednoreshenie.bg/og/situacii-s06-estestveno-e-bezopasno.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="„Естествено е, значи е безопасно“ - ЕДНО РЕШЕНИЕ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ednoreshenie.bg/og/situacii-s06-estestveno-e-bezopasno.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Начало","item":"https://ednoreshenie.bg/"},{"@type":"ListItem","position":2,"name":"Ситуации","item":"https://ednoreshenie.bg/situacii/"},{"@type":"ListItem","position":3,"name":"„Естествено е, значи е безопасно“","item":"https://ednoreshenie.bg/situacii/s06-estestveno-e-bezopasno/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://ednoreshenie.bg/situacii/s06-estestveno-e-bezopasno/#resource","name":"„Естествено е, значи е безопасно“","description":"Приятелка ти праща скрийншот на реклама за „билкова смес“: „100% натурално, законно, без последствия“. Пита дали би пробвал. Преди да отговориш, разследваш поста.","url":"https://ednoreshenie.bg/situacii/s06-estestveno-e-bezopasno/","inLanguage":"bg","learningResourceType":"интерактивна ситуация","interactivityType":"active","isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","audienceType":"Млади хора на 15-19 години","suggestedMinAge":15,"suggestedMaxAge":19},"about":[{"@type":"Thing","name":"Наркотични и други вещества"}],"educationalUse":"превенция","publisher":{"@type":"Organization","@id":"https://ednoreshenie.bg/#organization","name":"Фондация „Център за обществена превенция и развитие“"},"image":"https://ednoreshenie.bg/assets/v-91d0cc2ad8/img/scenarios/s06-preview.webp"}</script>
+<style>.skip-link{position:absolute;left:8px;top:-100px;z-index:100;background:#12172B;color:#fff;padding:12px 16px;border-radius:8px;font:700 16px/1.2 system-ui,sans-serif}.skip-link:focus{top:8px}.demo-bar a{position:relative}.demo-bar a::after{content:"";position:absolute;inset:-12px -8px}</style>
+</head>
+<body><a class="skip-link" href="#main">Към съдържанието</a><div class="demo-bar"><a href="../">‹ Всички ситуации</a><a href="../../">Начало</a></div><main class="app" id="main">
+  <section class="info" aria-label="За ситуацията">
+    <div class="brand"><i></i>ЕДНО РЕШЕНИЕ</div>
+    <div><div class="kicker">Ситуация 6 · Наркотични и други вещества</div><h1>„Естествено е, значи е безопасно“</h1></div>
+    <p>Приятелка ти праща скрийншот на реклама за „билкова смес“. Преди да отговориш, го разследваш: ограждаш съмнителното, отваряш скритото, събираш улики. После решаваш.</p>
+    <p>Рекламата е художествен пример. Работи с докосване, мишка и клавиатура.</p>
+  </section>
+
+  <section class="phone" aria-label="Интерактивна ситуация">
+    <div class="top">
+      <span class="band">ДЕЛО № 06</span>
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button type="button" class="tg" id="tCalm" aria-pressed="false">Без движение</button>
+    </div>
+    <div class="desk" id="desk"></div>
+    <div class="sheet" id="sheet" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const SOURCES={"who-ecig-2024":{"institution":"Световна здравна организация","title":"Tobacco: E-cigarettes (въпроси и отговори)","year":"2024","url":"https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"},"espad-2024":{"institution":"ESPAD","title":"ESPAD Report 2024 (данни за България)","year":"2024","url":"https://www.espad.org/sites/default/files/espad-report-2024.pdf"},"who-tobacco-2026":{"institution":"Световна здравна организация","title":"Tobacco and nicotine (информационен лист)","year":"2026","url":"https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco"},"who-alcohol-2024":{"institution":"Световна здравна организация","title":"Alcohol (информационен лист)","year":"2024","url":"https://www.who.int/news-room/fact-sheets/detail/alcohol"},"who-europe-alcohol-2024":{"institution":"СЗО, Регионален офис за Европа","title":"Alcohol use (информационен лист)","year":"2024","url":"https://www.who.int/europe/news-room/fact-sheets/item/alcohol-use"},"who-n2o-2023":{"institution":"СЗО, Експертен комитет по лекарствена зависимост","title":"Pre-review report: Nitrous oxide (46th ECDD)","year":"2023","url":"https://cdn.who.int/media/docs/default-source/46th-ecdd/nitrous-oxide_46th-ecdd_critical-review_public-version.pdf"},"euda-n2o":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"Recreational nitrous oxide use in Europe: situation, risks, responses","year":"","url":"https://www.euda.europa.eu/publications/topic-overviews/recreational-nitrous-oxide-use-europe-situation-risks-responses_en"},"ncpha-n2o-2025":{"institution":"Национален център по обществено здраве и анализи","title":"Райският газ - забавление с фатални последици","year":"2025","url":"https://ncpha.government.bg/post/2025-07-01-raiskiat-gaz-zabavlenie-s-fatalni-posledici-759.html"},"brc-first-aid":{"institution":"Български Червен кръст","title":"Първа помощ на пострадал","year":"","url":"https://www.redcross.bg/activities/activities4/first_help"},"erc-2025-first-aid":{"institution":"Европейски съвет по ресусцитация","title":"European Resuscitation Council Guidelines 2025: First Aid","year":"2025","url":"https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"},"euda-mdma-2025":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"MDMA - the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/mdma_en"},"euda-recreational-2022":{"institution":"Агенция на ЕС по наркотиците (тогава EMCDDA)","title":"Recreational settings and drugs: health and social responses","year":"2022","url":"https://www.euda.europa.eu/best-practice/briefings/nightlife-festival-and-other-recreational-settings"},"euda-sc-profile":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Synthetic cannabinoids and 'Spice' drug profile","year":"","url":"https://euda.europa.eu/publications/drug-profiles/synthetic-cannabinoids_en"},"euda-sc-spotlight":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Spotlight on… Synthetic cannabinoids","year":"2023","url":"https://www.euda.europa.eu/spotlights/synthetic-cannabinoids_en"},"euda-edr-2025-nps":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Нови психоактивни вещества: настоящата ситуация в Европа (Европейски доклад за наркотиците 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/new-psychoactive-substances_bg"},"who-ecdd-mdmb4en":{"institution":"Световна здравна организация, Експертен комитет по лекарствена зависимост","title":"Critical Review Report: MDMB-4en-PINACA","year":"2020","url":"https://cdn.who.int/media/docs/default-source/controlled-substances/43rd-ecdd/mdmb-4en-pinaca-review-2020_b19597c3-ac7e-44bc-b4db-a40150a428c8.pdf"},"ncpha-nps-2025":{"institution":"НЦОЗА","title":"Александър Панайотов: Всяка седмица в Европа излиза по едно ново психоактивно вещество","year":"2025","url":"https://ncpha.government.bg/post/2025-02-11-aleksandur-panaiotov-vsiaka-sedmica-v-evropa-izliza-po-edno-novo-psihoaktivno-veshtestvo-725.html"},"who-stress-2026":{"institution":"Световна здравна организация","title":"Stress (въпроси и отговори)","year":"2026","url":"https://www.who.int/news-room/questions-and-answers/item/stress"},"who-adolescent-mh-2025":{"institution":"Световна здравна организация","title":"Mental health of adolescents (информационен лист)","year":"2025","url":"https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"},"who-dwm-2020":{"institution":"Световна здравна организация","title":"Doing What Matters in Times of Stress: An Illustrated Guide","year":"2020","url":"https://www.who.int/publications/i/item/9789240003927"},"euda-edr-2025-deaths":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Drug-induced deaths: the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/drug-induced-deaths_en"},"cdc-alcohol-drugs-2025":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"Drinking Alcohol While Using Other Drugs Can Be Deadly","year":"2025","url":"https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html"},"nida-signs-2022":{"institution":"Национален институт за злоупотреба с наркотици на САЩ (NIDA)","title":"What Are the Signs of Having a Problem With Drugs?","year":"2022","url":"https://nida.nih.gov/drug-topics/parents-educators/conversation-starters/what-are-signs-having-problem-drugs"},"hc-help-friend-2024":{"institution":"Министерство на здравеопазването на Канада (Health Canada)","title":"How to talk to a family member or friend about their drug or alcohol use","year":"2024","url":"https://www.canada.ca/en/health-canada/services/substance-use/talking-about-drugs/help-friend.html"},"cdc-connectedness-2024":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"School Connectedness Helps Students Thrive","year":"2024","url":"https://www.cdc.gov/youth-behavior/school-connectedness/index.html"},"sacp-116111":{"institution":"Държавна агенция за закрила на детето","title":"Национална телефонна линия за деца 116 111","year":"","url":"https://sacp.government.bg/"}};
+const srcList=ids=>`<details class="srcd"><summary>Източници</summary><ol class="srcs">${ids.map(id=>SOURCES[id]).filter(Boolean).map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a><span>${x.institution}${x.year?', '+x.year:''}</span></li>`).join('')}</ol></details>`;
+
+(()=>{
+const $=s=>document.querySelector(s);
+const desk=$('#desk'), sheet=$('#sheet');
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setCalm(v){calm=v;document.documentElement.classList.toggle('calm',v);$('#tCalm').setAttribute('aria-pressed',String(v));}
+setCalm(calm);$('#tCalm').onclick=()=>setCalm(!calm);
+let timers=[];const later=(fn,ms)=>timers.push(setTimeout(fn,calm?Math.min(ms,60):ms));const clearT=()=>{timers.forEach(clearTimeout);timers=[];};
+function dots(i){$('#dots').querySelectorAll('i').forEach((x,k)=>x.className=k<i?'done':k===i?'now':'');}
+const seen=new Set(), path=[];
+
+/* ---------- уликите ---------- */
+const CLUES={
+ acc:{chip:'Скрит продавач',tag:'кой е това?',t:'Скрит продавач',d:'Профил на 21 дни, без фирма. Всички постове водят към един магазин.',n:'Такива вещества се купуват най-често онлайн, от сайтове извън България.',r:5,open:'prof'},
+ nat:{chip:'„Натурално“',tag:'и какво от това?',t:'Ореол на природата',d:'„Натурално“ звучи безопасно, но не казва какво има вътре.',n:'Синтетичните канабиноиди обикновено се продават именно като „билкови смеси“.',r:2},
+ law:{chip:'„Законно“',tag:'проверка ли е това?',t:'„Законно“ не е „безопасно“',d:'Законът не проверява дали нещо е безвредно.',n:'Забранят ли едно вещество, на пазара излиза друго с близък състав.',r:1},
+ lab:{chip:'Фалшив авторитет',tag:'коя лаборатория?',t:'Фалшив авторитет',d:'„Тествано“, но без лаборатория, дата и резултат.',n:'Такива продукти рядко посочват състава си. Повечето хора не знаят какво вдишват.',r:2},
+ sale:{chip:'Спешност',tag:'бързат ме',t:'Изкуствена спешност',d:'Бързат те, за да не провериш.',n:'Описани са тежки, дори смъртни отравяния със синтетични канабиноиди.',r:2},
+ info:{chip:'Липсващ състав',tag:'празно!',t:'Липсваща информация',d:'Няма състав, производител и количество.',n:'Растенията, изписани на такива опаковки, често изобщо ги няма вътре.',r:1,open:'pinfo'},
+ cmt:{chip:'Подредени коментари',tag:'едни и същи думи',t:'Подредени коментари',d:'Профили на по няколко дни, едни и същи думи.',n:'Какво не пишат: съобщени са възбуда, халюцинации, гърчове и ускорен пулс.',r:4,open:'cms'}
+};
+const KEYS=Object.keys(CLUES);
+const FOUND=[];
+const LEAF='<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M20 14 h80 l6 128 q-46 10 -92 0z" fill="#A98F6E"/><path d="M20 14 h80 v10 h-80z" fill="#8C7354"/><path d="M60 110 C60 84 70 68 86 58 C83 80 75 96 60 110z M60 110 C60 88 50 74 34 66 C37 86 47 100 60 110z" fill="#4A5E42" opacity=".8"/></svg>';
+const ck=(k,html,cls='',lab)=>`<button type="button" class="ck ${cls}" data-k="${k}" aria-label="Огради: ${lab}">${html}</button>`;
+function shotHTML(){return `<div class="shot" id="shot"><span class="tape" aria-hidden="true"></span><span class="fic">ХУДОЖЕСТВЕН ПРИМЕР</span>
+  <div class="sbar"><b>скрол</b><span>Препоръчано за теб</span></div>
+  ${ck('acc','<span class="shead"><i>ТГ</i><span><b>tiha.gora.lab</b><small>Препоръчано · 2 ч.</small></span></span>','','профила, който е публикувал')}
+  <div class="drawer" id="prof"><div><span>Профил създаден</span><b class="no">преди 21 дни</b></div><div><span>Публикации</span><b>3, всички с линк към магазин</b></div><div><span>Фирма, производител</span><b class="no">не са посочени</b></div></div>
+  <div class="img" role="img" aria-label="Снимка на кафяво пакетче с лист върху него.">${LEAF}
+    ${ck('nat','100% НАТУРАЛНО','bd nat','надписа „100% натурално“')}${ck('law','Законно','bd law','надписа „Законно“')}${ck('lab','✓ Лаб. тествано','bd lab','надписа „Лаб. тествано“')}${ck('sale','Само до 00:00','bd sale','надписа „Само до 00:00“')}<span class="wm" aria-hidden="true">ХУДОЖЕСТВЕН ПРИМЕР</span></div>
+  <div class="cap"><b>tiha.gora.lab</b> Само растения, нула химия. Без последствия. Линк в профила.</div>
+  <div class="meta"><span>♥ 12 хил.</span>${ck('info','ℹ За продукта','','връзката „За продукта“')}</div>
+  <div class="drawer" id="pinfo"><div><span>Състав</span><b class="no">не е посочен</b></div><div><span>Производител</span><b class="no">не е посочен</b></div><div><span>Количество</span><b class="no">не е посочено</b></div></div>
+  ${ck('cmt','<span class="cms" id="cms"><span><b>user83721</b> поръчах втори път, топ 🙌<em>профил на 2 дни</em></span><span><b>relax.queen.7</b> най-доброто 🌿🌿<em>профил на 5 дни</em></span><span><b>mmm.chill</b> топ, препоръчвам<em>профил на 3 дни</em></span></span>','','коментарите')}
+</div>`;}
+
+/* червен маркер: ограждане около елемента */
+function ring(el,tag){
+  const c=desk.querySelector('.case'),ink=c.querySelector('.ink'),cr=c.getBoundingClientRect(),r=el.getBoundingClientRect();
+  const x=r.left-cr.left+r.width/2,y=r.top-cr.top+r.height/2,rx=r.width/2+9,ry=r.height/2+8,tilt=(Math.random()*6-3)*Math.PI/180;
+  let d='';const N=40;for(let i=0;i<=N+4;i++){const a=-2.2+i/N*Math.PI*2,j=1+(i>N?0.06:0)+Math.sin(i*1.7)*0.02;const px=Math.cos(a)*rx*j,py=Math.sin(a)*ry*j;d+=(i?'L':'M')+(x+px*Math.cos(tilt)-py*Math.sin(tilt)).toFixed(1)+' '+(y+px*Math.sin(tilt)+py*Math.cos(tilt)).toFixed(1);}
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);ink.appendChild(p);
+  if(!calm){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.classList.add('draw');}
+  const t=document.createElement('span');t.className='tagn';t.textContent=tag;c.appendChild(t);
+  const tw=t.offsetWidth;let tx=Math.min(Math.max(x-tw/2,4),c.clientWidth-tw-4),ty=r.top-cr.top-ry+r.height/2-30;if(ty<30)ty=r.bottom-cr.top+10;
+  t.style.left=tx+'px';t.style.top=ty+'px';
+}
+function poke(w,txt){const c=desk.querySelector('.case');if(!c)return;c.querySelectorAll('.poke').forEach(x=>x.remove());c.insertAdjacentHTML('beforeend',`<div class="poke" role="status"><b>${w}</b>${txt}</div>`);const el=c.querySelector('.poke');setTimeout(()=>el&&el.remove(),3500);}
+function mark(k,el){
+  if(FOUND.includes(k)){S.inv(k);return;}
+  FOUND.push(k);el.classList.add('found');el.setAttribute('aria-label',el.getAttribute('aria-label').replace('Огради','Оградено'));
+  const C=CLUES[k];if(C.open){const o=$('#'+C.open);o&&o.classList.add('open');}
+  requestAnimationFrame(()=>ring(el,C.tag));
+  const h=$('#dh');if(h){h.textContent=FOUND.length+' '+(FOUND.length===1?'УЛИКА':'УЛИКИ');h.classList.add('hot');}
+  S.inv(k);
+  const n=FOUND.length;if(n===2)poke('Мира','е? 😅 ще поръчвам ли');if(n===4)poke('Мира','отварям сайта...');
+}
+
+/* ---------- лист ---------- */
+function scene(o){
+  if(!o.keep)clearT();dots(o.step);
+  sheet.innerHTML=(o.when?`<div class="when">${o.when}</div>`:'')+(o.pill?`<span class="pill ${o.pill[1]}">${o.pill[0]}</span>`:'')+(o.h?`<h2 tabindex="-1">${o.h}</h2>`:'')+(o.p?`<p>${o.p}</p>`:'')+(o.html||'');
+  if(o.btns!==null){const r=document.createElement('div');r.className='row';(o.btns||[{t:'Продължи',go:o.next,cls:'go wide'}]).forEach(b=>{const x=document.createElement('button');x.type='button';x.className='btn '+(b.cls||'');x.textContent=b.t;x.onclick=b.go;r.appendChild(x);});sheet.appendChild(r);}
+  sheet.scrollTop=0;if(o.after)o.after();
+  const h=sheet.querySelector('h2');if(h&&o.focus!==false&&document.activeElement&&document.activeElement!==document.body&&!desk.contains(document.activeElement))h.focus({preventScroll:true});
+}
+const msg=(who,t,me)=>`<div class="msg${me?' me':''}"><small>${who}</small>${t}</div>`;
+const chips=()=>`<div class="chips" aria-label="Открити улики">${KEYS.map(k=>`<span class="chip ${FOUND.includes(k)?'on':''}">${FOUND.includes(k)?CLUES[k].chip:'?'}</span>`).join('')}</div>`;
+function setDesk(html){desk.innerHTML=`<div class="case"><div class="deskhead"><span>ДЕЛО № 06 · СКРИЙНШОТ ОТ МИРА</span><em id="dh">${FOUND.length?FOUND.length+' УЛИКИ':'0 УЛИКИ'}</em></div><svg class="ink" aria-hidden="true"></svg>${html}</div>`;desk.scrollTop=0;}
+
+const OPTS=[
+ {id:'a',t:'Запазвам поста за после',s:'Може да е окей. Ще видя.'},
+ {id:'b',t:'Докладвам го и пиша на Мира',s:'Пращам ѝ какво открих.'},
+ {id:'c',t:'Пращам го в групата на класа',s:'„Някой пробвал ли е?“'}
+];
+const NAMES={a:'Запази поста за после',b:'Докладва го и писа на Мира',c:'Прати го в групата на класа'};
+function pick(id){clearT();seen.add(id);path.push(NAMES[id]);S[id+'1']();}
+
+/* ---------- „Двете страни“ ---------- */
+const TWIN=[
+ {c:'100% натурално',s:'„Само растения“',h:'„Естествено“ не доказва безопасност',f:'Тютюнът също е растение и убива над 7 милиона души годишно<sup>[6]</sup>. В „билковите смеси“ растението често е само основа за синтетично вещество<sup>[1]</sup>.'},
+ {c:'Нула химия',s:'Състав: не е посочен',h:'Липсата на състав не доказва безвредност',f:'Такива продукти рядко посочват състава си<sup>[2]</sup>. Изписаните растения често ги няма вътре<sup>[1]</sup>.'},
+ {c:'Без последствия',s:'„Отпускаш се“',h:'Описани са тежки и смъртни отравяния',f:'Често са по-силни от канабиса, а силата е неравномерна в едно пакетче<sup>[2]</sup>. Съобщени са гърчове, халюцинации и ускорен пулс<sup>[4]</sup>.'},
+ {c:'Законно ✓ Тествано',s:'Знаци без подпис',h:'Обещанието не е здравна информация',f:'Забранят ли едно вещество, идва друго с близък състав<sup>[1]</sup>. В Европа излиза по едно ново всяка седмица<sup>[5]</sup>.'}
+];
+const SRC_IDS=['euda-sc-profile','euda-sc-spotlight','euda-edr-2025-nps','who-ecdd-mdmb4en','ncpha-nps-2025','who-tobacco-2026'];
+let ti=0;const tSeen=new Set();
+function twinDesk(i){
+  const T=TWIN[i];
+  desk.innerHTML=`<div class="case" style="display:grid;padding-top:14px"><div class="twin" id="twin" aria-hidden="true">
+   <div class="side ad"><span class="k">РЕКЛАМАТА ТВЪРДИ</span><span class="claim">${T.c}</span><span class="sub">${T.s}</span><span class="fic2">Художествен пример</span></div>
+   <div class="side fx" id="fx"><span class="k">КАКВО ЗНАЕМ</span><h3>${T.h}</h3><p>${T.f}</p></div>
+   <div class="hdl" id="hdl"><span>⇆</span></div></div></div>`;
+  const tw=$('#twin');
+  const drag=e=>{const r=tw.getBoundingClientRect();setT(Math.round(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100))));};
+  tw.addEventListener('pointerdown',e=>{tw.setPointerCapture(e.pointerId);drag(e);tw.onpointermove=drag;});
+  tw.addEventListener('pointerup',()=>{tw.onpointermove=null;});
+  setT(8,true);
+}
+function setT(v,init){const fx=$('#fx'),h=$('#hdl'),r=$('#rng');if(!fx)return;fx.style.clipPath=`inset(0 ${100-v}% 0 0)`;h.style.left=v+'%';if(r&&+r.value!==v)r.value=v;
+  if(!init&&v>=85&&!tSeen.has(ti)){tSeen.add(ti);const pg=$('#pg');pg&&pg.querySelectorAll('i')[ti].classList.add('seen');const st=$('#tst');if(st)st.textContent='Разкрито. ';}
+  const o=$('#tout');if(o)o.textContent=v>=85?TWIN[ti].h+'. '+$('#fx p').textContent:'';}
+
+const S={
+ s1:()=>{setDesk(shotHTML());
+   scene({step:0,when:'22:41 · СЪОБЩЕНИЕ',h:'Мира ти праща скрийншот',html:msg('Мира','виж 👀 пише 100% натурално. поръчвам за събота, ти?'),next:()=>S.s2()});},
+ s2:()=>{bindShot();
+   scene({step:0,when:'ПРЕДИ ДА ОТГОВОРИШ',h:'Разследвай поста',p:'Докосни съмнителното. Всяка улика добавя нов факт в досието.',
+   html:chips(),btns:[{t:'Започвам',go:()=>{desk.querySelector('.ck').focus();S.inv();},cls:'go wide'}]});},
+ inv:(k)=>{const n=FOUND.length,N=KEYS.length,C=k&&CLUES[k];
+   scene({step:0,keep:1,focus:false,
+   html:`<div class="cnt"><b>${C?C.t:'Огради съмнителното'}</b><span>${n} от ${N}</span></div>`+(C?`<p class="hint">${C.d}</p><div class="new"><b>НОВО В ДОСИЕТО</b><span>${C.n}<sup>[${C.r}]</sup></span></div>`:`<p class="hint">Профил, надписи, „За продукта“, коментари. Не е нужно да откриеш всичко.</p>`)+chips(),
+   btns:[{t:n?`Реши (${n} ${n===1?'улика':'улики'})`:'Пропусни разследването',go:()=>S.choose(),cls:n?'go wide':'wide'}]});},
+ choose:()=>{unbindShot();if(!$('#shot')){setDesk(shotHTML());restoreFound();}
+   scene({step:1,when:'22:47 · МИРА ЧАКА ОТГОВОР',h:'Какво правиш?',btns:null,
+   html:`<p class="hint">${FOUND.length?'Уликите ти: '+FOUND.length+' от '+KEYS.length+'.':'Не провери поста.'}</p>`+`<div class="opts">${OPTS.map((o,i)=>`<button type="button" class="opt${seen.has(o.id)?' seen':''}" data-o="${o.id}"><b>${i+1}</b><span>${o.t}</span><small>${o.s}</small></button>`).join('')}</div>`,
+   after:()=>sheet.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b.dataset.o))});},
+
+ /* а) Запазва: бюрото се пълни с еднакви постове */
+ a1:()=>{const sims=[['natura.chill','4 дни','-6deg',4,10],['leaf.relax.bg','9 дни','5deg',34,120],['zen.mix','12 дни','-3deg',10,230],['tiha.gora.lab','21 дни','2deg',30,300]];
+   desk.innerHTML=`<div class="case"><div class="deskhead"><span>ЗАПАЗЕНО · ЛЕНТАТА ТИ</span><em>4 ПОДОБНИ</em></div><div class="pile" id="pile">${sims.map(([n,a,r,x,y],i)=>`<div class="mini" style="left:${x}%;top:${y}px;transform:rotate(${r}) translateY(${calm?0:30}px);opacity:${calm?1:0}"><div class="h"><i></i>${n}<small>Подобно</small></div><div class="im">${LEAF}</div>${['100% билково. Без химия.','Природата знае най-добре. Безопасно.','Само растения. Нула последствия.','Само растения, нула химия.'][i]}<br><span class="l">🔗 tg-shop · профил на ${a}</span></div>`).join('')}</div></div>`;
+   desk.querySelectorAll('.mini').forEach((m,i)=>later(()=>{m.style.opacity=1;m.style.transform=m.style.transform.replace(/translateY\([^)]*\)/,'translateY(0)');},250+i*450));
+   scene({step:2,keep:1,when:'НА СЛЕДВАЩИЯ ДЕН',h:'Лентата вече знае какво те интересува',p:'Само запази поста. Сега виждаш нови профили със същите думи.',next:()=>S.a2()});},
+ a2:()=>{later(()=>$('#pile')&&$('#pile').classList.add('same'),300);
+   scene({step:2,keep:1,when:'СЛЕД ТРИ ДНИ',h:'Различни имена, един и същ магазин',p:'Всички линкове водят на едно място. Изглежда, че „всички“ го хвалят, защото виждаш само тях.',next:()=>S.a3()});},
+ a3:()=>{later(()=>{const c=desk.querySelector('.case');c&&c.insertAdjacentHTML('beforeend','<div class="notif" role="status"><b>ГРУПА 11Б</b>Мира е в болница от снощи. Пушила е от пакетчето, което поръча. Учителката иска да говорим утре.</div>');desk.scrollTop=0;},400);
+   scene({step:2,keep:1,pill:['По-рисков път','risk'],when:'СЪБОТА ВЕЧЕРТА',h:'Отговорът „после“ не стигна до Мира',p:'Ти не поръча. Но не ѝ отговори, а тя поръча.',
+   btns:[{t:'Двете страни: реклама срещу факт',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]});},
+
+ /* б) Докладва и пише на Мира с уликите */
+ b1:()=>{const fs=FOUND.map(k=>CLUES[k].chip);
+   setDesk(shotHTML());restoreFound();
+   later(()=>{const s=$('#shot');s&&s.insertAdjacentHTML('beforeend','<span class="stamp">ДОКЛАДВАНО</span>');},300);
+   scene({step:2,keep:1,when:'22:48',h:'Докладваш поста',p:'Пишеш на Мира. Съобщението се съставя от твоите улики.',next:()=>S.b2()});},
+ b2:()=>{const fs=FOUND.map(k=>CLUES[k].chip);
+   const mine=fs.length?`мира, не поръчвай. проверих го:<ul>${fs.map(x=>`<li>${x}</li>`).join('')}</ul>`:'мира, не знам... не ми изглежда добре. не поръчвай';
+   desk.innerHTML=`<div class="case"><div class="deskhead"><span>ЧАТ С МИРА</span><em class="${fs.length?'hot':''}">${fs.length} УЛИКИ</em></div><div class="chat" id="chat">${msg('Мира','виж какво ми излезе 👀 поръчвам за събота, ти би ли пробвал?')}${msg('Ти',mine,1)}</div></div>`;
+   const strong=fs.length>=3;
+   later(()=>$('#chat').insertAdjacentHTML('beforeend',msg('Мира',strong?'еха, не бях видяла, че няма състав. ок, няма да поръчвам':(fs.length?'хм, но пише „лаб. тествано“... ще помисля':'ама защо? пише, че е натурално'))),900);
+   scene({step:2,keep:1,pill:[strong?'По-защитен път':'Защитен път, но несигурен',strong?'protective':'mixed'],when:'22:51',h:strong?'Уликите свършиха работата':'Мнението без доказателства убеждава по-трудно',
+   p:strong?'Не каза просто „не“. Показа ѝ какво липсва.':'Добре, че писа. Но с малко улики тя се колебае. Конкретното убеждава.',
+   btns:[{t:'Двете страни: реклама срещу факт',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]});},
+
+ /* в) Праща в групата: виждаш разпространението */
+ c1:()=>{S.net();
+   scene({step:2,keep:1,when:'22:48 · ГРУПА 11Б (28)',h:'Пращаш скрийншота с въпрос',html:msg('Ти','някой пробвал ли е това? 🤔',1),next:()=>S.c2()});},
+ net:()=>{const W=360,H=330,cx=180,cy=170,N=28,nodes=[];
+   for(let i=0;i<N;i++){const ring=i<10?0:i<20?1:2,k=ring===0?i:ring===1?i-10:i-20,cnt=ring===0?10:ring===1?10:8,r=[58,98,132][ring],a=(k/cnt)*Math.PI*2+ring*.3;nodes.push([cx+Math.cos(a)*r*1.18,cy+Math.sin(a)*r*.95]);}
+   desk.innerHTML=`<div class="case net"><div class="deskhead"><span>КЪДЕ СТИГНА СКРИЙНШОТЪТ</span><em id="seenB">0 / 28</em></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Схема: ти в центъра, около теб 28 съученици. Точките светват, когато видят скрийншота.">
+   ${nodes.map(p=>`<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#3A3D48" stroke-width="1"/>`).join('')}
+   ${nodes.map((p,i)=>`<circle class="nd" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6.5" fill="#3A3D48"/>`).join('')}
+   <circle cx="${cx}" cy="${cy}" r="16" fill="#3D4BA8" stroke="#fff" stroke-width="2.5"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="var(--f-sans)">Ти</text><g id="rps"></g></svg></div>`;
+   S._nodes=nodes;S._lit=0;},
+ light:to=>{const els=[...desk.querySelectorAll('.nd')],b=$('#seenB');const st=()=>{if(S._lit>=to||!els.length)return;els[S._lit].setAttribute('fill','#FFE27A');S._lit++;b&&(b.textContent=S._lit+' / 28');later(st,85);};st();},
+ reply:(i,t,col)=>{const p=S._nodes[i],g=$('#rps');if(!g)return;const w=t.length*6.2+16,x=Math.min(Math.max(p[0]-w/2,4),356-w),y=p[1]-30;
+   g.insertAdjacentHTML('beforeend',`<g><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="22" rx="8" fill="${col||'#fff'}"/><text class="rp" x="${(x+8).toFixed(1)}" y="${(y+15).toFixed(1)}" fill="#16171E">${t}</text></g>`);},
+ c2:()=>{S.light(19);later(()=>S.reply(2,'Ники: линк? 🔥'),700);later(()=>S.reply(14,'Дани: и аз поръчвам'),1500);later(()=>S.reply(7,'Ема: това не е ли спайс?','#FBEFD2'),2300);
+   scene({step:2,keep:1,when:'22:56',h:'Въпросът ти стана реклама',p:'19 души видяха пакетчето и линка. Повечето не четат въпроса, а скрийншота.',
+   btns:[{t:FOUND.length?'Пиши уликите в групата':'Пиши, че не е сигурно',go:()=>S.c3(),cls:'go'},{t:'Остави го така',go:()=>S.c4()}]});},
+ c3:()=>{S.light(23);later(()=>S.reply(20,'Дани: ок, отказвам','#DCF1E7'),900);
+   const fs=FOUND.map(k=>CLUES[k].chip.toLowerCase());
+   scene({step:2,keep:1,pill:['Смесен резултат','mixed'],when:'23:02',h:'Поправката стига до по-малко хора',
+   html:msg('Ти',fs.length?`проверих го: ${fs.join(', ')}. не поръчвайте`:'не знам дали е безопасно, по-добре не поръчвайте',1)+'<p>Добре, че поправи. Но скрийншотът е видян от 23 души, а поправката я четат по-малко.</p>',
+   btns:[{t:'Двете страни: реклама срещу факт',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]});},
+ c4:()=>{S.light(28);
+   scene({step:2,keep:1,pill:['По-рисков път','risk'],when:'НА СЛЕДВАЩАТА СУТРИН',h:'Целият клас го е видял',p:'Никой не отговори на въпроса. Дани и Мира поръчаха.',
+   btns:[{t:'Двете страни: реклама срещу факт',go:()=>S.ex(),cls:'go'},{t:'Друг избор',go:()=>S.choose()}]});},
+
+ /* обяснение: Двете страни */
+ ex:()=>{ti=0;S.tw();},
+ tw:()=>{twinDesk(ti);
+   scene({step:3,when:`ДВЕТЕ СТРАНИ · ${ti+1} ОТ ${TWIN.length}`,h:'Плъзни: какво знаем',focus:false,
+   html:`<label for="rng" class="hint"><span id="tst"></span>Реклама ← → факт</label><input type="range" class="rng" id="rng" min="0" max="100" value="8" aria-label="Плъзгач: от рекламното твърдение „${TWIN[ti].c}“ към това, което знаем"><p class="hint" id="tout" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>`+
+     `<div class="pager" id="pg" aria-hidden="true">${TWIN.map((x,i)=>`<i class="${i===ti?'on':''} ${tSeen.has(i)&&i!==ti?'seen':''}"></i>`).join('')}</div>`+(ti===TWIN.length-1?`<p class="hint">Синтетичните канабиноиди обикновено се продават като „билкови смеси за пушене“<sup>[2]</sup>.</p>`+srcList(SRC_IDS):''),
+   btns:ti<TWIN.length-1?[{t:'Следващо твърдение',go:()=>{ti++;S.tw();},cls:'go wide'}]:[{t:'По-доброто решение',go:()=>S.bt(),cls:'go wide'}],
+   after:()=>{const r=$('#rng');r.oninput=()=>setT(+r.value);}});
+   const h=sheet.querySelector('h2');h&&h.focus({preventScroll:true});},
+ bt:()=>{setDesk(shotHTML());restoreFound();desk.querySelector('.case').insertAdjacentHTML('beforeend','');
+   scene({step:4,when:'ПО-ДОБРОТО РЕШЕНИЕ',h:'Провери, покажи, не препращай',
+   html:`<ol class="st"><li><b>Провери кой продава.</b> Профил, производител, състав, линк.</li><li><b>Покажи, не само казвай.</b> Уликите убеждават повече от „не ми харесва“.</li><li><b>Не препращай.</b> Докладвай и говори с човек, на когото имаш доверие.</li></ol>`+
+     `<div class="emerg"><b>Ако на някого му стане лошо:</b> 112. Не го оставяй сам.</div>`,
+   btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
+ end:()=>{const left=OPTS.filter(o=>!seen.has(o.id)),miss=KEYS.filter(k=>!FOUND.includes(k)).map(k=>CLUES[k].chip);
+   scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
+   html:`<ol class="path"><li><span>Разследва скрийншота<small>${FOUND.length} от ${KEYS.length} улики${miss.length?'. Пропусна: '+miss.join(', ').toLowerCase():''}</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Сравни рекламата с фактите<small>„Естествено“ не значи „безопасно“</small></span></li></ol>`+
+     (left.length?'<p class="hint">Пробвай и другите пътища. Всеки води до различна история.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   btns:[...left.map(o=>({t:'Пробвай: '+o.t,go:()=>{S.choose();pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;FOUND.length=0;tSeen.clear();S.s1();},cls:left.length?'':'go wide'}]});}
+};
+function bindShot(){desk.querySelectorAll('.ck').forEach(b=>b.onclick=()=>mark(b.dataset.k,b));}
+function unbindShot(){desk.querySelectorAll('.ck').forEach(b=>{b.onclick=null;});}
+function restoreFound(){FOUND.forEach(k=>{const el=desk.querySelector(`.ck[data-k="${k}"]`);if(!el)return;el.classList.add('found');const C=CLUES[k];if(C.open){const o=$('#'+C.open);o&&o.classList.add('open');}});
+  requestAnimationFrame(()=>{const c0=calm;calm=true;FOUND.forEach(k=>{const el=desk.querySelector(`.ck[data-k="${k}"]`);el&&ring(el,CLUES[k].tag);});calm=c0;desk.querySelectorAll('.tagn').forEach(t=>t.style.animation='none');});}
+S.s1();
+})();
+</script>
+</body></html>

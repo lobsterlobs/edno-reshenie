@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Всички пият | ЕДНО РЕШЕНИЕ</title>
+<style>@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Sans';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-sans-3-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2") format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'ER Serif';font-style:normal;font-weight:200 900;font-display:swap;src:url("../../assets/v-91d0cc2ad8/fonts/source-serif-4-latin.woff2") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* Оформление: кадри от първо лице. Горе етапите, в средата сцената (хол, маса, компанията), долу кратък надпис и действие. На компютър сцената е в тясна рамка с описание вляво. */
+:root{
+  --night:#1E1B33; --wall:#3A3566; --wall-late:#2A2547; --floor:#C9B49A; --lamp:#FFD68A;
+  --paper:#FFFDF8; --cream:#F6F0E6; --ink:#1B1A2B; --muted:#5E5A72; --line:#E2DACB;
+  --signal:#F2542D; --signal-text:#B8340F; --soft:#FFE3DA; --indigo:#3D4BA8; --indigo-soft:#E6E9F7;
+  --calm:#1F7A5A; --calm-soft:#DDF1E8; --amber:#8A5A00; --amber-soft:#FBEFD2;
+  --f-serif:'ER Serif','Source Serif 4',Georgia,serif; --f-sans:'ER Sans','Source Sans 3',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;background:var(--cream);color:var(--ink)}
+body{font:17px/1.45 var(--f-sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:10px}
+[tabindex="-1"]:focus{outline:none}
+.app{max-width:1000px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:48px;align-items:center;padding-block:24px}
+.info{display:grid;gap:18px;align-content:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.06em;font-size:13px}
+.brand i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
+.brand i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal)}
+.kicker{font-size:13px;color:var(--muted);font-weight:600}
+h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0;text-wrap:balance}
+.draft{justify-self:start;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:2px 8px;background:var(--paper)}
+.info p{margin:0;color:var(--muted);max-width:42ch}
+.keys{font-size:13px;color:var(--muted)}
+kbd{font:600 12px var(--f-sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--paper)}
+
+/* телефонна рамка за историята */
+.stage{position:relative;height:min(820px,calc(100dvh - 48px));min-height:600px;border-radius:28px;overflow:hidden;background:var(--night);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 20px 50px -25px rgba(27,26,43,.55)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff;font-size:13px;font-weight:700;z-index:3}
+.dots{display:flex;gap:5px;flex:1}
+.dots i{height:4px;flex:1;border-radius:9px;background:rgba(255,255,255,.25)}
+.dots i.done{background:#fff}.dots i.now{background:var(--signal)}
+.tg{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tg[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.view{position:relative;min-height:0;overflow:hidden}
+.view svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:filter .8s,transform .8s}
+.stamp{position:absolute;left:14px;top:6px;display:flex;gap:6px;z-index:2}
+.stamp span{background:rgba(27,26,43,.72);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.bub{position:absolute;max-width:62%;background:var(--paper);color:var(--ink);border-radius:14px;padding:7px 11px;font-size:15px;line-height:1.3;z-index:2;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.bub b{display:block;font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.bub.me{background:var(--indigo);color:#fff}.bub.me b{color:#D5DAF5}
+.chant{position:absolute;left:0;right:0;top:53%;text-align:center;font:800 30px/1 var(--f-sans);display:flex;justify-content:center;gap:14px;color:#fff;letter-spacing:.04em;z-index:2;text-shadow:0 3px 0 var(--signal)}
+.chant span{display:inline-block;animation:chant .7s ease-in-out infinite alternate}
+.chant span:nth-child(2){animation-delay:.23s}.chant span:nth-child(3){animation-delay:.46s}
+@keyframes chant{from{transform:scale(.9);opacity:.6}to{transform:scale(1.08);opacity:1}}
+.fade{animation:fade .45s ease-out both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* долен панел */
+.panel{background:var(--paper);border-radius:22px 22px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;z-index:3}
+.panel h2{font:700 21px/1.2 var(--f-serif);margin:0;text-wrap:balance}
+.panel p{margin:0;font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+.btn--go{background:var(--signal);border-color:var(--signal);color:#fff}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--wide{flex:1}
+.pill{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.risk{background:var(--soft);color:var(--signal-text)}.pill.protective{background:var(--calm-soft);color:var(--calm)}.pill.mixed{background:var(--amber-soft);color:var(--amber)}
+/* избори като карти в ръката */
+.hand{display:grid;gap:8px}
+.card{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 12px;cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{border-color:var(--indigo);transform:translateY(-2px)}
+.card .k{grid-row:span 2;width:30px;height:30px;border-radius:9px;background:var(--indigo-soft);color:var(--indigo);display:grid;place-items:center;font-weight:800}
+.card b{font-size:16px}.card small{color:var(--muted);font-size:14px}
+.card.seen{opacity:.55}
+.timer{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--signal);width:100%}
+.hint{font-size:13px;color:var(--muted)}
+/* визуални последствия */
+.viz{display:grid;gap:8px;font-size:14px}
+.viz .l{display:grid;grid-template-columns:92px 1fr 34px;gap:8px;align-items:center}
+.viz .bar{height:12px;border-radius:9px;background:var(--cream);overflow:hidden}
+.viz .bar i{display:block;height:100%;border-radius:9px;width:0;transition:width 1.2s ease}
+.viz .n{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.shots{display:flex;gap:6px}
+.shots i{width:22px;height:28px;border-radius:4px 4px 7px 7px;border:2px solid var(--muted);opacity:.35}
+.shots i.on{opacity:1;background:var(--soft);border-color:var(--signal)}
+.shots i.plan{border-style:dashed;opacity:1}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
+.facts li b{width:26px;height:26px;border-radius:8px;background:var(--indigo-soft);color:var(--indigo);display:grid;place-items:center;font-size:12px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+.pick button[aria-pressed="true"]{border-color:var(--calm);background:var(--calm-soft)}
+.help{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}
+.scroll{overflow:auto;max-height:46vh;display:grid;gap:12px}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:860px){
+  body{padding-left:0;padding-right:0}
+  .app{grid-template-columns:minmax(0,1fr);padding:0;gap:0;min-height:100%}
+  .info{display:none}
+  .stage{height:100dvh;min-height:0;border-radius:0;box-shadow:none}
+  .top{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .panel{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+.srcd{margin-top:4px}.srcd summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+.srcd summary::-webkit-details-marker{display:none}
+.srcd summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1.5px solid currentColor;font-weight:800;opacity:.7}
+.srcd[open] summary::before{content:"-"}
+.srcs{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px}
+.srcs li{display:grid;gap:1px}.srcs a{font-weight:700;color:inherit;text-underline-offset:3px}.srcs span{opacity:.7;font-size:12px}
+.rf{font-size:10px;font-weight:800;opacity:.65;margin-left:2px}
+/* вътрешно: статус на експертната проверка се пази в данните, не се показва */
+.demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Събиране у приятел, родителите му ги няма. На масата има водка и сок. Някой предлага игра: който загуби, пие шот наведнъж. Чашите вече се пълнят.">
+<link rel="canonical" href="https://ednoreshenie.bg/situacii/s03-vsichki-piyat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ЕДНО РЕШЕНИЕ">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="„Всички пият“">
+<meta property="og:description" content="Събиране у приятел, родителите му ги няма. На масата има водка и сок. Някой предлага игра: който загуби, пие шот наведнъж. Чашите вече се пълнят.">
+<meta property="og:url" content="https://ednoreshenie.bg/situacii/s03-vsichki-piyat/">
+<meta property="og:image" content="https://ednoreshenie.bg/og/situacii-s03-vsichki-piyat.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="„Всички пият“ - ЕДНО РЕШЕНИЕ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ednoreshenie.bg/og/situacii-s03-vsichki-piyat.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Начало","item":"https://ednoreshenie.bg/"},{"@type":"ListItem","position":2,"name":"Ситуации","item":"https://ednoreshenie.bg/situacii/"},{"@type":"ListItem","position":3,"name":"„Всички пият“","item":"https://ednoreshenie.bg/situacii/s03-vsichki-piyat/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","@id":"https://ednoreshenie.bg/situacii/s03-vsichki-piyat/#resource","name":"„Всички пият“","description":"Събиране у приятел, родителите му ги няма. На масата има водка и сок. Някой предлага игра: който загуби, пие шот наведнъж. Чашите вече се пълнят.","url":"https://ednoreshenie.bg/situacii/s03-vsichki-piyat/","inLanguage":"bg","learningResourceType":"интерактивна ситуация","interactivityType":"active","isAccessibleForFree":true,"audience":{"@type":"PeopleAudience","audienceType":"Млади хора на 15-19 години","suggestedMinAge":15,"suggestedMaxAge":19},"about":[{"@type":"Thing","name":"Алкохол"},{"@type":"Thing","name":"Натиск от връстници"}],"educationalUse":"превенция","publisher":{"@type":"Organization","@id":"https://ednoreshenie.bg/#organization","name":"Фондация „Център за обществена превенция и развитие“"},"image":"https://ednoreshenie.bg/assets/v-91d0cc2ad8/img/scenarios/s03-preview.webp"}</script>
+<style>.skip-link{position:absolute;left:8px;top:-100px;z-index:100;background:#12172B;color:#fff;padding:12px 16px;border-radius:8px;font:700 16px/1.2 system-ui,sans-serif}.skip-link:focus{top:8px}.demo-bar a{position:relative}.demo-bar a::after{content:"";position:absolute;inset:-12px -8px}</style>
+</head>
+<body><a class="skip-link" href="#main">Към съдържанието</a><div class="demo-bar"><a href="../">‹ Всички ситуации</a><a href="../../">Начало</a></div><main class="app" id="main">
+  <section class="info" aria-label="За ситуацията">
+    <div class="brand"><i></i>ЕДНО РЕШЕНИЕ</div>
+    <div><div class="kicker">Ситуация 3 · Алкохол, натиск от компанията</div><h1>„Всички пият"</h1></div>
+    <p>Купон от първо лице. Гледаш през собствените си очи, а компанията реагира на това, което решиш. Таймерът е по желание: без него можеш да мислиш колкото искаш.</p>
+    <p class="keys">Клавиатура: <kbd>Enter</kbd> или <kbd>→</kbd> продължава, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> избират, <kbd>Tab</kbd> минава през бутоните.</p>
+  </section>
+
+  <section class="stage" id="stage" aria-label="Ситуация 3: Всички пият">
+    <div class="top">
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="sr" id="stepname" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
+      <button class="tg" id="tTimer" type="button" aria-pressed="false" title="Таймер за отговор, по желание">Таймер</button>
+      <button class="tg" id="tCalm" type="button" aria-pressed="false">Без движение</button>
+    </div>
+    <div class="view" id="view">
+      <svg id="scene" viewBox="0 0 360 440" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneDesc"><desc id="sceneDesc"></desc><g id="world"></g></svg>
+      <div class="stamp" id="stamp"></div>
+      <div id="over"></div>
+    </div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const SOURCES={"who-ecig-2024":{"institution":"Световна здравна организация","title":"Tobacco: E-cigarettes (въпроси и отговори)","year":"2024","url":"https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes"},"espad-2024":{"institution":"ESPAD","title":"ESPAD Report 2024 (данни за България)","year":"2024","url":"https://www.espad.org/sites/default/files/espad-report-2024.pdf"},"who-tobacco-2026":{"institution":"Световна здравна организация","title":"Tobacco and nicotine (информационен лист)","year":"2026","url":"https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco"},"who-alcohol-2024":{"institution":"Световна здравна организация","title":"Alcohol (информационен лист)","year":"2024","url":"https://www.who.int/news-room/fact-sheets/detail/alcohol"},"who-europe-alcohol-2024":{"institution":"СЗО, Регионален офис за Европа","title":"Alcohol use (информационен лист)","year":"2024","url":"https://www.who.int/europe/news-room/fact-sheets/item/alcohol-use"},"who-n2o-2023":{"institution":"СЗО, Експертен комитет по лекарствена зависимост","title":"Pre-review report: Nitrous oxide (46th ECDD)","year":"2023","url":"https://cdn.who.int/media/docs/default-source/46th-ecdd/nitrous-oxide_46th-ecdd_critical-review_public-version.pdf"},"euda-n2o":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"Recreational nitrous oxide use in Europe: situation, risks, responses","year":"","url":"https://www.euda.europa.eu/publications/topic-overviews/recreational-nitrous-oxide-use-europe-situation-risks-responses_en"},"ncpha-n2o-2025":{"institution":"Национален център по обществено здраве и анализи","title":"Райският газ - забавление с фатални последици","year":"2025","url":"https://ncpha.government.bg/post/2025-07-01-raiskiat-gaz-zabavlenie-s-fatalni-posledici-759.html"},"brc-first-aid":{"institution":"Български Червен кръст","title":"Първа помощ на пострадал","year":"","url":"https://www.redcross.bg/activities/activities4/first_help"},"erc-2025-first-aid":{"institution":"Европейски съвет по ресусцитация","title":"European Resuscitation Council Guidelines 2025: First Aid","year":"2025","url":"https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf"},"euda-mdma-2025":{"institution":"Агенция на ЕС по наркотиците (EUDA)","title":"MDMA - the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/mdma_en"},"euda-recreational-2022":{"institution":"Агенция на ЕС по наркотиците (тогава EMCDDA)","title":"Recreational settings and drugs: health and social responses","year":"2022","url":"https://www.euda.europa.eu/best-practice/briefings/nightlife-festival-and-other-recreational-settings"},"euda-sc-profile":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Synthetic cannabinoids and 'Spice' drug profile","year":"","url":"https://euda.europa.eu/publications/drug-profiles/synthetic-cannabinoids_en"},"euda-sc-spotlight":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Spotlight on… Synthetic cannabinoids","year":"2023","url":"https://www.euda.europa.eu/spotlights/synthetic-cannabinoids_en"},"euda-edr-2025-nps":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Нови психоактивни вещества: настоящата ситуация в Европа (Европейски доклад за наркотиците 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/new-psychoactive-substances_bg"},"who-ecdd-mdmb4en":{"institution":"Световна здравна организация, Експертен комитет по лекарствена зависимост","title":"Critical Review Report: MDMB-4en-PINACA","year":"2020","url":"https://cdn.who.int/media/docs/default-source/controlled-substances/43rd-ecdd/mdmb-4en-pinaca-review-2020_b19597c3-ac7e-44bc-b4db-a40150a428c8.pdf"},"ncpha-nps-2025":{"institution":"НЦОЗА","title":"Александър Панайотов: Всяка седмица в Европа излиза по едно ново психоактивно вещество","year":"2025","url":"https://ncpha.government.bg/post/2025-02-11-aleksandur-panaiotov-vsiaka-sedmica-v-evropa-izliza-po-edno-novo-psihoaktivno-veshtestvo-725.html"},"who-stress-2026":{"institution":"Световна здравна организация","title":"Stress (въпроси и отговори)","year":"2026","url":"https://www.who.int/news-room/questions-and-answers/item/stress"},"who-adolescent-mh-2025":{"institution":"Световна здравна организация","title":"Mental health of adolescents (информационен лист)","year":"2025","url":"https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health"},"who-dwm-2020":{"institution":"Световна здравна организация","title":"Doing What Matters in Times of Stress: An Illustrated Guide","year":"2020","url":"https://www.who.int/publications/i/item/9789240003927"},"euda-edr-2025-deaths":{"institution":"EUDA (Агенция на ЕС по наркотиците)","title":"Drug-induced deaths: the current situation in Europe (European Drug Report 2025)","year":"2025","url":"https://www.euda.europa.eu/publications/european-drug-report/2025/drug-induced-deaths_en"},"cdc-alcohol-drugs-2025":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"Drinking Alcohol While Using Other Drugs Can Be Deadly","year":"2025","url":"https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html"},"nida-signs-2022":{"institution":"Национален институт за злоупотреба с наркотици на САЩ (NIDA)","title":"What Are the Signs of Having a Problem With Drugs?","year":"2022","url":"https://nida.nih.gov/drug-topics/parents-educators/conversation-starters/what-are-signs-having-problem-drugs"},"hc-help-friend-2024":{"institution":"Министерство на здравеопазването на Канада (Health Canada)","title":"How to talk to a family member or friend about their drug or alcohol use","year":"2024","url":"https://www.canada.ca/en/health-canada/services/substance-use/talking-about-drugs/help-friend.html"},"cdc-connectedness-2024":{"institution":"Центрове за контрол и превенция на заболяванията на САЩ (CDC)","title":"School Connectedness Helps Students Thrive","year":"2024","url":"https://www.cdc.gov/youth-behavior/school-connectedness/index.html"},"sacp-116111":{"institution":"Държавна агенция за закрила на детето","title":"Национална телефонна линия за деца 116 111","year":"","url":"https://sacp.government.bg/"}};
+const srcList=ids=>`<details class="srcd"><summary>Източници</summary><ol class="srcs">${ids.map(id=>SOURCES[id]).filter(Boolean).map(x=>`<li><a href="${x.url}" target="_blank" rel="noopener">${x.title}</a><span>${x.institution}${x.year?', '+x.year:''}</span></li>`).join('')}</ol></details>`;
+
+(()=>{
+const $=s=>document.querySelector(s);
+const world=$('#world'), over=$('#over'), panel=$('#panel'), stamp=$('#stamp'), svg=$('#scene');
+const STEPS=['Ситуация','Избор','Последствие','Обяснение','По-добро решение'];
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches, timerOn=false, timerId=0;
+const seen=new Set(), path=[];
+function setCalm(v){calm=v;document.documentElement.classList.toggle('calm',v);$('#tCalm').setAttribute('aria-pressed',String(v));}
+setCalm(calm);
+$('#tCalm').onclick=()=>setCalm(!calm);
+$('#tTimer').onclick=()=>{timerOn=!timerOn;$('#tTimer').setAttribute('aria-pressed',String(timerOn));};
+
+/* ---------- сцена ---------- */
+const FR=[ // четирима приятели около масата: x, y на главата, цвят на дрехата, коса
+  {id:'mira',n:'Мира',x:70,y:178,shirt:'#E0795B',hair:'#2B1E1A',long:true},
+  {id:'kalo',n:'Калоян',x:150,y:160,shirt:'#5B8C7A',hair:'#4A3426'},
+  {id:'deni',n:'Дени',x:220,y:162,shirt:'#C9A23A',hair:'#1B1A2B',long:true},
+  {id:'vlado',n:'Влад',x:294,y:182,shirt:'#7C6DB8',hair:'#6B4A2E'}
+];
+function person(p,gaze,mood,hidden){
+  if(hidden) return '';
+  const dx={you:0,each:(p.x<180?3:-3),away:(p.x<180?-4:4),table:0}[gaze]||0, dy={you:2,table:4,each:0,away:0}[gaze]||0;
+  const mouth = mood==='laugh'?`<path d="M${p.x-6} ${p.y+11} q6 6 12 0" fill="#7A2E22"/>`: mood==='o'?`<rect x="${p.x-3}" y="${p.y+9}" width="6" height="7" rx="3" fill="#7A2E22"/>`:`<path d="M${p.x-5} ${p.y+12} h10" stroke="#5A3A30" stroke-width="2" stroke-linecap="round"/>`;
+  return `<g class="pp">
+   <path d="M${p.x-34} 290 q0 -62 34 -66 q34 4 34 66 z" fill="${p.shirt}"/>
+   <rect x="${p.x-7}" y="${p.y+16}" width="14" height="16" fill="#E9B79A"/>
+   ${p.long?`<rect x="${p.x-22}" y="${p.y-22}" width="44" height="56" rx="18" fill="${p.hair}"/>`:''}
+   <rect x="${p.x-18}" y="${p.y-20}" width="36" height="42" rx="15" fill="#F2C6A8"/>
+   <path d="M${p.x-19} ${p.y-6} q2 -20 19 -20 q17 0 19 20 q-8 -8 -19 -8 q-11 0 -19 8z" fill="${p.hair}"/>
+   <rect x="${p.x-9+dx}" y="${p.y-1+dy}" width="4" height="5" rx="2" fill="#1B1A2B"/>
+   <rect x="${p.x+5+dx}" y="${p.y-1+dy}" width="4" height="5" rx="2" fill="#1B1A2B"/>
+   ${mouth}</g>`;
+}
+function cups(n,full,color){
+  let s='';for(let i=0;i<n;i++){const x=104+i*26,y=318+(i%2)*6;s+=`<path d="M${x} ${y} l18 0 l-3 22 l-12 0z" fill="${full?color:'rgba(255,255,255,.18)'}" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>`;}return s;
+}
+function draw(sc){
+  const late=sc.late, wall=late?'#2A2547':'#3A3566';
+  let g=`<rect width="360" height="440" fill="${wall}"/>
+   <rect x="232" y="40" width="96" height="104" rx="6" fill="#151329"/><g fill="#FFD68A" opacity=".7"><rect x="246" y="96" width="6" height="6"/><rect x="262" y="84" width="6" height="6"/><rect x="290" y="104" width="6" height="6"/><rect x="306" y="90" width="6" height="6"/></g><path d="M280 40v104M232 92h96" stroke="${wall}" stroke-width="5"/>
+   <path d="M40 0v58" stroke="#151329" stroke-width="2"/><path d="M22 58h36l-6 18h-24z" fill="#F4E6C8"/>
+   <ellipse cx="40" cy="96" rx="${late?40:70}" ry="${late?26:46}" fill="#FFD68A" opacity="${late?.10:.16}"/>
+   <rect x="0" y="236" width="360" height="204" fill="#2F2A55"/>
+   <path d="M0 232h360v18H0z" fill="#4A4480"/>`;
+  if(sc.music) g+=`<g fill="#FFD68A" opacity=".85" class="notes"><path d="M110 70v26a6 6 0 1 1 -3-5V74l14-4v22a6 6 0 1 1-3-5V73z"/><path d="M180 52v20a5 5 0 1 1-3-4V52z"/></g>`;
+  g+=FR.map(p=>person(p,sc.gaze||'each',(sc.mood||{})[p.id]||sc.allmood||'',(sc.hide||[]).includes(p.id))).join('');
+  if(sc.karaoke) g+=`<g><rect x="34" y="150" width="10" height="34" rx="3" fill="#1B1A2B"/><rect x="30" y="140" width="18" height="16" rx="7" fill="#8E9AE6"/></g>`;
+  // маса в перспектива
+  g+=`<path d="M60 300h240l40 70H20z" fill="#8A6A4E"/><path d="M20 370h320v10H20z" fill="#6B5139"/>`;
+  if(sc.cups) g+=cups(sc.cups,sc.full,'#F2E9D8');
+  if(sc.juice) g+=`<path d="M232 314h26l-4 30h-18z" fill="#F2A63A" stroke="#fff" stroke-width="1.5"/>`;
+  // ръцете на участника
+  if(sc.hand){const col=sc.hand==='juice'?'#F2A63A':sc.hand==='shot'?'#F2E9D8':null;
+    g+=`<g class="hand"><path d="M150 440 q-6 -60 18 -76 q20 -6 30 10 q8 20 4 66z" fill="#E9B79A"/>${col?`<path d="M160 352 l34 0 l-5 40 l-24 0z" fill="${col}" stroke="#fff" stroke-width="2"/>`:''}<path d="M152 392 q14 -8 52 0" stroke="#D49F82" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;}
+  if(sc.mic) g+=`<g><path d="M200 440 q-4 -54 16 -68 q18 -4 26 10 q6 20 2 58z" fill="#E9B79A"/><rect x="214" y="330" width="12" height="44" rx="4" fill="#1B1A2B"/><rect x="209" y="314" width="22" height="22" rx="9" fill="#8E9AE6"/></g>`;
+  world.innerHTML=g;
+  svg.style.filter=calm?'none':(sc.blur?`blur(${sc.blur}px)`:'none');
+  svg.style.transform=calm?'none':(sc.tilt?`rotate(${sc.tilt}deg) scale(1.06)`:'none');
+  $('#sceneDesc').textContent=sc.alt||'';
+}
+function stampSet(t,place){stamp.innerHTML=`<span>${t}</span><span>${place}</span>`;}
+function bubbles(list){over.innerHTML=(list||[]).map(b=>`<div class="bub fade${b.me?' me':''}" style="left:${b.x}%;top:${b.y}%">${b.who?`<b>${b.who}</b>`:''}${b.t}</div>`).join('');}
+function chant(on){if(on) over.insertAdjacentHTML('beforeend','<div class="chant" aria-hidden="true"><span>ПИЙ!</span> <span>ПИЙ!</span> <span>ПИЙ!</span></div>');}
+function dots(i){$('#dots').querySelectorAll('i').forEach((x,k)=>x.className=k<i?'done':k===i?'now':'');$('#stepname').textContent='Етап: '+STEPS[i];}
+
+/* ---------- кадри ---------- */
+let onNext=null;
+function frame(f){
+  clearInterval(timerId);
+  dots(f.step); stampSet(f.time,f.place); draw(f.sc); bubbles(f.bub); chant(f.chant);
+  panel.innerHTML='';
+  panel.insertAdjacentHTML('beforeend',(f.pill?`<span class="pill ${f.pill[1]}">${f.pill[0]}</span>`:'')+(f.h?`<h2 tabindex="-1">${f.h}</h2>`:'')+(f.p?`<p>${f.p}</p>`:''));
+  if(f.viz) panel.insertAdjacentHTML('beforeend',f.viz);
+  if(f.html) panel.insertAdjacentHTML('beforeend',f.html);
+  if(f.after) f.after();
+  const row=document.createElement('div');row.className='row';
+  (f.btns||[{t:'Продължи',go:f.next,cls:'btn--ink btn--wide'}]).forEach(b=>{const x=document.createElement('button');x.type='button';x.className='btn '+(b.cls||'');x.textContent=b.t;x.onclick=b.go;row.appendChild(x);});
+  if(!f.noBtns) panel.appendChild(row);
+  onNext=(f.btns?null:f.next);
+  const h=panel.querySelector('h2'); (h||panel.querySelector('button'))?.focus({preventScroll:true});
+}
+const later=(fn,ms)=>setTimeout(fn,calm?0:ms);
+function bars(rows){return `<div class="viz">${rows.map(r=>`<div class="l"><span>${r[0]}</span><span class="bar"><i data-w="${r[1]}" style="background:${r[2]}"></i></span><span class="n">${r[3]}</span></div>`).join('')}</div>`;}
+function grow(){later(()=>panel.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),120);}
+
+const S={
+ i1:()=>frame({step:0,time:'22:10',place:'У Мира',sc:{gaze:'each',allmood:'laugh',music:1,alt:'Хол вечерта. Четирима приятели около ниска маса, музика.'},
+   h:'Купон у Мира',p:'Родителите ѝ са на село. Петима сте в хола, музиката е силна.',next:()=>S.i2()}),
+ i2:()=>frame({step:0,time:'22:25',place:'У Мира',sc:{gaze:'table',cups:6,full:1,music:1,alt:'На масата има шест пълни чашки за шотове.'},
+   bub:[{who:'Калоян',t:'Нова игра: губиш рунда, пиеш шот наведнъж.',x:30,y:14}],
+   h:'Чашите вече се пълнят',p:'На масата има водка и сок. Калоян раздава картите.',next:()=>S.i3()}),
+ i3:()=>frame({step:0,time:'22:31',place:'Твой ред',sc:{gaze:'you',cups:6,full:1,mood:{kalo:'laugh',vlado:'laugh',deni:'o'},alt:'Всички гледат към теб.'},
+   chant:1,bub:[{who:'Мира',t:'Стига бе, всички пият. Няма да си единственият трезвен, нали?',x:4,y:12}],
+   h:'Изгуби рунда. Всички гледат теб.',next:()=>S.choose()}),
+ choose:()=>{
+   frame({step:1,time:'22:31',place:'Твой ред',sc:{gaze:'you',cups:6,full:1,hand:'none',mood:{kalo:'laugh',vlado:'laugh'},alt:'Компанията чака отговора ти.'},
+   h:'Какво правиш?',noBtns:1,
+   html:`${timerOn?'<div class="timer" aria-hidden="true"><i id="ti"></i></div>':''}<div class="hand">${OPTS.map((o,i)=>`<button type="button" class="card${seen.has(o.id)?' seen':''}" data-o="${o.id}"><span class="k">${i+1}</span><b>${o.b}</b><small>${o.s}</small></button>`).join('')}</div><p class="hint" id="th">${timerOn?'Таймерът е само за усещане. Когато свърши, пак можеш да избереш спокойно.':'Няма таймер. Помисли колкото ти трябва.'}</p>`});
+   panel.querySelectorAll('.card').forEach(c=>c.onclick=()=>pick(c.dataset.o));
+   onNext=null;
+   if(timerOn){const t0=Date.now(),T=10000;timerId=setInterval(()=>{const r=Math.max(0,1-(Date.now()-t0)/T);const ti=$('#ti');if(ti)ti.style.width=r*100+'%';if(r===0){clearInterval(timerId);$('#th').textContent='Времето изтече, но решението е твое. В истинския живот също можеш да кажеш „чакай" и да помислиш.';}},100);}
+ },
+ // а) играе
+ a1:()=>frame({step:2,time:'22:32',place:'Рунд 1',sc:{gaze:'you',allmood:'laugh',cups:5,full:1,hand:'shot',alt:'Държиш шот. Всички се смеят и ръкопляскат.'},
+   bub:[{who:'Влад',t:'Ееее! Следващ рунд!',x:56,y:16}],h:'Пиеш. Минава леко.',p:'Всички викат. Играта продължава.',next:()=>S.a2()}),
+ a2:()=>frame({step:2,time:'23:00',place:'Рунд 7',sc:{gaze:'table',cups:2,full:1,blur:.6,alt:'По-късно. На масата са останали две пълни чашки.'},
+   h:'Изпитото и усетеното не съвпадат',p:'Алкохолът се усеща с няколко минути закъснение. При бързо пиене количеството се трупа, преди да разбереш.',
+   viz:bars([['Изпито','100','var(--signal)','4'],['Усещаш','30','var(--muted)','1']]),after:grow,next:()=>S.a3()}),
+ a3:()=>frame({step:2,time:'23:40',place:'Рунд 12',sc:{late:1,gaze:'away',cups:4,full:1,blur:1.6,tilt:-3,alt:'Стаята е размазана и наклонена.'},
+   pill:['По-рисков път','risk'],h:'Вече не ти решаваш кога да спреш. Решава играта.',p:'Не всяка такава вечер свършва зле. Но с всеки бърз шот рискът расте.',
+   btns:[{t:'Защо е така?',go:()=>S.expert(),cls:'btn--go'},{t:'Друг избор',go:()=>S.choose()}]}),
+ // б) сок
+ b1:()=>frame({step:2,time:'22:32',place:'Рунд 1',sc:{gaze:'you',cups:6,full:1,hand:'juice',mood:{kalo:'o',mira:'laugh'},alt:'Държиш чаша сок. Калоян е изненадан.'},
+   bub:[{who:'Калоян',t:'Сок? Сериозно?',x:34,y:14},{me:1,who:'Ти',t:'Сок. Давай нататък.',x:30,y:56}],
+   h:'Наливаш си сок и оставаш в играта.',p:'Някой подхвърля шега. Ти се засмиваш.',next:()=>S.b2()}),
+ b2:()=>frame({step:2,time:'22:45',place:'Рунд 5',sc:{gaze:'each',allmood:'laugh',cups:3,full:1,juice:1,music:1,alt:'Компанията се смее помежду си. Никой не гледа чашата ти.'},
+   h:'Колко души гледат чашата ти?',p:'След десетина минути никой не помни какво има в нея.',
+   viz:bars([['22:32','100','var(--amber)','4'],['22:38','40','var(--amber)','1'],['22:45','2','var(--amber)','0']]),after:grow,next:()=>S.b3()}),
+ b3:()=>frame({step:2,time:'01:10',place:'Тръгваш си',sc:{late:1,gaze:'you',mood:{mira:'laugh',vlado:'laugh'},juice:1,alt:'Късно е. Приятелите ти махат за довиждане.'},
+   bub:[{who:'Мира',t:'Пиши като се прибереш!',x:6,y:16}],
+   pill:['По-защитен път','protective'],h:'Беше част от купона. И ще помниш цялата вечер.',p:'Прибираш се спокойно. Ако на някого стане зле, ти си човекът, който може да помогне.',
+   btns:[{t:'Защо е така?',go:()=>S.expert(),cls:'btn--go'},{t:'Друг избор',go:()=>S.choose()}]}),
+ // в) само два
+ c1:()=>frame({step:2,time:'22:32',place:'Рунд 1',sc:{gaze:'you',allmood:'laugh',cups:5,full:1,hand:'shot',alt:'Държиш шот и казваш, че ще пиеш само два.'},
+   bub:[{me:1,who:'Ти',t:'Добре, но само два и спирам.',x:30,y:56},{who:'Дени',t:'Ок, ок.',x:56,y:14}],
+   h:'Имаш план: само два.',viz:`<div class="viz"><span>Планът ти</span><div class="shots"><i class="plan"></i><i class="plan"></i></div></div>`,next:()=>S.c2()}),
+ c2:()=>frame({step:2,time:'23:10',place:'Рунд 9',sc:{gaze:'you',allmood:'laugh',cups:3,full:1,blur:.8,alt:'По-късно, сцената е леко размазана.'},
+   bub:[{who:'Влад',t:'Последен, за сбогом!',x:50,y:16}],
+   h:'Планът го изпълнява вече пийнал човек.',p:'Алкохолът първо отслабва точно преценката, с която смяташ да спреш.',
+   viz:`<div class="viz"><span>Планът ти</span><div class="shots"><i class="plan"></i><i class="plan"></i></div><span>Изпито досега</span><div class="shots" id="act"><i></i><i></i><i></i><i></i></div></div>`+bars([['Преценка','45','var(--indigo)','']]),
+   after:()=>{grow();const s=[...panel.querySelectorAll('#act i')];s.forEach((x,k)=>later(()=>x.classList.add('on'),300+k*400));},next:()=>S.c3()}),
+ c3:()=>frame({step:2,time:'23:40',place:'Рунд 12',sc:{late:1,gaze:'each',cups:4,full:1,blur:1,alt:'Късно е. Компанията продължава играта.'},
+   pill:['Смесен резултат','mixed'],h:'Понякога се получава. Често не.',p:'„Само два" звучи разумно, но в игра с шотове броят рядко го решаваш ти.',
+   btns:[{t:'Защо е така?',go:()=>S.expert(),cls:'btn--go'},{t:'Друг избор',go:()=>S.choose()}]}),
+ expert:()=>frame({step:3,time:'',place:'Здравни източници',sc:{late:1,gaze:'table',cups:0,alt:'Празна маса.'},
+   h:'Какво казват здравните източници?',
+   html:`<div class="scroll"><ul class="facts"><li><b>1</b><span>Алкохолът е психоактивно и токсично вещество, което може да доведе до зависимост. Няма употреба без риск.<sup class="rf">1</sup></span></li><li><b>2</b><span>Мозъкът се развива до около 25-годишна възраст и е особено уязвим към алкохола. Ранното начало увеличава риска от проблеми с алкохола по-късно.<sup class="rf">2</sup></span></li><li><b>3</b><span>В Европа алкохолът е причина за 1 от 4 смъртни случая на 19-24 години, най-често заради наранявания.<sup class="rf">2</sup></span></li><li><b>4</b><span>В България 46% от учениците на 15-16 години са пили през последния месец, а 13% са се напивали.<sup class="rf">3</sup></span></li></ul>${srcList(["who-alcohol-2024", "who-europe-alcohol-2024", "espad-2024"])}</div>`,
+   btns:[{t:'Към по-доброто решение',go:()=>S.better(),cls:'btn--go btn--wide'}]}),
+ better:()=>frame({step:4,time:'21:50',place:'Преди купона',sc:{gaze:'each',allmood:'laugh',music:1,hand:'none',alt:'Хол преди купона.'},
+   h:'Реши преди купона какво ще пиеш',p:'Не оставяй решението на масата. Избери си:',
+   html:`<div class="pick" id="pk"><button type="button" aria-pressed="false" data-d="juice">Сок</button><button type="button" aria-pressed="false" data-d="juice">Газирано</button><button type="button" aria-pressed="false" data-d="juice">Вода</button></div><p class="hint" id="pkh">Чаша в ръка значи по-малко предложения.</p>`,
+   after:()=>panel.querySelectorAll('#pk button').forEach(b=>b.onclick=()=>{panel.querySelectorAll('#pk button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');draw({gaze:'each',allmood:'laugh',music:1,hand:'juice',alt:'Държиш безалкохолно.'});$('#pkh').textContent='Готово. С чаша в ръка никой не ти налива.';}),
+   btns:[{t:'Още два съвета',go:()=>S.better2(),cls:'btn--go btn--wide'}]}),
+ better2:()=>frame({step:4,time:'',place:'По-добро решение',sc:{gaze:'each',allmood:'laugh',music:1,hand:'juice',alt:'Държиш безалкохолно сред компанията.'},
+   h:'Можеш да си на купона и без играта с шотове',
+   html:`<ul class="facts"><li><b>1</b>Избягвай игрите, в които някой друг решава колко и кога пиеш.</li><li><b>2</b><span>Ако някой не реагира: обади се на 112. Ако диша нормално, сложи го настрани и следи дишането. Ако не диша нормално, следвай указанията на оператора за сърдечен масаж.<sup class="rf">1,2</sup></span></li></ul>${srcList(["brc-first-aid", "erc-2025-first-aid"])}`,
+   btns:[{t:'Виж своя път',go:()=>S.end(),cls:'btn--ink btn--wide'}]}),
+ end:()=>{const N={a:['Играеш','risk','По-рисков път'],b:['Сок и оставаш','protective','По-защитен път'],c:['Само два','mixed','Смесен резултат']};
+   frame({step:4,time:'',place:'Твоят път',sc:{late:1,gaze:'you',mood:{mira:'laugh',vlado:'laugh'},alt:'Компанията.'},h:'Твоят път',
+   html:`<div class="viz">${path.map(id=>`<div class="row"><span>${N[id][0]}</span><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p class="hint">${seen.size<3?`Не си пробвал още ${3-seen.size}.`:'Видя и трите пътя.'}</p><div class="help">Ако някой не може да бъде събуден или диша неравномерно: <strong>112</strong>. Не го оставяй сам.</div>`,
+   btns:[{t:'Друг избор',go:()=>S.choose(),cls:'btn--go'},{t:'Отначало',go:()=>{seen.clear();path.length=0;S.i1();}}]});}
+};
+const OPTS=[{id:'a',b:'Играя',s:'„Няма да развалям купона."'},{id:'b',b:'Сок и оставам в играта',s:'„Сок. Давай нататък."'},{id:'c',b:'Само два и спирам',s:'„Добре, но само два."'}];
+function pick(id){clearInterval(timerId);seen.add(id);path.push(id);S[id+'1']();}
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
+  if((e.key==='Enter'||e.key==='ArrowRight')&&onNext){e.preventDefault();onNext();}
+  if(['1','2','3'].includes(e.key)&&panel.querySelector('.card')){pick(OPTS[+e.key-1].id);}
+});
+S.i1();
+})();
+</script>
+</body></html>
