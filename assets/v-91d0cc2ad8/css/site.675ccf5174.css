@@ -470,6 +470,9 @@ a.card__title:hover { text-decoration: underline; }
 .video-nav a span { font-size: 13px; color: var(--slate); }
 .video-nav__next { text-align: right; }
 .player__privacy { margin-block: 10px 20px; font-size: 14px; color: var(--slate); }
+.player__download { margin-block: 0 24px; }
+.player__download .btn { flex-wrap: wrap; column-gap: 8px; }
+.player__download span { font-weight: 400; opacity: .85; }
 .chapters li { display: flex; gap: 12px; padding-block: 6px; border-bottom: 1px solid var(--line); }
 .chapters span { font-variant-numeric: tabular-nums; font-weight: 700; }
 
