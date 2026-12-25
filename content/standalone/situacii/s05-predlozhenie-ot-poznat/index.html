@@ -309,8 +309,6 @@ const S={
 const A_=id=>[SOURCES[id].institution,SOURCES[id].title,SOURCES[id].year||'',SOURCES[id].url];
 const SRC={euda_mg:A_('euda-recreational-2022'),euda:A_('euda-mdma-2025'),brc:A_('brc-first-aid'),erc:A_('erc-2025-first-aid')};
 function SRCS(keys){return `<details class="srcd"><summary>Източници</summary><ol class="srcs">${keys.map(k=>`<li><a href="${SRC[k][3]}" target="_blank" rel="noopener">${SRC[k][1]}</a><span>${SRC[k][0]}${SRC[k][2]?', '+SRC[k][2]:''}</span></li>`).join('')}</ol></details>`;}
-/* вътрешно: статус на експертната проверка, не се показва */
-const REVIEW={status:'pending',name:null,qualification:null,checked_on:null,approved_on:null};
 const OPTS=[{id:'a',t:'Вземам го',s:'„Ще реша после дали да го ползвам."'},{id:'b',t:'Казвам твърдо „не"',s:'и се връщам при приятелите си'},{id:'c',t:'„Може би по-късно"',s:'за да не го обидя'}];
 function pick(id){seen.add(id);path.push(id);S[id+'1']();}
 document.addEventListener('keydown',e=>{

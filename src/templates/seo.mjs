@@ -228,7 +228,7 @@ function isoSeconds(dur) {
 // robots.txt: работната версия е изцяло забранена; при индексиране - всички, вкл. AI търсачките.
 export function robots(ctx) {
   const cfg = ctx.cfg;
-  if (!cfg.indexing) return `# Работна версия: сайтът още не е публикуван официално (site.config.json -> indexing: false).\nUser-agent: *\nDisallow: /\n`;
+  if (!cfg.indexing) return `User-agent: *\nDisallow: /\n`;
   const ai = cfg.seo?.aiCrawlers ?? 'allow';
   const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bingbot'];
   const rule = ai === 'allow' ? 'Allow: /' : 'Disallow: /';
