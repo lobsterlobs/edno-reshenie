@@ -6,7 +6,7 @@
       "title": "Видове психоактивни вещества",
       "file": "01-vidove.html",
       "description": "Какво представляват и как действат най-често срещаните вещества.",
-      "updated": "2026-11-13",
+      "updated": "2026-12-26",
       "readMinutes": 8,
       "sources": [
         {
@@ -82,7 +82,7 @@
       "title": "Рискове и негативни последствия",
       "file": "02-riskove.html",
       "description": "Какво може да се случи веднага и какво се натрупва с времето.",
-      "updated": "2026-11-13",
+      "updated": "2026-12-26",
       "readMinutes": 7,
       "sources": [
         {
@@ -169,6 +169,11 @@
           "url": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
           "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly (31.01.2025)",
           "note": ". Centers for Disease Control and Prevention (CDC), САЩ."
+        },
+        {
+          "url": "https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-dangers-of-alcohol-overdose",
+          "title": "Understanding the Dangers of Alcohol Overdose",
+          "note": ". National Institute on Alcohol Abuse and Alcoholism (NIAAA), САЩ."
         }
       ],
       "related": [
@@ -207,7 +212,7 @@
       "title": "Защитни фактори",
       "file": "03-zashtitni-faktori.html",
       "description": "Кое помага да се справяш, без да посягаш към вещества.",
-      "updated": "2026-11-13",
+      "updated": "2026-12-26",
       "readMinutes": 7,
       "sources": [
         {
@@ -234,6 +239,26 @@
           "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
           "title": "Physical activity (информационен лист, 4 ноември 2026)",
           "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832518/",
+          "title": "Extending weeknight sleep of delayed adolescents using weekend morning bright light and evening time management (Crowley и съавт.), Sleep 2022;46(1):zsac202",
+          "note": ". Sleep."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4658519/",
+          "title": "Developmental changes in sleep biology and potential effects on adolescent behavior and caffeine use (Carskadon, Tarokh), Nutr Rev 2014;72(Suppl 1):60-64",
+          "note": ". Nutrition Reviews."
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK566046/",
+          "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour (2020)",
+          "note": ". Световна здравна организация."
+        },
+        {
+          "url": "https://www.cdc.gov/physical-activity-basics/adding-children-adolescents/what-counts.html",
+          "title": "What Counts for Children and Teens",
+          "note": ". Centers for Disease Control and Prevention (CDC), САЩ."
         }
       ],
       "related": [
