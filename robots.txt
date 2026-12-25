@@ -1,3 +1,2 @@
-# Работна версия: сайтът още не е публикуван официално (site.config.json -> indexing: false).
 User-agent: *
 Disallow: /
