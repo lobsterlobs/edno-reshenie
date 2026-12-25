@@ -12,7 +12,7 @@ export function statsSetup(ctx) {
   const rel = `js/stats.${h}.js`;
   ctx.statsFiles = [[`${ctx.cfg.assetDir}/${rel}`, src]];
   const domains = (a.domains || [new URL(ctx.cfg.siteUrl).hostname]).join(',');
-  ctx.statsTag = (page) => `<script src="${ctx.asset(page, rel)}" data-endpoint="${a.endpoint}" data-domains="${domains}" defer></script>`;
+  ctx.statsTag = (page) => `<script src="${ctx.asset(page, rel)}" data-endpoint="${a.endpoint}" data-domains="${domains}" data-base="${ctx.basePath}" defer></script>`;
   // Дискретен публичен брояч във футъра: скрит, докато не дойде реално число от сървъра.
   if (a.publicCounter) ctx.counterHtml = '    <p class="site-footer__counter" data-stats-counter hidden>Посещения на сайта: <span data-stats-total></span></p>\n';
 }

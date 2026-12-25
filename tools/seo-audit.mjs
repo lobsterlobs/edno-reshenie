@@ -26,7 +26,7 @@ const decode = (s) => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/
 const meta = (h, k, v) => { const m = h.match(new RegExp(`<meta ${k}="${v}" content="([^"]*)"`)); return m ? decode(m[1]) : null; };
 const fileOfUrl = (u) => {
   if (!u.startsWith(cfg.siteUrl)) return null;
-  let p = decodeURI(u.slice(cfg.siteUrl.length)).split('#')[0];
+  let p = decodeURI(u.slice(cfg.siteUrl.length)).split('#')[0] || '/';
   if (p.endsWith('/')) p += 'index.html';
   return path.join(DIST, p);
 };
@@ -119,9 +119,10 @@ else {
 const R = (f) => JSON.parse(fs.readFileSync(path.resolve(DIST, '..', f), 'utf8'));
 const pub = (x) => !x.status || x.status === 'published';
 for (const v of R('content/videos.json').filter(pub)) {
-  for (const k of ['title', 'description', 'uploadDate', 'duration', 'poster', 'file', 'width', 'height']) if (!v[k]) E(`videos.json ${v.id}`, `липсва ${k}`);
+  for (const k of ['title', 'description', 'uploadDate', 'duration', 'poster', 'width', 'height']) if (!v[k]) E(`videos.json ${v.id}`, `липсва ${k}`);
+  if (!v.file && !v.youtube) E(`videos.json ${v.id}`, 'липсва file или youtube');
   if (!v.transcript?.length) Wn(`videos.json ${v.id}`, 'няма текст от видеото (transcript)');
-  if (!v.subtitles) Wn(`videos.json ${v.id}`, 'няма субтитри');
+  if (!v.subtitles && !v.youtube && !v.captionsInPicture) Wn(`videos.json ${v.id}`, 'няма субтитри');
   if (v.format === 'qa' && !R('content/qa.json').some((q) => q.video === v.id)) Wn(`videos.json ${v.id}`, 'видео-отговорът не е свързан с въпрос (qa.json -> video)');
 }
 for (const q of R('content/qa.json').filter(pub)) {

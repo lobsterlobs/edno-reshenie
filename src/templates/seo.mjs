@@ -209,7 +209,7 @@ export function sitemap(ctx, pages) {
     if (seg[0] === 'video' && d.by.video[seg[1]]) {
       const v = d.by.video[seg[1]];
       lastmod = v.updated || v.uploadDate;
-      extra = `\n    <video:video>\n      <video:thumbnail_loc>${U}/${A}/${v.poster}-2x.webp</video:thumbnail_loc>\n      <video:title>${x(v.title)}</video:title>\n      <video:description>${x(truncate(v.description, 2000))}</video:description>\n      <video:content_loc>${U}/${v.file}</video:content_loc>${v.duration ? `\n      <video:duration>${isoSeconds(v.duration)}</video:duration>` : ''}${v.uploadDate ? `\n      <video:publication_date>${v.uploadDate}</video:publication_date>` : ''}\n      <video:family_friendly>yes</video:family_friendly>\n    </video:video>`;
+      extra = `\n    <video:video>\n      <video:thumbnail_loc>${U}/${A}/${v.poster}-2x.webp</video:thumbnail_loc>\n      <video:title>${x(v.title)}</video:title>\n      <video:description>${x(truncate(v.description, 2000))}</video:description>\n      ${v.youtube ? `<video:player_loc>https://www.youtube-nocookie.com/embed/${v.youtube}</video:player_loc>` : `<video:content_loc>${U}/${v.file}</video:content_loc>`}${v.duration ? `\n      <video:duration>${isoSeconds(v.duration)}</video:duration>` : ''}${v.uploadDate ? `\n      <video:publication_date>${v.uploadDate}</video:publication_date>` : ''}\n      <video:family_friendly>yes</video:family_friendly>\n    </video:video>`;
     }
     if (seg[0] === 'vaprosi-i-otgovori' && d.by.qa[seg[1]]) lastmod = d.by.qa[seg[1]].updated;
     if (seg[0] === 'resursi' && d.by.visual[seg[1]]) {

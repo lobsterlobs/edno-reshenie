@@ -192,6 +192,13 @@ export function playerHtml(ctx, d, page, v) {
   // Вертикално видео (9:16) ползва оформлението на кратките видеа; хоризонталното - стандартния плейър (16:9).
   const cls = v.height > v.width ? 'player--short' : 'player--wide';
   const pw = v.width > v.height ? 640 : 360, ph = v.width > v.height ? 360 : 640;
+  if (v.youtube) {
+    return `<div class="player ${cls}" data-video="${v.youtube}" data-title="${v.title}">
+      <img class="player__poster" src="${ctx.asset(page, v.poster + '-2x.webp')}" alt="" width="${pw}" height="${ph}">
+      <button type="button" class="player__play" data-play><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Пусни видеото</span></button>
+    </div>
+    <p class="player__privacy">Видеото е в YouTube и се зарежда едва след като натиснеш „Пусни“. Тогава YouTube може да обработва технически данни по своите правила.</p>`;
+  }
   return `<div class="player ${cls}" data-video-file="${ctx.prefix(page.route) + v.file}" data-subtitles="${subtitlesAttr(ctx, page, v)}" data-width="${v.width}" data-height="${v.height}" data-title="${v.title}">
       <img class="player__poster" src="${ctx.asset(page, v.poster + '-2x.webp')}" alt="" width="${pw}" height="${ph}">
       <button type="button" class="player__play" data-play><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Пусни видеото</span></button>
@@ -236,7 +243,7 @@ export function videoPage(ctx, d, v, idx) {
     ${playerHtml(ctx, d, page, v)}
     ${v.download ? `<p class="player__download"><a class="btn btn--ink" href="${ctx.cfg.videoDownloads}${v.download.file}" download>Изтегли видеото <span>MP4, 1080x1920, ${v.download.size}</span></a></p>` : ''}
     ${v.afterPlayer || ''}
-    <noscript><p class="notice">За да гледаш видеото, е нужен включен JavaScript или <a href="${ctx.prefix(page.route) + v.file}">отвори файла директно</a>.</p></noscript>
+    <noscript><p class="notice">За да гледаш видеото, е нужен включен JavaScript или <a href="${v.youtube ? `https://www.youtube.com/watch?v=${v.youtube}` : ctx.prefix(page.route) + v.file}">${v.youtube ? 'отвори го в YouTube' : 'отвори файла директно'}</a>.</p></noscript>
     <div class="prose">
       <p>${v.description}</p>
       ${v.body || ''}
@@ -251,7 +258,7 @@ export function videoPage(ctx, d, v, idx) {
 </main>
 `;
   page.ld = [
-    { '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.description, thumbnailUrl: `${ctx.cfg.siteUrl}/${ctx.cfg.assetDir}/${v.poster}-2x.webp`, uploadDate: v.uploadDate, duration: v.duration, contentUrl: `${ctx.cfg.siteUrl}/${v.file}`, inLanguage: 'bg', isAccessibleForFree: true, publisher: publisher(ctx.site) },
+    { '@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.description, thumbnailUrl: `${ctx.cfg.siteUrl}/${ctx.cfg.assetDir}/${v.poster}-2x.webp`, uploadDate: v.uploadDate, duration: v.duration, ...(v.youtube ? { embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube}` } : { contentUrl: `${ctx.cfg.siteUrl}/${v.file}` }), inLanguage: 'bg', isAccessibleForFree: true, publisher: publisher(ctx.site) },
     crumbs(ctx.cfg, [['Начало', ''], ['Видео', 'video/'], [v.title, `video/${v.id}/`]]),
   ];
   return page;

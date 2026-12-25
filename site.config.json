@@ -1,10 +1,11 @@
 {
-  "siteUrl": "https://ednoreshenie.bg",
+  "siteUrl": "https://lobsterlobs.github.io/edno-reshenie",
   "assetDir": "assets/v-91d0cc2ad8",
   "videoDownloads": "https://github.com/lobsterlobs/edno-reshenie/raw/video-originali/",
   "indexing": false,
   "csp": "default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'self'; form-action 'none'",
   "_notes": {
+    "siteUrl": "Действащият адрес на сайта (canonical, споделяне, sitemap, llms.txt, регистър). След свързване на домейна се сменя САМО този ред на https://ednoreshenie.bg - всичко друго се обновява при сглобяване.",
     "indexing": "false = всички страници са noindex, nofollow (както сега). true = страниците се индексират, освен тези с robotsAlways.",
     "csp": "Политиката е възстановена наново (оригиналната не е запазена в частния линк). В режим preview не се вмъква.",
     "assetDir": "Папката с версия на изображенията. Запазена е същата като в частния линк, за да не се променят адресите.",
@@ -17,7 +18,8 @@
     "endpoint": "",
     "domains": [
       "ednoreshenie.bg",
-      "www.ednoreshenie.bg"
+      "www.ednoreshenie.bg",
+      "lobsterlobs.github.io"
     ],
     "publicCounter": true
   },

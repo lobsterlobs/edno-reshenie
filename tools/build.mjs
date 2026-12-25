@@ -13,6 +13,7 @@ import { renderPage } from '../src/templates/layout.mjs';
 import { collectPages } from '../src/templates/pages.mjs';
 import { sitemap, robots, llms, standaloneHead, enrichLd } from '../src/templates/seo.mjs';
 import { statsSetup } from '../src/templates/stats.mjs';
+import { registryFiles } from '../src/templates/registry.mjs';
 import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,7 +38,9 @@ function prefix(route) {
   return depth === 0 ? './' : '../'.repeat(depth);
 }
 // Страници с links: "absolute" (напр. 404) ползват адреси от корена, защото се показват на произволен адрес.
-const prefixOf = (page) => (page.links === 'absolute' ? '/' : prefix(page.route));
+// При GitHub Pages без собствен домейн коренът е /edno-reshenie/, затова основата идва от siteUrl.
+const basePath = mode === 'production' ? new URL(cfg.siteUrl).pathname.replace(/\/$/, '') : '';
+const prefixOf = (page) => (page.links === 'absolute' ? basePath + '/' : prefix(page.route));
 function link(page, route) {
   const target = route.replace(/^\//, '');
   const [p, hash] = target.split('#');
@@ -61,7 +64,7 @@ function script(name) {
   return scripts[name];
 }
 
-const ctx = { cfg, site, mode, css, link, asset, script, prefix, prefixOf, root: ROOT, readJSON, drafts: !!args.drafts };
+const ctx = { cfg, site, mode, css, link, asset, script, prefix, prefixOf, root: ROOT, readJSON, drafts: !!args.drafts, basePath };
 
 // Production: CSS като отделен файл с хеш в името; шрифтовете - отделни woff2 (кеш за целия сайт).
 let prodCss = null, fontByHash = {};
@@ -77,6 +80,9 @@ if (mode === 'production') {
     const origin = new URL(st.endpoint).origin;
     cfg.csp = cfg.csp.replace("connect-src 'self'", `connect-src 'self' ${origin}`);
   }
+  // CSP: плейърът на YouTube се разрешава само ако има публикуван тематичен епизод там.
+  const hasYt = readJSON('content/videos.json').some((v) => v.youtube && (args.drafts || !v.status || v.status === 'published'));
+  if (cfg.csp && hasYt) cfg.csp += '; frame-src https://www.youtube-nocookie.com';
   statsSetup(ctx);
   fontByHash = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'src/fonts')).map((f) => [crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'src/fonts', f))).digest('hex'), f]));
   ctx.enrich = (page) => enrichLd(ctx, { ...page, ld: [] });
@@ -150,11 +156,26 @@ function standaloneBase(page, html) {
     .replace('</head>', () => css + '</head>')
     .replace('<body>', () => `<body><a class="skip-link" href="#${id}">Към съдържанието</a>`);
 }
+// Production: последна обработка на всяка страница.
+// 1) Данните пишат адресите с бъдещия домейн; тук стават с действащия (siteUrl).
+// 2) CSP: вместо 'unsafe-inline' за скриптовете - точен код (sha256) на всеки вграден скрипт в страницата.
+const DOMAIN = 'https://ednoreshenie.bg';
+function finish(html) {
+  if (mode !== 'production') return html;
+  if (cfg.siteUrl !== DOMAIN) html = html.split(DOMAIN).join(cfg.siteUrl);
+  const hashes = new Set();
+  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/application\/(ld\+)?json/.test(m[1])) continue;
+    hashes.add(`'sha256-${crypto.createHash('sha256').update(m[2].replace(/\r\n?/g, '\n'), 'utf8').digest('base64')}'`);
+  }
+  return html.replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*?script-src 'self') 'unsafe-inline'/, (_, a) => [a, ...hashes].join(' '));
+}
 let count = 0;
 for (const page of pages) {
   let html = page.raw ?? renderPage(ctx, page);
   html = page.raw ? cleanLinks(html) : html;
   if (page.raw && mode === 'production') html = rawHeadSeo(page, html);
+  html = finish(html);
   const file = page.outFile || page.route + 'index.html';
   write(file, html);
   if (page.route === '' && mode === 'preview') write('nachalo.html', html);
@@ -164,6 +185,7 @@ for (const [rel, data] of extraFiles) write(rel, data);
 
 // ---------- технически файлове (само production) ----------
 if (mode === 'production') {
+  for (const [rel, data] of registryFiles(ctx)) write(rel, data);
   write('sitemap.xml', sitemap(ctx, pages.filter((p) => !p.raw || p.seoMeta)));
   write('robots.txt', robots(ctx));
   for (const [f, txt] of Object.entries(llms(ctx, pages))) write(f, txt);

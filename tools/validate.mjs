@@ -32,13 +32,16 @@ for (const s of scen) { checkThemes(`ситуация ${s.id}`, s.themes); if (!
 
 for (const v of videos) {
   const w = `видео ${v.id}`;
-  need(w, v, ['n', 'format', 'title', 'description', 'file', 'width', 'height', 'poster', 'uploadDate', 'duration']);
+  need(w, v, ['n', 'format', 'title', 'description', 'width', 'height', 'poster', 'uploadDate', 'duration']);
   if (!formats.has(v.format)) E(`${w}: непознат формат "${v.format}"`);
   if (v.status && !STATUS.has(v.status)) E(`${w}: непознат статус "${v.status}"`);
   checkThemes(w, v.themes); checkRelated(w, v.related);
   if (v.file && !exists('public/' + v.file)) E(`${w}: липсва файл ${v.file}`);
   if (v.subtitles && !exists('public/' + v.subtitles)) E(`${w}: липсват субтитри ${v.subtitles}`);
-  if (!v.subtitles) W(`${w}: няма субтитри (всички видеа досега са със субтитри)`);
+  if (!v.file === !v.youtube) E(`${w}: трябва да има точно едно от двете - "file" (файл в сайта) или "youtube" (11-знаков код)`);
+  if (v.youtube && !/^[A-Za-z0-9_-]{11}$/.test(v.youtube)) E(`${w}: невалиден код на YouTube "${v.youtube}"`);
+  if (v.youtube && (v.status || 'published') === 'published' && /без YouTube/.test(fs.readFileSync(path.join(ROOT, 'content/pages/pravna-informatsiya.html'), 'utf8'))) E(`${w}: преди публикуване „Правна информация“ трябва да се обнови (сега пише, че видеата са без YouTube)`);
+  if (!v.subtitles && !v.youtube && !v.captionsInPicture) W(`${w}: няма субтитри`);
   for (const sfx of ['.webp', '-2x.webp']) if (v.poster && !exists(`public/${v.poster}${sfx}`)) E(`${w}: липсва постер ${v.poster}${sfx}`);
   if (v.file && exists('public/' + v.file)) {
     const mb = fs.statSync(path.join(ROOT, 'public', v.file)).size / 1048576;
@@ -84,6 +87,7 @@ for (const c of chapters) {
 }
 
 // ---------- сглобеният сайт ----------
+const BASE = args.site ? '' : new URL(J('site.config.json').siteUrl).pathname.replace(/\/$/, '');
 const siteDir = path.resolve(ROOT, args.site || 'dist');
 // Фрази, които не трябва да се виждат публично (служебни бележки).
 const SERVICE = [/Работна версия/i, /Работен вариант/i, /работен текст/i, /Проверено на/i, /проверени на/i, /предстои експертна проверка/i, /Прототип/, /предстои да бъдат създадени/i];
@@ -104,7 +108,7 @@ if (fs.existsSync(siteDir)) {
       links++;
       const [p, hash] = u.split('#');
       if (p === '') { if (hash && !ids.has(decodeURIComponent(hash))) { W(`${f}: котва #${hash} не съществува`); } continue; }
-      let t = u.startsWith('/') ? p.slice(1) : path.posix.normalize(path.posix.join(path.posix.dirname(f), p));
+      let t = u.startsWith('/') ? (p + '/').startsWith(BASE + '/') ? p.slice(BASE.length + 1) : '!извън-сайта' + p : path.posix.normalize(path.posix.join(path.posix.dirname(f), p));
       t = t.replace(/^\.\/?/, '');
       if (p.endsWith('/') && t && !t.endsWith('/')) t += '/';
       if (t === '' || t.endsWith('/')) t += 'index.html';

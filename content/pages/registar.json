@@ -1,0 +1,25 @@
+{
+  "route": "registar/",
+  "productionOnly": true,
+  "searchable": false,
+  "section": "registar",
+  "navCurrent": null,
+  "tabCurrent": null,
+  "meta": {
+    "title": "Регистър на продуктите | ЕДНО РЕШЕНИЕ",
+    "description": "Всички продукти на платформата ЕДНО РЕШЕНИЕ с номер, категория, заглавие и постоянен линк.",
+    "canonical": "/registar/",
+    "ogType": "website",
+    "ogTitle": "Регистър на продуктите",
+    "ogImage": "/og/default.jpg",
+    "ogImageAlt": "ЕДНО РЕШЕНИЕ"
+  },
+  "robotsAlways": true,
+  "ld": [],
+  "script": "core",
+  "h1": "Регистър на продуктите",
+  "lead": "Номер, категория, заглавие и постоянен линк на всеки публикуван продукт. Списъкът се обновява автоматично.",
+  "extraHead": "<style>.registar{display:grid;gap:16px}.registar ul{list-style:disc;padding-left:24px}.registar table{width:100%;border-collapse:collapse;font-size:16px}.registar th,.registar td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}.registar td:first-child{white-space:nowrap;font-weight:700}.registar td a{overflow-wrap:anywhere}@media(max-width:759px){.registar thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.registar table,.registar tbody,.registar tr,.registar td{display:block}.registar tr{padding-block:12px;border-bottom:1px solid var(--line)}.registar td{padding:2px 0;border:0}}</style>",
+  "generator": "registryPage",
+  "_note": "Служебна страница за отчета. Не е в менюто и не се индексира."
+}

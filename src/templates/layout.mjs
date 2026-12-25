@@ -61,7 +61,7 @@ function head(ctx, page) {
     const v = cfg.verification || {};
     if (v.google) out += `<meta name="google-site-verification" content="${attr(v.google)}">\n`;
     if (v.bing) out += `<meta name="msvalidate.01" content="${attr(v.bing)}">\n`;
-    out += `<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">\n`;
+    out += `<link rel="alternate" type="text/plain" title="llms.txt" href="${ctx.prefixOf(page)}llms.txt">\n`;
   } else out += `<style>${ctx.css}</style>\n`;
   out += `<link rel="icon" href="${ctx.asset(page, 'img/favicon.svg')}" type="image/svg+xml">\n`;
   const lds = ctx.mode === 'production' ? enrichLd(ctx, page) : (page.ld || []);

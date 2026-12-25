@@ -10,8 +10,9 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGINS = "https://ednoreshenie.bg,https://www.ednoreshenie.bg"
-SITE_URL = "https://ednoreshenie.bg"
+ALLOWED_ORIGINS = "https://ednoreshenie.bg,https://www.ednoreshenie.bg,https://lobsterlobs.github.io"
+# Действащият адрес на сайта; след свързване на домейна: https://ednoreshenie.bg
+SITE_URL = "https://lobsterlobs.github.io/edno-reshenie"
 
 [[d1_databases]]
 binding = "DB"

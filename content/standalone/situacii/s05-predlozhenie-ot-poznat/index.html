@@ -35,7 +35,7 @@ h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
 .legend i{width:14px;height:14px;border-radius:4px}
 .phone{position:relative;height:min(840px,calc(100dvh - 48px));min-height:600px;border-radius:26px;overflow:hidden;background:var(--sheet);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;box-shadow:0 20px 50px -28px rgba(20,23,38,.6)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--night);color:#fff}
-.band{font-size:11px;font-weight:800;letter-spacing:.12em;background:var(--roof);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.band{font-size:11px;font-weight:800;letter-spacing:.12em;background:#C93A14;padding:3px 8px;border-radius:4px;white-space:nowrap}
 .dots{display:flex;gap:4px;flex:1}
 .dots i{height:3px;flex:1;border-radius:9px;background:#2F3655}
 .dots i.done{background:#fff}.dots i.now{background:var(--roof)}
@@ -134,7 +134,7 @@ function dots(i){$('#dots').querySelectorAll('i').forEach((x,k)=>x.className=k<i
 /* ---------- картата: 3D макета на фестивала, върху която героите вървят ----------
    Координатите са същите като в сцените по-долу (0..360 x 0..300). Картината покрива -60..420 x -130..430.
    Двата фона (по време на концерта и след него) са рендери от един 3D модел; хората, светлините и надписите се рисуват отгоре. */
-const PIN={me:['Ти','#E0451F'],fr:['Приятелите','#1F7A5A'],st:['Боян, познат','#4A5170']};
+const PIN={me:['Ти','#C93A14'],fr:['Приятелите','#1F7A5A'],st:['Боян, познат','#4A5170']};
 const INIT={me:'Ти',fr:'П',st:'Б'};
 const A='../../assets/v-91d0cc2ad8/img/experiences/', IM={};
 const map=document.getElementById('map'), cv=document.getElementById('scene'), g=cv.getContext('2d');

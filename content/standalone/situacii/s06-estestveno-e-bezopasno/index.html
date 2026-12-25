@@ -34,7 +34,7 @@ h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
 
 .phone{position:relative;height:min(860px,calc(100dvh - 48px));min-height:600px;border-radius:26px;overflow:hidden;background:var(--desk);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 20px 50px -28px rgba(20,23,38,.6)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#121318;color:#fff}
-.band{font-size:11px;font-weight:800;letter-spacing:.1em;background:var(--marker);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.band{font-size:11px;font-weight:800;letter-spacing:.1em;background:#D13125;padding:3px 8px;border-radius:4px;white-space:nowrap}
 .dots{display:flex;gap:4px;flex:1}
 .dots i{height:3px;flex:1;border-radius:9px;background:#343746}
 .dots i.done{background:#fff}.dots i.now{background:var(--marker)}
@@ -68,11 +68,11 @@ h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
 .ck.found:hover{background:none}
 .shead{display:flex;align-items:center;gap:9px;width:100%}
 .shead i{width:32px;height:32px;border-radius:50%;background:#6E7F5E;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:12px;flex:none}
-.shead span{display:grid;line-height:1.15}.shead b{font-size:14px}.shead small{font-size:11px;color:#777}
+.shead span{display:grid;line-height:1.15}.shead b{font-size:14px}.shead small{font-size:11px;color:#707070}
 .drawer{display:none;margin:8px 0 2px;background:#F4F4F7;border-radius:10px;padding:8px 10px;font-size:13px}
 .drawer.open{display:grid;gap:3px;animation:pop .25s ease-out}
 .drawer div{display:flex;justify-content:space-between;gap:10px}
-.drawer span{color:#777}.drawer b{text-align:right}
+.drawer span{color:#707070}.drawer b{text-align:right}
 .drawer b.no{color:var(--marker)}
 .img{position:relative;margin:10px 0;aspect-ratio:4/3;border-radius:10px;background:#DCDCDF;filter:grayscale(1);display:grid;place-items:center;overflow:hidden}
 .img svg{width:34%}
@@ -80,7 +80,7 @@ h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
 .bd.nat{left:5%;top:7%}.bd.law{right:5%;top:7%}.bd.lab{left:5%;bottom:7%}.bd.sale{right:5%;bottom:7%}
 .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font:900 15px/1 var(--f-sans);letter-spacing:.14em;color:rgba(30,30,40,.28);border:2px solid rgba(30,30,40,.22);padding:4px 10px;border-radius:6px;white-space:nowrap;pointer-events:none}
 .cap{font-size:14px;line-height:1.35}
-.meta{display:flex;gap:12px;align-items:center;font-size:12.5px;color:#777;font-weight:700;margin-top:6px}
+.meta{display:flex;gap:12px;align-items:center;font-size:12.5px;color:#707070;font-weight:700;margin-top:6px}
 .meta .ck{color:#3D4BA8;text-decoration:underline;text-underline-offset:3px}
 .cms{margin-top:8px;font-size:12.5px;color:#333;display:grid;gap:2px;width:100%}
 .cms em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--marker);background:var(--risk-soft);padding:0 5px;border-radius:4px;margin-left:4px;display:none}
@@ -95,7 +95,7 @@ h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
 .mini .h small{margin-left:auto;font-size:9.5px;color:#6A3CF0;background:#EEE6FE;padding:1px 5px;border-radius:5px}
 .mini .im{aspect-ratio:4/3;border-radius:6px;background:#DCDCDF;filter:grayscale(1);margin:6px 0;display:grid;place-items:center}
 .mini .im svg{width:30%}
-.mini .l{display:inline-block;margin-top:4px;font-weight:800;font-size:10.5px;padding:1px 6px;border-radius:5px;background:#F0F0F3;color:#777;transition:background .4s,color .4s}
+.mini .l{display:inline-block;margin-top:4px;font-weight:800;font-size:10.5px;padding:1px 6px;border-radius:5px;background:#F0F0F3;color:#707070;transition:background .4s,color .4s}
 .same .mini .l{background:var(--risk-soft);color:var(--risk)}
 .poke{position:sticky;bottom:8px;margin:10px auto 0;max-width:300px;z-index:7;background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 10px 22px -10px rgba(0,0,0,.6);animation:drop .35s ease-out}.poke b{display:block;font-size:11px;color:var(--muted)}
 .new{background:#16171E;color:#fff;border-radius:10px;padding:8px 11px;display:grid;gap:2px;font-size:14.5px;animation:pop .3s ease-out}.new b{font-size:11px;letter-spacing:.08em;color:var(--note)}.new sup{font-size:10px;color:#9A9DAD}
@@ -234,12 +234,12 @@ const CLUES={
 const KEYS=Object.keys(CLUES);
 const FOUND=[];
 const LEAF='<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M20 14 h80 l6 128 q-46 10 -92 0z" fill="#A98F6E"/><path d="M20 14 h80 v10 h-80z" fill="#8C7354"/><path d="M60 110 C60 84 70 68 86 58 C83 80 75 96 60 110z M60 110 C60 88 50 74 34 66 C37 86 47 100 60 110z" fill="#4A5E42" opacity=".8"/></svg>';
-const ck=(k,html,cls='',lab)=>`<button type="button" class="ck ${cls}" data-k="${k}" aria-label="Огради: ${lab}">${html}</button>`;
+const ck=(k,html,cls='',lab)=>`<button type="button" class="ck ${cls}" data-k="${k}"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Огради: ${lab}. </span>${html}</button>`;
 function shotHTML(){return `<div class="shot" id="shot"><span class="tape" aria-hidden="true"></span><span class="fic">ХУДОЖЕСТВЕН ПРИМЕР</span>
   <div class="sbar"><b>скрол</b><span>Препоръчано за теб</span></div>
   ${ck('acc','<span class="shead"><i>ТГ</i><span><b>tiha.gora.lab</b><small>Препоръчано · 2 ч.</small></span></span>','','профила, който е публикувал')}
   <div class="drawer" id="prof"><div><span>Профил създаден</span><b class="no">преди 21 дни</b></div><div><span>Публикации</span><b>3, всички с линк към магазин</b></div><div><span>Фирма, производител</span><b class="no">не са посочени</b></div></div>
-  <div class="img" role="img" aria-label="Снимка на кафяво пакетче с лист върху него.">${LEAF}
+  <div class="img" role="group" aria-label="Снимка на кафяво пакетче с лист върху него.">${LEAF}
     ${ck('nat','100% НАТУРАЛНО','bd nat','надписа „100% натурално“')}${ck('law','Законно','bd law','надписа „Законно“')}${ck('lab','✓ Лаб. тествано','bd lab','надписа „Лаб. тествано“')}${ck('sale','Само до 00:00','bd sale','надписа „Само до 00:00“')}<span class="wm" aria-hidden="true">ХУДОЖЕСТВЕН ПРИМЕР</span></div>
   <div class="cap"><b>tiha.gora.lab</b> Само растения, нула химия. Без последствия. Линк в профила.</div>
   <div class="meta"><span>♥ 12 хил.</span>${ck('info','ℹ За продукта','','връзката „За продукта“')}</div>
@@ -261,7 +261,7 @@ function ring(el,tag){
 function poke(w,txt){const c=desk.querySelector('.case');if(!c)return;c.querySelectorAll('.poke').forEach(x=>x.remove());c.insertAdjacentHTML('beforeend',`<div class="poke" role="status"><b>${w}</b>${txt}</div>`);const el=c.querySelector('.poke');setTimeout(()=>el&&el.remove(),3500);}
 function mark(k,el){
   if(FOUND.includes(k)){S.inv(k);return;}
-  FOUND.push(k);el.classList.add('found');el.setAttribute('aria-label',el.getAttribute('aria-label').replace('Огради','Оградено'));
+  FOUND.push(k);el.classList.add('found');el.firstElementChild.textContent=el.firstElementChild.textContent.replace('Огради','Оградено');
   const C=CLUES[k];if(C.open){const o=$('#'+C.open);o&&o.classList.add('open');}
   requestAnimationFrame(()=>ring(el,C.tag));
   const h=$('#dh');if(h){h.textContent=FOUND.length+' '+(FOUND.length===1?'УЛИКА':'УЛИКИ');h.classList.add('hot');}

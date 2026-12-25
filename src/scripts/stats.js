@@ -13,6 +13,9 @@
   var me = document.currentScript;
   if (!me || !window.fetch) return;
   var EP = (me.getAttribute('data-endpoint') || '').replace(/\/$/, '');
+  // Основа на адресите (напр. /edno-reshenie при GitHub Pages без домейн): маха се, за да са еднакви числата и след домейна.
+  var BASE = me.getAttribute('data-base') || '';
+  function clean(p) { p = p.replace(/index\.html$/, ''); return BASE && p.indexOf(BASE + '/') === 0 ? p.slice(BASE.length) : p; }
   var DOMAINS = (me.getAttribute('data-domains') || '').split(',');
   var host = location.hostname;
   var counter = document.querySelector('[data-stats-counter]');
@@ -39,7 +42,7 @@
   } catch (e) { /* без достъп до хранилище - продължава нормално */ }
   if (navigator.webdriver) return;                     // автоматизирани браузъри и тестове
 
-  var path = location.pathname.replace(/index\.html$/, '');
+  var path = clean(location.pathname);
   function send(o) {
     o.p = o.p || path;
     var body = JSON.stringify(o);
@@ -59,7 +62,7 @@
   function start() {
     // Начало на посещение = дошъл отвън (търсачка, социална мрежа, директно), а не от друга страница на сайта.
     var ref = '', from = '', entry = 1;
-    try { if (document.referrer) { var ru = new URL(document.referrer); ref = ru.hostname; if (ref === host) from = ru.pathname.replace(/index\.html$/, ''); } } catch (e) {}
+    try { if (document.referrer) { var ru = new URL(document.referrer); ref = ru.hostname; if (ref === host) from = clean(ru.pathname); } } catch (e) {}
     if (ref === host) entry = 0;
     var nt = navType();
     if (nt === 'reload' || nt === 'back_forward') { entry = 0; from = ''; }
@@ -96,6 +99,13 @@
     document.addEventListener('play', function (ev) {
       var el = ev.target; if (!el || el.tagName !== 'VIDEO' || started.has(el)) return;
       started.add(el); send({ t: 'vs', v: vid(el), d: device() });
+    }, true);
+    // Епизод от YouTube: отчита се само пускането (бутонът „Пусни“). Гледането докрай се вижда в YouTube Studio.
+    var ytStarted = false;
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-play]');
+      if (!b || ytStarted || !b.closest('[data-video]')) return;
+      ytStarted = true; send({ t: 'vs', v: path.split('/')[2] || 'youtube', d: device() });
     }, true);
     function maybeDone(ev) {
       var el = ev.target; if (!el || el.tagName !== 'VIDEO' || finished.has(el) || !started.has(el)) return;

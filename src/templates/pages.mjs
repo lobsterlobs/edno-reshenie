@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as F from './families.mjs';
 import * as H from './handbook.mjs';
+import * as R from './registry.mjs';
 import { buildSearchIndex } from './search.mjs';
 import { localize } from './util.mjs';
 
@@ -19,9 +20,9 @@ export function collectPages(ctx) {
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     const rec = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     if (rec.productionOnly && ctx.mode !== 'production') continue;
-    if (rec.generator) (F[rec.generator] || H[rec.generator])(ctx, d, rec);
+    if (rec.generator) (F[rec.generator] || H[rec.generator] || R[rec.generator])(ctx, d, rec);
     else rec.main = fs.readFileSync(path.join(ctx.root, 'content', rec.mainFile), 'utf8');
-    if (rec.links === 'root') rec.main = localize(ctx, rec, rec.main);
+    if (rec.links === 'root' || rec.links === 'absolute') rec.main = localize(ctx, rec, rec.main);
     rec.slugFile = f;
     rec.searchable = rec.searchable ?? !['', 'narachnik/pechat/', 'situacii/s01-veyp-na-praznik/'].includes(rec.route);
     pages.push(rec);

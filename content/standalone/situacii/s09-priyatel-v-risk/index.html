@@ -32,7 +32,7 @@ h1{font:700 40px/1.08 var(--f-serif);margin:4px 0 0}
 
 .phone{position:relative;height:min(860px,calc(100dvh - 48px));min-height:600px;border-radius:26px;overflow:hidden;background:var(--paper);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 20px 50px -28px rgba(20,23,38,.6)}
 .top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ink);color:#fff}
-.band{font-size:11px;font-weight:800;letter-spacing:.1em;background:#F2542D;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.band{font-size:11px;font-weight:800;letter-spacing:.1em;background:#C93A14;padding:3px 8px;border-radius:4px;white-space:nowrap}
 .dots{display:flex;gap:4px;flex:1}
 .dots i{height:3px;flex:1;border-radius:9px;background:#343746}
 .dots i.done{background:#fff}.dots i.now{background:#F2542D}
@@ -201,7 +201,7 @@ const EV=[
 const MEET=[4,9,11];
 let OPEN=new Set(), FORWARD=0, GAPS=new Set();
 const dayNum=i=>{const m=i<30?'09':'10';const d=i<30?i+1:i-29;return d;};
-function calHTML(weeks){let h=`<div class="cal" role="grid" aria-label="Календар"><span></span>${WD.map(w=>`<span class="wd">${w}</span>`).join('')}`;
+function calHTML(weeks){let h=`<div class="cal" role="group" aria-label="Календар"><span></span>${WD.map(w=>`<span class="wd">${w}</span>`).join('')}`;
   for(let w=0;w<weeks;w++){h+=`<span class="wk">${w<4?'Септ.':w<8?'Окт.':'Ноем.'}</span>`;
    for(let k=0;k<7;k++){const i=w*7+k;const e=EV.find(x=>x[0]===i);const today=i===53;
      if(e)h+=`<button type="button" class="d ev ${OPEN.has(i)?'open':''} ${today?'today':''}" data-i="${i}" aria-label="${dayNum(i)}-ти. ${OPEN.has(i)?e[1]:'Докосни, за да си спомниш.'}">${dayNum(i)}</button>`;
