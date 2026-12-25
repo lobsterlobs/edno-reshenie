@@ -122,16 +122,6 @@ function rawHeadSeo(page, html) {
   return standaloneBase(page, html.replace(/<\/head>/, () => block + '</head>'));
 }
 
-// Най-долният ред за финансирането в ситуации 2-10 (договор, чл. 4, ал. 4). Текстът е един за целия сайт:
-// content/site.json -> footer.legal[0]. Редът стои под ситуацията и не променя самата нея.
-function fundingLine(page, html) {
-  const text = site.footer.legal[0].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\d+(?:-\d+)+\/[\d.]+ г\./, '<span>$&</span>');
-  const tail = /(<\/(?:div|main)>)(\s*<script\b(?:(?!<script\b)[\s\S])*<\/body>)/;
-  if (!tail.test(html)) throw new Error(`${page.route}: няма място за реда за финансирането`);
-  const css = '<style>.fin{background:#12172B;box-shadow:0 0 0 100vmax #12172B;clip-path:inset(0 -100vmax -100vmax);color:#B9C0D9;margin:24px 0 0;padding:20px 24px calc(20px + env(safe-area-inset-bottom,0px));font:400 14px/1.5 var(--f-sans,system-ui,sans-serif);text-align:center}.fin p{max-width:760px;margin:0 auto}.fin span{white-space:nowrap}@media(max-width:860px){.fin{text-align:left}:has(.phone,.stage)>.fin{margin-top:0}}</style>\n';
-  return html.replace(tail, (_, a, b) => `${a}\n<footer class="fin"><p>${text}</p></footer>${b}`).replace('</head>', () => css + '</head>');
-}
-
 // Общата основа, която останалите страници получават от шаблона: CSP, икона, общи кеширани шрифтове,
 // връзка „Към съдържанието“, <main> и по-голяма зона за докосване на горните връзки (без видима промяна).
 function standaloneBase(page, html) {
@@ -165,7 +155,6 @@ for (const page of pages) {
   let html = page.raw ?? renderPage(ctx, page);
   html = page.raw ? cleanLinks(html) : html;
   if (page.raw && mode === 'production') html = rawHeadSeo(page, html);
-  if (page.raw && page.route.startsWith('situacii/')) html = fundingLine(page, html);
   const file = page.outFile || page.route + 'index.html';
   write(file, html);
   if (page.route === '' && mode === 'preview') write('nachalo.html', html);
