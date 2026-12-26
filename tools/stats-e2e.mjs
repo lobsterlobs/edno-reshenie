@@ -57,10 +57,10 @@ await page.click('[data-play]'); await page.waitForSelector('video'); await wait
 await page.evaluate(() => { const v = document.querySelector('video'); v.muted = true; v.play(); v.currentTime = Math.max(0, v.duration - 1); });
 await wait(2500);
 let { t, j } = await totals();
-ok('3 разглеждания (начало, въпроси, видео)', t.pv === 3, JSON.stringify(t));
+ok('3 преглеждания (начало, въпроси, видео)', t.pv === 3, JSON.stringify(t));
 ok('2 посещения (вътрешният преход не е ново посещение)', t.visit === 2);
 ok('видео: 1 стартиране, 1 гледане докрай', t.vstart === 1 && t.vdone === 1);
-ok('гледане докрай отчита ангажирано разглеждане', t.engaged === 1);
+ok('гледане докрай отчита ангажирано преглеждане', t.engaged === 1);
 const src = j.dims.filter((x) => x.metric === 'visit' && x.dim === 'source').map((x) => x.val).sort();
 ok('източници: direct и google.com', JSON.stringify(src) === JSON.stringify(['direct', 'google.com']), JSON.stringify(src));
 ok('няма грешки в конзолата (CSP и др.)', errors.length === 0, errors.join(' | '));
@@ -110,7 +110,20 @@ await mp.goto(SITE + '/?er-stats=off'); await wait(600);
 await mp.goto(SITE + '/kontakti/'); await wait(600);
 const before = t.pv;
 ({ t } = await totals());
-ok('?er-stats=off изключва браузъра на екипа', t.pv === before, `${before} -> ${t.pv}`);
+ok('?er-stats=off изключва този браузър', t.pv === before, `${before} -> ${t.pv}`);
+const oc = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: UAM }), op = await oc.newPage();
+const oreq = []; op.on('request', (q) => { if (q.url().startsWith(ST)) oreq.push(q.url()); });
+await op.goto(SITE + '/pravna-informatsiya/'); await wait(500);
+const stat = () => op.$eval('[data-stats-status]', (e) => (e.hidden ? '' : e.textContent));
+const s0 = await stat(); oreq.length = 0;
+await op.click('a[href^="?er-stats=off"]'); await wait(700);
+const s1t = await stat(), u1 = op.url(), ls1 = await op.evaluate(() => Object.entries(localStorage).join());
+await op.goto(SITE + '/video/'); await wait(700);
+ok('отказ от „Правна информация“: помни се и няма връзка с брояча', /включена\.$/.test(s0) && /изключена\.$/.test(s1t) && !u1.includes('er-stats') && ls1 === 'er-stats-off,1' && oreq.length === 0, [s0, s1t, u1, ls1, oreq.length].join(' | '));
+await op.goto(SITE + '/pravna-informatsiya/'); await op.click('a[href^="?er-stats=on"]'); await wait(700);
+ok('повторно включване: записът се изтрива и броенето тръгва', (await op.evaluate(() => localStorage.length)) === 0 && oreq.some((x) => x.endsWith('/e')));
+await op.screenshot({ path: '/tmp/prav-on.png', fullPage: true }); await oc.close();
+({ t } = await totals());
 
 // 5) Публичният брояч във футъра
 // нов посетител (без кеширан отговор от /public, който се кешира 5 минути)

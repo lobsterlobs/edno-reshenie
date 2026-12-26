@@ -45,7 +45,7 @@ export function adminPage({ siteUrl }) {
   <button class="p" type="button" id="go">Покажи</button>
 </section>
 <section class="kpis" id="kpis" aria-live="polite"></section>
-<section class="card"><h2>Във времето</h2><div class="legend"><span><i style="background:#F2542D"></i>Посещения</span><span><i style="background:#3D4BA8"></i>Разглеждания</span><span><i style="background:#B9C0D9"></i>Ангажирани разглеждания</span></div><div class="wrapx" id="chart"></div><div class="wrapx" id="ttable"></div></section>
+<section class="card"><h2>Във времето</h2><div class="legend"><span><i style="background:#F2542D"></i>Посещения</span><span><i style="background:#3D4BA8"></i>Преглеждания</span><span><i style="background:#B9C0D9"></i>Ангажирани преглеждания</span></div><div class="wrapx" id="chart"></div><div class="wrapx" id="ttable"></div></section>
 <section class="card reach"><h2>Обхват на млади хора: как да се чете</h2>
 <p class="note" id="reachtext"></p></section>
 <div class="grid2">
@@ -95,25 +95,25 @@ const title=(p)=>titles[p]?esc(titles[p])+'<br><small>'+esc(p)+'</small>':esc(p)
 function render(d){
  const tot={};for(const r of d.daily)tot[r.metric]=(tot[r.metric]||0)+r.n;
  if(d.from==='2000-01-01'&&d.firstDay)$('#from').value=d.firstDay;
- const K=[['visit','Посещения','main'],['pv','Разглеждания на страници'],['engaged','Ангажирани разглеждания'],['sstart','Започнати ситуации'],['sdone','Завършени ситуации'],['next','Преминавания към друг материал'],['vstart','Стартирани видеа'],['vdone','Видеа, гледани докрай'],['filtered','Филтриран автоматичен трафик']];
+ const K=[['visit','Посещения','main'],['pv','Преглеждания на страници'],['engaged','Ангажирани преглеждания'],['sstart','Започнати ситуации'],['sdone','Завършени ситуации'],['next','Преминавания към друг материал'],['vstart','Стартирани видеа'],['vdone','Видеа, гледани докрай'],['filtered','Филтриран автоматичен трафик']];
  $('#kpis').innerHTML=K.map(([m,l,c])=>'<div class="kpi '+(c||'')+'"><span>'+l+'</span><b>'+fmt(tot[m])+'</b></div>').join('');
  // време
  const g=$('#gran').value,B={};for(const r of d.daily){const k=bucket(r.day,g);(B[k]||={})[r.metric]=((B[k]||{})[r.metric]||0)+r.n;}
  const keys=Object.keys(B).sort();const max=Math.max(1,...keys.map(k=>Math.max(B[k].pv||0,B[k].visit||0)));
  const bw=Math.max(14,Math.min(48,Math.floor(900/Math.max(1,keys.length)))),H=180,W=Math.max(600,keys.length*bw+40);
- let svg='<svg width="'+W+'" height="'+(H+40)+'" role="img" aria-label="Посещения и разглеждания във времето">';
+ let svg='<svg width="'+W+'" height="'+(H+40)+'" role="img" aria-label="Посещения и преглеждания във времето">';
  keys.forEach((k,i)=>{const x=30+i*bw,v=B[k],h=(n)=>Math.round((n||0)/max*H);
-  svg+='<rect x="'+x+'" y="'+(H-h(v.pv))+'" width="'+(bw*.42)+'" height="'+h(v.pv)+'" fill="#3D4BA8"><title>'+k+': '+fmt(v.pv)+' разглеждания</title></rect>';
+  svg+='<rect x="'+x+'" y="'+(H-h(v.pv))+'" width="'+(bw*.42)+'" height="'+h(v.pv)+'" fill="#3D4BA8"><title>'+k+': '+fmt(v.pv)+' преглеждания</title></rect>';
   svg+='<rect x="'+(x+bw*.42)+'" y="'+(H-h(v.visit))+'" width="'+(bw*.42)+'" height="'+h(v.visit)+'" fill="#F2542D"><title>'+k+': '+fmt(v.visit)+' посещения</title></rect>';
   svg+='<rect x="'+x+'" y="'+(H-h(v.engaged))+'" width="'+(bw*.42)+'" height="2" fill="#B9C0D9"><title>'+k+': '+fmt(v.engaged)+' ангажирани</title></rect>';
   if(keys.length<=16||i%Math.ceil(keys.length/12)===0)svg+='<text x="'+x+'" y="'+(H+16)+'">'+esc(k.replace('седм. от ','').slice(g==='month'?0:5))+'</text>';});
  svg+='<line x1="28" x2="'+W+'" y1="'+H+'" y2="'+H+'" stroke="#D9DFEA"/><text x="0" y="10">'+fmt(max)+'</text></svg>';
  $('#chart').innerHTML=keys.length?svg:'<p class="empty">Няма данни за периода.</p>';
- $('#ttable').innerHTML=keys.length?table(['Период','Посещения','Разглеждания','Ангажирани','Започнати ситуации','Завършени ситуации','Стартирани видеа','Видеа докрай'],keys.map(k=>[esc(k),fmt(B[k].visit),fmt(B[k].pv),fmt(B[k].engaged),fmt(B[k].sstart),fmt(B[k].sdone),fmt(B[k].vstart),fmt(B[k].vdone)])):'';
+ $('#ttable').innerHTML=keys.length?table(['Период','Посещения','Преглеждания','Ангажирани','Започнати ситуации','Завършени ситуации','Стартирани видеа','Видеа докрай'],keys.map(k=>[esc(k),fmt(B[k].visit),fmt(B[k].pv),fmt(B[k].engaged),fmt(B[k].sstart),fmt(B[k].sdone),fmt(B[k].vstart),fmt(B[k].vdone)])):'';
  // разрези
  const by=(m,dim)=>d.dims.filter(r=>r.metric===m&&r.dim===dim);
  const eng=Object.fromEntries(by('engaged','path').map(r=>[r.val,r.n]));
- $('#pages').innerHTML=table(['Страница','Разглеждания','Ангажирани','Дял'],by('pv','path').slice(0,40).map(r=>[title(r.val),fmt(r.n),fmt(eng[r.val]),pct(eng[r.val]||0,r.n)]));
+ $('#pages').innerHTML=table(['Страница','Преглеждания','Ангажирани','Дял'],by('pv','path').slice(0,40).map(r=>[title(r.val),fmt(r.n),fmt(eng[r.val]),pct(eng[r.val]||0,r.n)]));
  const sd=Object.fromEntries(by('sdone','situation').map(r=>[r.val,r.n])),sn=Object.fromEntries(by('next','situation').map(r=>[r.val,r.n]));
  $('#situations').innerHTML=table(['Ситуация','Започнати','Завършени','Дял','Към друг'],by('sstart','situation').map(r=>[title('/situacii/'+r.val+'/'),fmt(r.n),fmt(sd[r.val]),pct(sd[r.val]||0,r.n),fmt(sn[r.val])]));
  const SEC={'situacii':'Ситуация','vaprosi-i-otgovori':'Въпрос','video':'Видео','narachnik':'Наръчник','resursi':'Визуализация','pomogni-na-priyatel':'Помогни на приятел'};
@@ -123,9 +123,9 @@ function render(d){
  const G={};for(const r of by('visit','source')){const k=group(r.val);(G[k]||=[0,[]]);G[k][0]+=r.n;G[k][1].push(r);}
  $('#sources').innerHTML=table(['Източник','Посещения','Дял'],Object.entries(G).sort((a,b)=>b[1][0]-a[1][0]).map(([k,[n,l]])=>['<b>'+k+'</b>'+(k==='Директно / приложения без източник'?'':'<br><small>'+l.slice(0,6).map(r=>esc(r.val.replace(/^utm:/,''))+' ('+fmt(r.n)+')').join(', ')+'</small>'),fmt(n),pct(n,tot.visit)]));
  const dv=Object.fromEntries(by('pv','device').map(r=>[r.val,r.n]));
- $('#devices').innerHTML=table(['Устройство','Посещения','Разглеждания','Дял на посещенията'],by('visit','device').map(r=>[DEV[r.val]||esc(r.val),fmt(r.n),fmt(dv[r.val]),pct(r.n,tot.visit)]));
+ $('#devices').innerHTML=table(['Устройство','Посещения','Преглеждания','Дял на посещенията'],by('visit','device').map(r=>[DEV[r.val]||esc(r.val),fmt(r.n),fmt(dv[r.val]),pct(r.n,tot.visit)]));
  $('#landing').innerHTML=table(['Входна страница','Посещения'],by('visit','landing').slice(0,15).map(r=>[title(r.val),fmt(r.n)]));
- $('#reachtext').innerHTML='<b>Посещения</b> ('+fmt(tot.visit)+') броят идванията на сайта отвън. <b>Разглеждания</b> ('+fmt(tot.pv)+') броят всяка отворена страница. <b>Ангажирани разглеждания</b> ('+fmt(tot.engaged)+') са страници, на които човекът е останал поне 30 секунди, стигнал е до края или е изгледал видео докрай. <b>Видеа докрай</b> ('+fmt(tot.vdone)+') са гледания на поне 90%.<br><br>Сайтът не използва бисквитки, идентификатори и отпечатъци, затова <b>не може да преброи уникални хора и не знае възрастта им</b>. Един човек може да направи няколко посещения, а едно устройство да се ползва от няколко души. За отчета „обхванати млади хора“ ангажираните разглеждания и гледанията докрай са най-близкият цифров показател, но се представят като оценка на ангажирания контакт, а не като брой лица.';
+ $('#reachtext').innerHTML='<b>Посещения</b> ('+fmt(tot.visit)+') броят идванията на сайта отвън. <b>Преглеждания</b> ('+fmt(tot.pv)+') броят всяка отворена страница. <b>Ангажирани преглеждания</b> ('+fmt(tot.engaged)+') са страници, на които човекът е останал поне 30 секунди, стигнал е до края или е изгледал видео докрай. <b>Видеа докрай</b> ('+fmt(tot.vdone)+') са гледания на поне 90%.<br><br>Сайтът не използва бисквитки, идентификатори и отпечатъци, затова <b>не може да преброи уникални хора и не знае възрастта им</b>. Един човек може да направи няколко посещения, а едно устройство да се ползва от няколко души. За отчета „обхванати млади хора“ ангажираните преглеждания и гледанията докрай са най-близкият цифров показател, но се представят като оценка на ангажирания контакт, а не като брой лица.';
 }
 preset('30');
 </script></body></html>`;

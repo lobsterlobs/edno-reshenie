@@ -9,6 +9,7 @@ import * as H from './handbook.mjs';
 import * as R from './registry.mjs';
 import { buildSearchIndex } from './search.mjs';
 import { localize } from './util.mjs';
+import { pickStatsText } from './stats.mjs';
 
 export function collectPages(ctx) {
   const d = F.makeData(ctx);
@@ -22,6 +23,8 @@ export function collectPages(ctx) {
     if (rec.productionOnly && ctx.mode !== 'production') continue;
     if (rec.generator) (F[rec.generator] || H[rec.generator] || R[rec.generator])(ctx, d, rec);
     else rec.main = fs.readFileSync(path.join(ctx.root, 'content', rec.mainFile), 'utf8');
+    // Текст според това дали статистиката е включена: <!-- stats:on --> ... / <!-- stats:off --> ... (виж stats.mjs).
+    rec.main = pickStatsText(ctx, rec.main);
     if (rec.links === 'root' || rec.links === 'absolute') rec.main = localize(ctx, rec, rec.main);
     rec.slugFile = f;
     rec.searchable = rec.searchable ?? !['', 'narachnik/pechat/', 'situacii/s01-veyp-na-praznik/'].includes(rec.route);

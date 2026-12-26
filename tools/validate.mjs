@@ -87,7 +87,7 @@ for (const c of chapters) {
 }
 
 // ---------- сглобеният сайт ----------
-const BASE = args.site ? '' : new URL(J('site.config.json').siteUrl).pathname.replace(/\/$/, '');
+const BASE = String(args.site || '').includes('preview') ? '' : new URL(J('site.config.json').siteUrl).pathname.replace(/\/$/, '');
 const siteDir = path.resolve(ROOT, args.site || 'dist');
 // Фрази, които не трябва да се виждат публично (служебни бележки).
 const SERVICE = [/Работна версия/i, /Работен вариант/i, /работен текст/i, /Проверено на/i, /проверени на/i, /предстои експертна проверка/i, /Прототип/, /предстои да бъдат създадени/i];

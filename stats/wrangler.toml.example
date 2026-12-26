@@ -9,6 +9,13 @@ compatibility_date = "2026-12-01"
 # Иначе работи и на адреса *.workers.dev, който Cloudflare дава.
 workers_dev = true
 
+# Без журнали на заявките: в тях влизат заглавията, включително IP адресът. „Правна информация“ разчита на това.
+[observability]
+enabled = false
+[observability.logs]
+enabled = false
+invocation_logs = false
+
 [vars]
 ALLOWED_ORIGINS = "https://ednoreshenie.bg,https://www.ednoreshenie.bg,https://lobsterlobs.github.io"
 # Действащият адрес на сайта; след свързване на домейна: https://ednoreshenie.bg

@@ -16,3 +16,12 @@ export function statsSetup(ctx) {
   // Дискретен публичен брояч във футъра: скрит, докато не дойде реално число от сървъра.
   if (a.publicCounter) ctx.counterHtml = '    <p class="site-footer__counter" data-stats-counter hidden>Посещения на сайта: <span data-stats-total></span></p>\n';
 }
+
+// Правният текст винаги отговаря на действителното състояние: остава само вариантът за включен или за изключен брояч.
+export function pickStatsText(ctx, html) {
+  const a = ctx.cfg.analytics || {};
+  const drop = ctx.mode === 'production' && a.enabled && a.endpoint ? 'off' : 'on';
+  return html
+    .replace(new RegExp(`<!-- stats:${drop} -->\\n[\\s\\S]*?<!-- /stats:${drop} -->\\n`, 'g'), '')
+    .replace(/<!-- \/?stats:(on|off) -->\n/g, '');
+}

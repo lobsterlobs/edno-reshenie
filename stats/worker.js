@@ -16,6 +16,7 @@ const ID_RE = /^[a-z0-9-]{1,80}$/;
 const DEVICES = ['mobile', 'tablet', 'desktop'];
 const RATE = new Map();                 // само в паметта на процеса; IP не се записва никъде
 const RATE_MAX = 240, RATE_WINDOW = 10 * 60 * 1000;
+let swept = 0;                          // адресите с изтекъл интервал се махат при следващите заявки
 
 const sofiaDay = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Sofia' }).format(d);
 const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...h } });
@@ -39,6 +40,7 @@ function normSource(ref, utm) {
 function ratelimited(ip) {
   if (!ip) return false;
   const now = Date.now();
+  if (now - swept > 60 * 1000) { swept = now; for (const [k, v] of RATE) if (now - v.t > RATE_WINDOW) RATE.delete(k); }
   const r = RATE.get(ip);
   if (!r || now - r.t > RATE_WINDOW) { RATE.set(ip, { t: now, n: 1 }); if (RATE.size > 50000) RATE.clear(); return false; }
   r.n++;
@@ -167,7 +169,7 @@ async function data(env, from, to) {
   const first = await env.DB.prepare("SELECT MIN(day) AS d FROM counts WHERE metric = 'visit'").first();
   return { from, to, firstDay: first?.d || null, daily: daily.results, dims: dims.results };
 }
-const METRICS = [['visit', 'Посещения'], ['pv', 'Разглеждания на страници'], ['engaged', 'Ангажирани разглеждания'], ['sstart', 'Започнати ситуации'], ['sdone', 'Завършени ситуации'], ['next', 'Преминавания към друг материал'], ['vstart', 'Стартирани видеа'], ['vdone', 'Изгледани видеа (90%+)'], ['filtered', 'Филтриран автоматичен трафик']];
+const METRICS = [['visit', 'Посещения'], ['pv', 'Преглеждания на страници'], ['engaged', 'Ангажирани преглеждания'], ['sstart', 'Започнати ситуации'], ['sdone', 'Завършени ситуации'], ['next', 'Преминавания към друг материал'], ['vstart', 'Стартирани видеа'], ['vdone', 'Изгледани видеа (90%+)'], ['filtered', 'Филтриран автоматичен трафик']];
 function csv(rows) {
   const q = (v) => { const s = String(v ?? ''); return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   return '\ufeff' + rows.map((r) => r.map(q).join(';')).join('\r\n') + '\r\n';

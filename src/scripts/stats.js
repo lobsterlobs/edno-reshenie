@@ -1,12 +1,12 @@
 /* ЕДНО РЕШЕНИЕ - статистика без бисквитки.
- * Не ползва бисквитки, не записва нищо в браузъра на посетителя, не създава идентификатори
+ * Не ползва бисквитки, не създава идентификатори; записва в браузъра само отказа, ако посетителят го избере,
  * и не събира цифрови отпечатъци. Изпраща само обобщаеми събития:
  *   pv  - разглеждане на страница (адрес, дали е начало на посещение, домейн на източника, вид устройство)
  *   en  - ангажирано разглеждане (поне 30 s видима страница или превъртане до края)
  *   ss  - започната интерактивна ситуация;  sc - стигнат последният ѝ етап
  *   vs  - стартирано видео;  vc - видео, изгледано поне 90%
  * Работи само на домейните от data-domains (работната версия и тестовете не се броят).
- * Изключване на собствения браузър (за екипа): отвори сайта с ?er-stats=off (включване: ?er-stats=on).
+ * Отказ в този браузър: ?er-stats=off (включване: ?er-stats=on) - връзките са в „Правна информация“; ползва се и от екипа.
  */
 (function () {
   'use strict';
@@ -31,15 +31,27 @@
     }).catch(function () {});
   }
   if (DOMAINS.indexOf(host) === -1) return;            // работна версия, localhost, тестове
-  showCounter();
 
-  // Изключване на браузъра на екипа (по желание, само на собствените устройства).
+  // Отказ от статистиката (за всеки посетител, от „Правна информация“). Помни се само в този браузър.
+  // При отказ няма никаква връзка с брояча - нито събития, нито общото число във футъра.
+  var off = false, saved = true, q = null;
   try {
-    var q = new URLSearchParams(location.search).get('er-stats');
-    if (q === 'off') localStorage.setItem('er-stats-off', '1');
+    q = new URLSearchParams(location.search).get('er-stats');
+    if (q === 'off') { off = true; localStorage.setItem('er-stats-off', '1'); }
     if (q === 'on') localStorage.removeItem('er-stats-off');
-    if (localStorage.getItem('er-stats-off') === '1') return;
-  } catch (e) { /* без достъп до хранилище - продължава нормално */ }
+    off = localStorage.getItem('er-stats-off') === '1';
+  } catch (e) { saved = false; }
+  if (q === 'off' || q === 'on') {                     // за да не се сподели адресът с настройката
+    try { var cu = new URL(location.href); cu.searchParams.delete('er-stats'); history.replaceState(history.state, '', cu.href); } catch (e) {}
+  }
+  var status = document.querySelector('[data-stats-status]');
+  if (status) {
+    status.textContent = off && !saved ? 'Браузърът не позволи отказът да се запомни. Статистиката е изключена само за това отваряне на страницата.'
+      : off ? 'В този браузър статистиката е изключена.' : 'В този браузър статистиката е включена.';
+    status.hidden = false;
+  }
+  if (off) return;
+  showCounter();
   if (navigator.webdriver) return;                     // автоматизирани браузъри и тестове
 
   var path = clean(location.pathname);
