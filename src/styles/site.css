@@ -652,8 +652,13 @@ a.card__title:hover { text-decoration: underline; }
 
 /* ---------- Начална страница, вариант 2 ---------- */
 .nx-start { position: relative; display: grid; background: #0B0F26; color: var(--paper); overflow: hidden; min-height: calc(100svh - 65px - 61px); }
-.nx-start__img { position: absolute; top: 0; left: 0; width: 100%; height: 66%; object-fit: cover; object-position: 50% 30%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
-.nx-start__copy { position: relative; align-self: end; display: grid; gap: 14px; justify-items: start; padding-top: 37svh; padding-bottom: 24px; }
+.nx-start__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.nx-start { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.nx-start__3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
+.nx-start.is-3d .nx-start__3d { opacity: 1; }
+.nx-start::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 36%, rgba(11, 15, 38, 0.8) 52%, rgba(11, 15, 38, 0.96) 66%, #0B0F26 78%); }
+.nx-again { position: absolute; z-index: 2; top: 10px; right: 10px; min-height: 44px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 22px; background: rgba(11, 15, 38, 0.72); color: var(--paper); font: 600 15px/1.2 var(--sans); cursor: pointer; }
+.nx-start__copy { position: relative; z-index: 1; align-self: end; display: grid; gap: 14px; justify-items: start; padding-top: 37svh; padding-bottom: 24px; }
 .nx-start h1 { font-size: clamp(33px, 2.6vw + 23px, 64px); line-height: 1.04; }
 .nx-start p { max-width: 32em; font-size: 18px; color: #D3D8EA; }
 .nx-start .btn { margin-top: 4px; }
@@ -718,7 +723,8 @@ a.card__title:hover { text-decoration: underline; }
   .nx-try__grid, .nx-ask__grid { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
   .nx-strip { padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); }
   .nx-start { min-height: min(720px, calc(100svh - 72px)); align-items: center; }
-  .nx-start__img { left: auto; right: 0; width: 62%; height: 100%; object-position: 50% 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+  .nx-start__img { left: auto; right: 0; width: 62%; }
+  .nx-start::after { background: linear-gradient(90deg, #0B0F26 14%, rgba(11, 15, 38, 0.9) 42%, transparent 62%); }
   .nx-start__copy { align-self: center; padding-block: 48px; }
   .nx-start__copy > * { max-width: 560px; }
 }
