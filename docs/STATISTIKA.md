@@ -36,6 +36,8 @@
 Във футъра: „Общо посещения: N“. Показва се само когато услугата върне реално число (иначе е скрит). Обновява се до 5 минути.
 
 ## Включване (Cloudflare, безплатен план Workers Free)
+Състояние към 26.12.2026: инсталирана на https://ednoreshenie-stats.ednoreshenie.workers.dev, базата D1 е с юрисдикция ЕС, журналите са изключени. Стъпките по-долу са за ново инсталиране в друг профил (тогава `database_id` в `wrangler.toml` се сменя).
+
 1. Безплатен профил в Cloudflare. Не е нужен платен план.
 2. Отвори https://deploy.workers.cloudflare.com/?url=https://github.com/lobsterlobs/edno-reshenie/tree/main/stats и потвърди. Cloudflare прави копие на папка `stats/` като ново хранилище в GitHub профила, създава базата и таблиците (`migrations/`) и иска две тайни:
    - `ADMIN_PASSWORD` - паролата за админ панела;

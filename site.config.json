@@ -14,8 +14,8 @@
     "seo": "aiCrawlers: allow = AI търсачките (ChatGPT, Claude, Perplexity, Gemini и др.) могат да четат сайта; disallow = забранени. Важи само при indexing=true."
   },
   "analytics": {
-    "enabled": false,
-    "endpoint": "",
+    "enabled": true,
+    "endpoint": "https://ednoreshenie-stats.ednoreshenie.workers.dev",
     "domains": [
       "ednoreshenie.bg",
       "www.ednoreshenie.bg",
