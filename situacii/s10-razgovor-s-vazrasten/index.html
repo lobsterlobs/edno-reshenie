@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-3WooQIrm3vfeL3B8kojejSv9OsJL4L37+HD/qz4Bc8M='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-WS9WTOl0/HlNy2FQEQ5GSndVMcM5SkPiRI+QSEz1jFE='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -292,8 +292,8 @@ const S={
    btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
  end:()=>{const left=OPTS.filter(o=>!seen.has(o.id));setRoom({door:'open',who:0,notes:1});
    scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
-   html:`<ol class="path"><li><span>Почукване: „Добре ли си?“</span></li>${path.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}<li><span>Видя какво помага</span></li></ol>`+(left.length?'<p class="hint">Пробвай другите пътища.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
-   btns:[...left.map(o=>({t:'Пробвай: '+o.t,go:()=>{S.choose();S.pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
+   html:`<ol class="path"><li><span>Почукване: „Добре ли си?“</span></li>${path.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}<li><span>Видя какво помага</span></li></ol>`+(left.length?'<p class="hint">Виж и другите пътища.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.choose();S.pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
 };
 S.s1();
 })();

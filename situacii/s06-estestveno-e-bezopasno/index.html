@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-a6EFyi79ILascwWzQGJH1Zo4mlMh/n5uX+qpSqW3thc='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-d8E2L6fe5jhf4hsUCkfQjW5bpBN8jscQFp3vnuFrRAM='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -420,8 +420,8 @@ const S={
  end:()=>{const left=OPTS.filter(o=>!seen.has(o.id)),miss=KEYS.filter(k=>!FOUND.includes(k)).map(k=>CLUES[k].chip);
    scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
    html:`<ol class="path"><li><span>Разследва скрийншота<small>${FOUND.length} от ${KEYS.length} улики${miss.length?'. Пропусна: '+miss.join(', ').toLowerCase():''}</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Сравни рекламата с фактите<small>„Естествено“ не значи „безопасно“</small></span></li></ol>`+
-     (left.length?'<p class="hint">Пробвай и другите пътища. Всеки води до различна история.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
-   btns:[...left.map(o=>({t:'Пробвай: '+o.t,go:()=>{S.choose();pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;FOUND.length=0;tSeen.clear();S.s1();},cls:left.length?'':'go wide'}]});}
+     (left.length?'<p class="hint">Виж и другите пътища. Всеки води до различна история.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.choose();pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;FOUND.length=0;tSeen.clear();S.s1();},cls:left.length?'':'go wide'}]});}
 };
 function bindShot(){desk.querySelectorAll('.ck').forEach(b=>b.onclick=()=>mark(b.dataset.k,b));}
 function unbindShot(){desk.querySelectorAll('.ck').forEach(b=>{b.onclick=null;});}

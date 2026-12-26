@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-+TIX/eMcja4sJl5SnA47auZbrZK92h/pq18i3lYs08A='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-rLxKCON4dcIbEWTEglyRnicJtxpLA2ON2rcggTu0uxE='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -385,8 +385,8 @@ const S={
    html:`<ol class="path"><li><span>Купон, хапчета на масата, всички гледат<small>„С алкохол хваща двойно“</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Помогна на Ники</span></li></ol>`+
      `<div><p class="hint">Къде беше през нощта (последния път):</p><div class="trail">${TRAIL.map(r=>`<i style="background:${col[r]}" title="${RN[r]}">${RN[r].slice(0,1)}</i>`).join('')}</div></div>`+
      (MISSED.length?`<p class="hint">Пропусна: ${MISSED.slice(0,3).map(m=>m[0]+', '+m[1].toLowerCase()+': „'+m[2].replace(/<[^>]+>/g,'')+'“').join('; ')}.</p>`:'<p class="hint">Не пропусна нищо тревожно.</p>')+
-     (left.length?'<p class="hint">Пробвай другите пътища. Хората около теб реагират различно.</p>':''),
-   btns:[...left.map(o=>({t:'Пробвай: '+o.t,go:()=>{S.replay();S.pick(o.id);}})),{t:'Отначало',go:()=>{seenPaths.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
+     (left.length?'<p class="hint">Виж и другите пътища. Хората около теб реагират различно.</p>':''),
+   btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.replay();S.pick(o.id);}})),{t:'Отначало',go:()=>{seenPaths.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
 };
 /* в път „б": ако сам провериш балкона навреме, намираш Ники по-рано */
 S._onGo=r=>{if(S._p==='b'&&r==='B'&&!S._found&&LOG.B.some(l=>l.warn)&&!LOG.B.some(l=>l.t.startsWith('Ники не отговаря'))){S._found=1;
