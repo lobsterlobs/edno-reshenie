@@ -650,6 +650,79 @@ a.card__title:hover { text-decoration: underline; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+/* ---------- Начална страница, вариант 2 ---------- */
+.nx-start { position: relative; display: grid; background: #0B0F26; color: var(--paper); overflow: hidden; min-height: calc(100svh - 65px - 61px); }
+.nx-start__img { position: absolute; top: 0; left: 0; width: 100%; height: 66%; object-fit: cover; object-position: 50% 30%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.nx-start__copy { position: relative; align-self: end; display: grid; gap: 14px; justify-items: start; padding-top: 37svh; padding-bottom: 24px; }
+.nx-start h1 { font-size: clamp(33px, 2.6vw + 23px, 64px); line-height: 1.04; }
+.nx-start p { max-width: 32em; font-size: 18px; color: #D3D8EA; }
+.nx-start .btn { margin-top: 4px; }
+.nx-start :focus-visible, .nx-try :focus-visible, .nx-camp--spri :focus-visible { outline-color: var(--paper); }
+.nx-doors { padding-block: 44px; }
+.nx-doors h2 { margin-bottom: 18px; }
+.nx-doors ul { display: grid; gap: 12px; }
+.nx-door { display: grid; align-content: end; gap: 4px; min-height: 124px; padding: 18px 20px; border-radius: 18px; color: var(--ink); text-decoration: none; }
+.nx-door strong { font: 700 25px/1.1 var(--serif); }
+.nx-door span { font-size: 16px; line-height: 1.35; }
+.nx-door--a { background: var(--signal); }
+.nx-door--b { background: #C9CFF2; }
+.nx-door--c { background: var(--soft); }
+.nx-door:hover, .nx-door:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+.nx-try { background: var(--ink); color: var(--paper); padding-block: 48px; scroll-margin-top: 64px; }
+.nx-try__grid { display: grid; gap: 28px; }
+.nx-try h2 { font-size: clamp(28px, 2vw + 20px, 44px); margin-bottom: 14px; }
+.nx-try p { font-size: 18px; max-width: 33em; }
+.nx-try blockquote { margin-top: 18px; font: 700 clamp(23px, 1.4vw + 17px, 32px)/1.2 var(--serif); color: #FF9A7D; }
+.nx-try .nx-try__q { font-weight: 700; margin-bottom: 12px; }
+.nx-try__choices { display: grid; gap: 10px; }
+.nx-try__choices .hx__choice { color: var(--paper); text-decoration: none; }
+.nx-try__choices .hx__choice.is-chosen { color: var(--ink); }
+.nx-try__out > div { display: grid; gap: 12px; justify-items: start; margin-top: 18px; scroll-margin-bottom: 90px; }
+.nx-try .tone { color: var(--ink); font-size: 15px; }
+.nx-camps { display: grid; }
+.nx-camp { position: relative; display: grid; min-height: 560px; overflow: hidden; }
+.nx-camp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nx-camp__copy { position: relative; align-self: end; display: grid; gap: 8px; justify-items: start; padding: 120px max(var(--gutter), env(safe-area-inset-left, 0px)) 28px; }
+.nx-camp h2 { font-size: clamp(38px, 3vw + 26px, 64px); line-height: 1; }
+.nx-camp p { font-size: 20px; font-weight: 600; }
+.nx-camp .btn { margin-top: 8px; }
+.nx-camp--spri { color: var(--paper); background: #1A0B14; }
+.nx-camp--spri img { object-position: 50% 0; }
+.nx-camp--spri .nx-camp__copy { background: linear-gradient(transparent, rgba(14, 8, 20, 0.9) 48%); }
+.nx-camp--spri .btn { background: var(--paper); color: var(--ink); }
+.nx-camp--reshavash { color: var(--ink); background: #C9D2EE; }
+.nx-camp--reshavash img { object-position: 30% 0; }
+.nx-camp--reshavash .nx-camp__copy { background: linear-gradient(transparent, rgba(226, 232, 248, 0.94) 48%); }
+.nx-camp--reshavash .btn { background: var(--ink); color: var(--paper); }
+.nx-vids { padding-block: 44px 36px; }
+.nx-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; margin-bottom: 12px; }
+.nx-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px var(--gutter) 14px; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
+.nx-strip li { flex: 0 0 42vw; max-width: 220px; scroll-snap-align: start; }
+.nx-vid { display: grid; gap: 8px; color: var(--ink); text-decoration: none; }
+.nx-vid img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; background: var(--ink); }
+.nx-vid strong { font: 700 17px/1.2 var(--serif); }
+.nx-vid:hover strong { text-decoration: underline; text-underline-offset: 0.18em; }
+.nx-ask { background: var(--mist); padding-block: 44px; }
+.nx-ask__grid { display: grid; gap: 28px; }
+.nx-qs { border-top: 1px solid #C5CDDF; }
+.nx-qs a { display: flex; align-items: center; min-height: 60px; padding: 12px 0; border-bottom: 1px solid #C5CDDF; font: 700 18px/1.25 var(--serif); color: var(--ink); text-decoration: none; }
+.nx-qs a:hover { text-decoration: underline; }
+.nx-book { display: grid; align-content: end; gap: 6px; min-height: 170px; padding: 20px; border-radius: 18px; background: var(--indigo); color: var(--paper); text-decoration: none; }
+.nx-book strong { font: 700 25px/1.1 var(--serif); }
+@media (min-width: 760px) {
+  .nx-doors ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nx-door { min-height: 190px; }
+  .nx-camps { grid-template-columns: 1fr 1fr; }
+  .nx-camp { min-height: 680px; }
+  .nx-camp__copy { padding-inline: 40px; padding-bottom: 40px; }
+  .nx-try__grid, .nx-ask__grid { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .nx-strip { padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); }
+  .nx-start { min-height: min(720px, calc(100svh - 72px)); align-items: center; }
+  .nx-start__img { left: auto; right: 0; width: 62%; height: 100%; object-position: 50% 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+  .nx-start__copy { align-self: center; padding-block: 48px; }
+  .nx-start__copy > * { max-width: 560px; }
+}
+
 /* ---------- Печат (наръчник и текстови страници) ---------- */
 @media print {
   .site-header, .tabbar, .site-footer, .stage-banner, .skip-link, .share, .handbook__nav, .handbook__tools, .pager, .on-page, .filters, .search, .stage__actions, .sx, dialog, .help-button { display: none !important; }

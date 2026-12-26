@@ -36,7 +36,7 @@
       "email": "office@cppd.eu"
     }
   ],
-  "script": "home",
+  "script": "core",
   "mainFile": "pages/home.html",
   "links": "root"
 }

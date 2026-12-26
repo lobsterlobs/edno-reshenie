@@ -1,159 +1,93 @@
 <main id="main" tabindex="-1">
 
-<section class="hero">
-  <div class="hx" data-hero>
-  <canvas class="hx__canvas" aria-hidden="true"></canvas>
-  <div class="wrap hx__grid">
-    <div class="hx__copy">
-      <h1>Какво би направил ти?</h1>
-      <div class="hx__panel" data-hx="situation" tabindex="-1">
-        <p class="hx__kicker">Ситуация 1: Вейпът тръгва от ръка на ръка</p>
-        <p class="hx__text">Рожден ден на съученик. Няколко души излизат на терасата и един вейп тръгва от ръка на ръка. Стига до теб. Всички гледат, а някой вече снима стори.</p>
-        <blockquote class="hx__quote"><p>„Айде де, това е само пара с вкус на манго.“</p><footer>съученик</footer></blockquote>
-        <p class="hx__hint" data-hx-hint hidden>Избери отговор или плъзни оранжевата точка по един от пътищата.</p>
-      </div>
-      <div class="hx__panel" data-hx="consequence" data-node="c_a" tabindex="-1" hidden>
-        <h2>Какво може да последва</h2>
-        <p class="tone tone--risk">По-рисков път</p>
-        <p class="hx__text">Моментът минава и никой не коментира. Следващия път обаче ще е по-трудно да откажеш, защото вече веднъж си казал „да“. Редовната употреба може да започне и така: не с решение, а с поредица от „само този път“.</p>
-        <div class="hx__actions"><button type="button" class="btn btn--signal" data-hx-go="expert">Защо е така?</button><button type="button" class="btn btn--onink" data-hx-retry>Избери друго</button></div>
-      </div>
-      <div class="hx__panel" data-hx="consequence" data-node="c_b" tabindex="-1" hidden>
-        <h2>Какво може да последва</h2>
-        <p class="tone tone--protective">По-защитен път</p>
-        <p class="hx__text">Секунда неловко мълчание, после вейпът продължава нататък и разговорът се връща към друго. Повечето хора забравят за отказа ти много по-бързо, отколкото ти се струва в момента.</p>
-        <div class="hx__actions"><button type="button" class="btn btn--signal" data-hx-go="expert">Защо е така?</button><button type="button" class="btn btn--onink" data-hx-retry>Избери друго</button></div>
-      </div>
-      <div class="hx__panel" data-hx="consequence" data-node="c_c" tabindex="-1" hidden>
-        <h2>Какво може да последва</h2>
-        <p class="tone tone--mixed">Смесен резултат</p>
-        <p class="hx__text">Измъкваш се от ситуацията и това е напълно валиден ход. Оправданието обаче работи веднъж. Въпросът ще дойде пак и ще е по-лесно, ако имаш готов отговор, който не зависи от извинение.</p>
-        <div class="hx__actions"><button type="button" class="btn btn--signal" data-hx-go="expert">Защо е така?</button><button type="button" class="btn btn--onink" data-hx-retry>Избери друго</button></div>
-      </div>
-      <div class="hx__panel" data-hx="expert" tabindex="-1" hidden>
-        <h2>Какво казват здравните източници?</h2>
-        <p class="hx__text">Много вейпове съдържат никотин, а някои, обявени като „без никотин“, също се оказват с никотин. Никотинът води до силна зависимост и вреди на здравето. Това, което се вдишва, не е „само пара“, а аерозол с никотин и други токсични вещества. При децата и тийнейджърите никотинът вреди на развитието на мозъка. А „всички го правят“ не е вярно: 3 от 4 ученици на 15-16 години в България не са вейпвали през последния месец.</p>
-        <details class="sources"><summary>Източници</summary><ol><li><a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-e-cigarettes" rel="noopener" target="_blank">Tobacco: E-cigarettes (въпроси и отговори)</a><span>Световна здравна организация, 2024</span></li><li><a href="https://www.espad.org/sites/default/files/espad-report-2024.pdf" rel="noopener" target="_blank">ESPAD Report 2024 (данни за България)</a><span>ESPAD, 2024</span></li></ol></details>
-        <div class="hx__actions"><button type="button" class="btn btn--signal" data-hx-go="better">Кое е по-доброто решение?</button><button type="button" class="btn btn--onink" data-hx-retry>Избери друго</button></div>
-      </div>
-      <div class="hx__panel" data-hx="better" tabindex="-1" hidden>
-        <h2>По-добро решение</h2>
-        <p class="hx__text">Кратък и спокоен отказ, без обяснения, работи най-добре. Не дължиш причина на никого.</p>
-        <ul class="hx__list"><li>Кажи „Не, мерси“ и подай нататък, без да прекъсваш разговора.</li><li>Смени темата или застани до някого, който също не участва.</li><li>Ако натискът продължава, това говори за ситуацията, не за теб. Можеш да си тръгнеш.</li></ul>
-        <div class="hx__actions"><a class="btn btn--signal" href="/situacii/">Всичките 10 ситуации</a><button type="button" class="btn btn--onink" data-hx-retry>Избери друго</button></div>
-        <p class="hx__more"><a href="/situacii/s01-veyp-na-praznik/">Пълната ситуация със свързани материали</a></p>
-      </div>
-    </div>
-    <div class="hx__origin" data-hx-origin aria-hidden="true"></div>
-    <div class="hx__choices" role="group" aria-label="Възможни реакции">
-      <a class="hx__choice" href="/situacii/s01-veyp-na-praznik/" data-hx-choice="c_a" data-tone="risk"><span class="hx__letter" aria-hidden="true">А</span><span>Дръпвам веднъж, за да не изглеждам странно.</span></a>
-      <a class="hx__choice" href="/situacii/s01-veyp-na-praznik/" data-hx-choice="c_b" data-tone="protective"><span class="hx__letter" aria-hidden="true">Б</span><span>Казвам „не, мерси“ и го подавам нататък.</span></a>
-      <a class="hx__choice" href="/situacii/s01-veyp-na-praznik/" data-hx-choice="c_c" data-tone="mixed"><span class="hx__letter" aria-hidden="true">В</span><span>Измислям оправдание и се прибирам вътре.</span></a>
-    </div>
-  </div>
-  <span class="hx__handle" data-hx-handle aria-hidden="true"></span>
-</div>
-
-  <div class="wrap mechanism" id="kak-raboti">
-    <div class="mechanism__head">
-      <div>
-        <h2 class="mechanism__title">Как работи</h2>
-        <p class="hero__lead">Десет ситуации като тези, в които попадаш наистина. Избираш, виждаш какво може да последва и получаваш кратко обяснение. Без регистрация. Без оценки.</p>
-      </div>
-      <a class="btn btn--signal btn--large" href="/situacii/">Опитай ситуация</a>
-    </div>
-    <ol class="mechanism__steps">
-      <li data-hx-step="1"><a href="/za-proekta/#stapka-1"><span class="mechanism__n">1</span><strong>Ситуация</strong><span>Случка, близка до ежедневието ти.</span></a></li>
-      <li data-hx-step="2"><a href="/za-proekta/#stapka-2"><span class="mechanism__n">2</span><strong>Избор</strong><span>Три възможни реакции. Избираш една.</span></a></li>
-      <li data-hx-step="3"><a href="/za-proekta/#stapka-3"><span class="mechanism__n">3</span><strong>Последствие</strong><span>Какво може да последва от избора.</span></a></li>
-      <li data-hx-step="4"><a href="/za-proekta/#stapka-4"><span class="mechanism__n">4</span><strong>Обяснение</strong><span>Защо е така, накратко и с източници.</span></a></li>
-      <li data-hx-step="5"><a href="/za-proekta/#stapka-5"><span class="mechanism__n">5</span><strong>По-добро решение</strong><span>Конкретна по-безопасна реакция.</span></a></li>
-    </ol>
+<section class="nx-start">
+  <img class="nx-start__img" src="/assets/img/home/nachalo.webp" alt="" width="1080" height="1180" fetchpriority="high">
+  <div class="wrap nx-start__copy">
+    <h1>Един момент. Един&nbsp;избор. Едно по-добро решение.</h1>
+    <p>10 ситуации, в които може да попаднеш. Избираш какво да направиш и виждаш какво следва. За 15-19 години, без регистрация.</p>
+    <a class="btn btn--signal btn--large" href="#opitay">Опитай ситуация</a>
   </div>
 </section>
 
-<section class="band">
+<section class="nx-doors" aria-labelledby="nx-doors-t">
   <div class="wrap">
-    <div class="band__head">
-      <h2>Започни с една от тези</h2>
-      <a class="more-link" href="/situacii/">Всичките 10 ситуации</a>
-    </div>
-    <div class="grid grid--3"><a class="card card--scenario" href="/situacii/s01-veyp-na-praznik/" data-item data-a="vape pressure" data-search="вейпът тръгва от ръка на ръка вейп, натиск от връстници">
-  <img src="/assets/img/scenarios/s01-preview.webp" alt="" width="800" height="400" loading="lazy">
-  <span class="card__kicker">Ситуация 1</span>
-  <strong class="card__title">Вейпът тръгва от ръка на ръка</strong>
-  <span class="card__meta">Вейп, Натиск от връстници</span>
-</a>
-<a class="card card--scenario" href="/situacii/s05-predlozhenie-ot-poznat/" data-item data-a="drugs pressure" data-search="предложение от познат наркотични и други вещества, натиск от връстници">
-  <img src="/assets/img/scenarios/s05-preview.webp" alt="" width="800" height="400" loading="lazy">
-  <span class="card__kicker">Ситуация 5</span>
-  <strong class="card__title">Предложение от познат</strong>
-  <span class="card__meta">Наркотични и други вещества, Натиск от връстници</span>
-</a>
-<a class="card card--scenario" href="/situacii/s09-priyatel-v-risk/" data-item data-a="support" data-search="приятел, който се е променил подкрепа">
-  <img src="/assets/img/scenarios/s09-preview.webp" alt="" width="800" height="400" loading="lazy">
-  <span class="card__kicker">Ситуация 9</span>
-  <strong class="card__title">Приятел, който се е променил</strong>
-  <span class="card__meta">Подкрепа</span>
-</a></div>
+    <h2 id="nx-doors-t">С какво да започнеш?</h2>
+    <ul>
+      <li><a class="nx-door nx-door--a" href="/situacii/"><strong>Искам да опитам</strong><span>10 ситуации от купона, училището и чата</span></a></li>
+      <li><a class="nx-door nx-door--b" href="/vaprosi-i-otgovori/"><strong>Имам въпрос</strong><span>Кратки отговори на видео и в текст</span></a></li>
+      <li><a class="nx-door nx-door--c" href="/pomogni-na-priyatel/"><strong>Тревожа се за приятел</strong><span>Как да забележиш риска и как да започнеш разговора</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section class="band band--soft friend-banner">
-  <div class="wrap friend-banner__inner">
+<section class="nx-try" id="opitay">
+  <div class="wrap nx-try__grid">
     <div>
-      <h2>Тревожиш се за приятел?</h2>
-      <p>Четири стъпки: как да разпознаеш риска, как да започнеш разговора, какво да избегнеш и към кого да се обърнеш.</p>
+      <h2>Вейпът стига до теб</h2>
+      <p>Рожден ден на съученик. На терасата един вейп тръгва от ръка на ръка. Всички гледат, а някой вече снима стори.</p>
+      <blockquote>„Айде де, това е само пара с вкус на манго.“</blockquote>
     </div>
-    <a class="btn btn--ink btn--large" href="/pomogni-na-priyatel/">Помогни на приятел</a>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="band__head">
-      <h2>Кратки видеа</h2>
-      <a class="more-link" href="/video/">Видеобиблиотека</a>
-    </div>
-    <div class="grid grid--3 grid--shorts"><a class="card card--video card--short" href="/video/edno-reshenie-video-01-samo-vednazh/" data-item data-a="short" data-b="pressure" data-search="само веднъж. какво толкова? натиск от връстници">
-  <span class="card__poster"><img src="/assets/img/posters/edno-reshenie-video-01-samo-vednazh.webp" srcset="/assets/img/posters/edno-reshenie-video-01-samo-vednazh.webp 1x, /assets/img/posters/edno-reshenie-video-01-samo-vednazh-2x.webp 2x" alt="" width="360" height="640" loading="lazy"></span>
-  <span class="card__kicker">Видео 1</span>
-  <strong class="card__title">Само веднъж. Какво толкова?</strong>
-  <span class="card__meta">Със субтитри</span>
-</a>
-<a class="card card--video card--short" href="/video/edno-reshenie-video-04-tova-e-balon/" data-item data-a="short" data-b="n2o" data-search="това е балон. райски газ">
-  <span class="card__poster"><img src="/assets/img/posters/edno-reshenie-video-04-tova-e-balon.webp" srcset="/assets/img/posters/edno-reshenie-video-04-tova-e-balon.webp 1x, /assets/img/posters/edno-reshenie-video-04-tova-e-balon-2x.webp 2x" alt="" width="360" height="640" loading="lazy"></span>
-  <span class="card__kicker">Видео 4</span>
-  <strong class="card__title">Това е балон.</strong>
-  <span class="card__meta">Със субтитри</span>
-</a>
-<a class="card card--video card--short" href="/video/edno-reshenie-video-15-reshi-predi-kupona/" data-item data-a="short" data-b="pressure" data-search="реши преди купона натиск от връстници">
-  <span class="card__poster"><img src="/assets/img/posters/edno-reshenie-video-15-reshi-predi-kupona.webp" srcset="/assets/img/posters/edno-reshenie-video-15-reshi-predi-kupona.webp 1x, /assets/img/posters/edno-reshenie-video-15-reshi-predi-kupona-2x.webp 2x" alt="" width="360" height="640" loading="lazy"></span>
-  <span class="card__kicker">Видео 15</span>
-  <strong class="card__title">Реши преди купона</strong>
-  <span class="card__meta">Със субтитри</span>
-</a></div>
-    <ul class="link-list" style="margin-top:20px"><li><a href="/vaprosi-i-otgovori/#video-otgovori"><strong>Видео-отговори</strong><span>22 въпроса с кратък отговор</span></a></li><li><a href="/video/?format=spri"><strong>Спри за секунда</strong><span>Кампания, 5 видеа</span></a></li><li><a href="/video/?format=reshavash"><strong>Ти решаваш</strong><span>Кампания, 5 видеа</span></a></li></ul>
-  </div>
-</section>
-
-<section class="band band--mist">
-  <div class="wrap two-col">
     <div>
-      <div class="band__head">
-        <h2>Често задавани въпроси</h2>
-        <a class="more-link" href="/vaprosi-i-otgovori/">Всички въпроси</a>
+      <p class="nx-try__q">Какво би направил ти?</p>
+      <div class="nx-try__choices">
+        <a class="hx__choice" href="/situacii/s01-veyp-na-praznik/" data-nx="c_a"><span class="hx__letter" aria-hidden="true">А</span><span>Дръпвам веднъж, за да не изглеждам странно.</span></a><a class="hx__choice" href="/situacii/s01-veyp-na-praznik/" data-nx="c_b"><span class="hx__letter" aria-hidden="true">Б</span><span>Казвам „не, мерси“ и го подавам нататък.</span></a><a class="hx__choice" href="/situacii/s01-veyp-na-praznik/" data-nx="c_c"><span class="hx__letter" aria-hidden="true">В</span><span>Измислям оправдание и се прибирам вътре.</span></a>
       </div>
-      <ul class="link-list"><li><a href="/vaprosi-i-otgovori/#q-veyp-samo-para"><strong>Вярно ли е, че вейпът е „само пара“?</strong><span>Заблуди</span></a></li><li><a href="/vaprosi-i-otgovori/#q-kak-da-otkazha"><strong>Как да откажа, без да изглеждам странно?</strong><span>Търсене на подкрепа</span></a></li><li><a href="/vaprosi-i-otgovori/#q-priyatel"><strong>Притеснявам се за приятел. Как да започна разговора?</strong><span>Търсене на подкрепа</span></a></li></ul>
-    </div>
-    <div>
-      <div class="band__head">
-        <h2>От наръчника</h2>
-        <a class="more-link" href="/narachnik/">Целият наръчник</a>
+      <div class="nx-try__out" aria-live="polite">
+        <div data-nx-out="c_a" hidden><p class="tone tone--risk">По-рисков път</p><p>Моментът минава и никой не коментира. Следващия път обаче ще е по-трудно да откажеш, защото вече веднъж си казал „да“. Редовната употреба може да започне и така: не с решение, а с поредица от „само този път“.</p><a class="btn btn--signal" href="/situacii/s01-veyp-na-praznik/">Виж цялата ситуация</a></div><div data-nx-out="c_b" hidden><p class="tone tone--protective">По-защитен път</p><p>Секунда неловко мълчание, после вейпът продължава нататък и разговорът се връща към друго. Повечето хора забравят за отказа ти много по-бързо, отколкото ти се струва в момента.</p><a class="btn btn--signal" href="/situacii/s01-veyp-na-praznik/">Виж цялата ситуация</a></div><div data-nx-out="c_c" hidden><p class="tone tone--mixed">Смесен резултат</p><p>Измъкваш се от ситуацията и това е напълно валиден ход. Оправданието обаче работи веднъж. Въпросът ще дойде пак и ще е по-лесно, ако имаш готов отговор, който не зависи от извинение.</p><a class="btn btn--signal" href="/situacii/s01-veyp-na-praznik/">Виж цялата ситуация</a></div>
       </div>
-      <ul class="link-list"><li><a href="/narachnik/sotsialen-natisk/"><strong>Социален натиск</strong><span>Как да разпознаеш натиска и как да откажеш, без да губиш приятели.</span></a></li><li><a href="/narachnik/riskove/"><strong>Рискове и негативни последствия</strong><span>Какво може да се случи веднага и какво се натрупва с времето.</span></a></li><li><a href="/narachnik/podkrepa/"><strong>Търсене на подкрепа</strong><span>Кога, от кого и как да поискаш помощ за себе си или за приятел.</span></a></li></ul>
     </div>
+  </div>
+</section>
+
+<section class="nx-camps" aria-label="Двете кампании">
+  <article class="nx-camp nx-camp--spri">
+    <img src="/assets/img/home/spri.webp" alt="" width="1080" height="1400" loading="lazy">
+    <div class="nx-camp__copy">
+      <h2>Спри за секунда</h2>
+      <p>Понякога тя променя всичко.</p>
+      <a class="btn" href="/video/?format=spri">Гледай петте видеа</a>
+    </div>
+  </article>
+  <article class="nx-camp nx-camp--reshavash">
+    <img src="/assets/img/home/reshavash.webp" alt="" width="900" height="1167" loading="lazy">
+    <div class="nx-camp__copy">
+      <h2>Ти решаваш</h2>
+      <p>Можеш да спреш. И да завиеш.</p>
+      <a class="btn" href="/video/?format=reshavash">Гледай петте видеа</a>
+    </div>
+  </article>
+</section>
+
+<section class="nx-vids">
+  <div class="wrap nx-head">
+    <h2>Кратки видеа</h2>
+    <a class="more-link" href="/video/">Всички видеа</a>
+  </div>
+  <ul class="nx-strip" tabindex="0" aria-label="Кратки видеа, плъзгат се настрани">
+    <li><a class="nx-vid" href="/video/edno-reshenie-video-04-tova-e-balon/"><img src="/assets/img/posters/edno-reshenie-video-04-tova-e-balon-2x.webp" alt="" width="360" height="640" loading="lazy"><strong>Това е балон.</strong></a></li><li><a class="nx-vid" href="/video/edno-reshenie-video-14-ayde-de/"><img src="/assets/img/posters/edno-reshenie-video-14-ayde-de-2x.webp" alt="" width="360" height="640" loading="lazy"><strong>Айде де.</strong></a></li><li><a class="nx-vid" href="/video/edno-reshenie-video-11-ne-e-sashtiyat/"><img src="/assets/img/posters/edno-reshenie-video-11-ne-e-sashtiyat-2x.webp" alt="" width="360" height="640" loading="lazy"><strong>Не е същият</strong></a></li><li><a class="nx-vid" href="/video/edno-reshenie-video-01-samo-vednazh/"><img src="/assets/img/posters/edno-reshenie-video-01-samo-vednazh-2x.webp" alt="" width="360" height="640" loading="lazy"><strong>Само веднъж. Какво толкова?</strong></a></li><li><a class="nx-vid" href="/video/edno-reshenie-video-08-sled-tezhak-den/"><img src="/assets/img/posters/edno-reshenie-video-08-sled-tezhak-den-2x.webp" alt="" width="360" height="640" loading="lazy"><strong>След тежък ден</strong></a></li><li><a class="nx-vid" href="/video/edno-reshenie-video-15-reshi-predi-kupona/"><img src="/assets/img/posters/edno-reshenie-video-15-reshi-predi-kupona-2x.webp" alt="" width="360" height="640" loading="lazy"><strong>Реши преди купона</strong></a></li>
+  </ul>
+</section>
+
+<section class="nx-ask">
+  <div class="wrap nx-ask__grid">
+    <div>
+      <div class="nx-head"><h2>Питаш се и ти?</h2><a class="more-link" href="/vaprosi-i-otgovori/">Всички въпроси</a></div>
+      <ul class="nx-qs">
+        <li><a href="/video/qa-23-kak-da-otkazha/">Ако всичките ми приятели употребяват, как да откажа, без да ме изолират?</a></li><li><a href="/video/qa-04-ne-pomnyat/">Защо след купон някои хора не помнят нищо?</a></li><li><a href="/video/qa-13-razlichna-reaktsiya/">Как така един човек взима нещо и му няма нищо, а друг влиза в болница?</a></li><li><a href="/video/qa-02-rozov-kokain/">Какво е розов кокаин? Защо е розов?</a></li>
+      </ul>
+    </div>
+    <a class="nx-book" href="/narachnik/"><strong>Превантивен наръчник</strong><span>Рисковете, натискът и къде да потърсиш помощ, обяснени накратко и с източници.</span></a>
   </div>
 </section>
 
 </main>
+<script>
+document.querySelectorAll('[data-nx]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelectorAll('[data-nx]').forEach(function (b) { b.classList.toggle('is-chosen', b === a); b.classList.toggle('is-dim', b !== a); });
+    document.querySelectorAll('[data-nx-out]').forEach(function (o) { o.hidden = o.dataset.nxOut !== a.dataset.nx; });
+    document.querySelector('[data-nx-out="' + a.dataset.nx + '"]').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+});
+</script>
