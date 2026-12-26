@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://lobsterlobs.github.io/edno-reshenie/og/pravna-informatsiya.jpg">
 <meta name="twitter:image:alt" content="Правна информация - ЕДНО РЕШЕНИЕ">
 <meta name="theme-color" content="#12172B">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-KB4dlq1GilO1Tl2Uj129/sxIwKvezXdfUzGXP0xPQa4='; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-KB4dlq1GilO1Tl2Uj129/sxIwKvezXdfUzGXP0xPQa4='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 
 <link rel="preload" href="../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,6 +31,7 @@
 <link rel="alternate" type="text/plain" title="llms.txt" href="../llms.txt">
 <link rel="icon" href="../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Начало","item":"https://lobsterlobs.github.io/edno-reshenie/"},{"@type":"ListItem","position":2,"name":"Правна информация","item":"https://lobsterlobs.github.io/edno-reshenie/pravna-informatsiya/"}]}</script>
+<script src="../assets/v-91d0cc2ad8/js/stats.cf8549042f.js" data-endpoint="https://ednoreshenie-stats.ednoreshenie.workers.dev" data-domains="ednoreshenie.bg,www.ednoreshenie.bg,lobsterlobs.github.io" data-base="/edno-reshenie" defer></script>
 
 
 </head>
@@ -89,16 +90,23 @@
     <h3>Какво може да се обработва технически</h3>
     <ul>
       <li><strong>Хостинг.</strong> Сайтът се хоства в GitHub Pages, услуга на GitHub. При посещение GitHub записва IP адреса ти с цел сигурност и може да обработва и други технически данни, например час на заявката и вид на браузъра, по <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">своите правила за поверителност</a>. Ние не използваме тези данни.</li>
-      <li><strong>Статистика.</strong> Сайтът не използва услуга за статистика.</li>
+      <li><strong>Статистика.</strong> Сайтът има собствен брояч, който работи чрез Cloudflare. Подробностите са в <a href="#statistika">раздел „Статистика“</a>.</li>
       <li><strong>Видео.</strong> Видеата са файлове на самия сайт и се пускат направо в страницата, без YouTube или друга видео платформа. Видеото се зарежда едва след като натиснеш „Пусни“.</li>
       <li><strong>Изтегляне на видео.</strong> Бутонът „Изтегли видеото“ отваря файла в пълно качество от github.com. Там важат правилата на GitHub, който може да постави свои бисквитки.</li>
       <li><strong>Имейл.</strong> Ако ни пишеш, използваме адреса ти само за да ти отговорим.</li>
     </ul>
+    <h3 id="statistika">Статистика</h3>
+    <p>Броим посещенията, прегледаните страници, пусканията на видеа и използването на материалите, за да подобряваме сайта и да отчетем проекта пред Министерството на младежта и спорта. Пазим само общи числа по дни, с вид на устройството и откъде идва посещението.</p>
+    <p><strong>„Общо посещения“</strong> показва колко пъти някой е дошъл на сайта. Ако дойдеш пак, това е ново посещение. Числото не показва колко различни хора са били тук. Не можем да ги разпознаем: няма бисквитки за проследяване, идентификатори и профили.</p>
+    <p><strong>IP адрес.</strong> Броячът работи чрез Cloudflare, която получава IP адреса ти при връзката и обработва технически данни по <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">своите правила</a>. Нашата услуга го държи за кратко само в паметта, за да спира прекалено честите заявки, и проверява вида на браузъра, за да не брои автоматични програми. Не ги записваме в статистиката.</p>
+    <p><strong>Отказ.</strong> Можеш да <a href="?er-stats=off#statistika">изключиш статистиката в този браузър</a> или да я <a href="?er-stats=on#statistika">включиш отново</a>. Отказът се помни с един запис в самия браузър, а сайтът спира да се свързва с брояча.</p>
+    <p data-stats-status role="status" hidden></p>
     <h3>Твоите права</h3>
     <p>Имаш право да попиташ какви данни за теб се обработват, да поискаш поправка или изтриване и да подадеш жалба до Комисията за защита на личните данни.</p>
 
     <h2 id="biskvitki">Политика за бисквитките</h2>
     <p>Сайтът не поставя собствени бисквитки и не използва рекламни или проследяващи бисквитки. Затова няма банер за съгласие.</p>
+    <p>Сайтът записва нещо в браузъра ти само ако сам изключиш статистиката: една настройка, която помни отказа. Повече в <a href="#statistika">раздел „Статистика“</a>.</p>
     <p>Гледането на видео в сайта не поставя бисквитки. Ако натиснеш „Изтегли видеото“, се отваря github.com, който може да постави свои бисквитки. Ако не искаш това, гледай видеото в страницата или прочети текста под него.</p>
 
     <h2 id="dostapnost">Декларация за достъпност</h2>
@@ -158,6 +166,7 @@
     </div>
     <p>Проектът „Едно решение“ се финансира от Министерството на младежта и спорта.</p>
     <p>Съдържанието е информационно и не заменя консултация със специалист. При спешност се обади на 112.</p>
+    <p class="site-footer__counter" data-stats-counter hidden>Общо посещения: <span data-stats-total></span></p>
   </div>
 </footer>
 
