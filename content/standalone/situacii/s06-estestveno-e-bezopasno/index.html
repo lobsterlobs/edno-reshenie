@@ -396,8 +396,8 @@ const S={
  end:()=>{const left=OPTS.filter(o=>!seen.has(o.id)),miss=KEYS.filter(k=>!FOUND.includes(k)).map(k=>CLUES[k].chip);
    scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
    html:`<ol class="path"><li><span>Разследва скрийншота<small>${FOUND.length} от ${KEYS.length} улики${miss.length?'. Пропусна: '+miss.join(', ').toLowerCase():''}</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Сравни рекламата с фактите<small>„Естествено“ не значи „безопасно“</small></span></li></ol>`+
-     (left.length?'<p class="hint">Пробвай и другите пътища. Всеки води до различна история.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
-   btns:[...left.map(o=>({t:'Пробвай: '+o.t,go:()=>{S.choose();pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;FOUND.length=0;tSeen.clear();S.s1();},cls:left.length?'':'go wide'}]});}
+     (left.length?'<p class="hint">Виж и другите пътища. Всеки води до различна история.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.choose();pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;FOUND.length=0;tSeen.clear();S.s1();},cls:left.length?'':'go wide'}]});}
 };
 function bindShot(){desk.querySelectorAll('.ck').forEach(b=>b.onclick=()=>mark(b.dataset.k,b));}
 function unbindShot(){desk.querySelectorAll('.ck').forEach(b=>{b.onclick=null;});}
