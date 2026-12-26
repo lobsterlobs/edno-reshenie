@@ -106,7 +106,7 @@ if (fs.existsSync(siteDir)) {
       let u = m[1];
       if (/^(https?:|mailto:|tel:|data:|\$\{)/.test(u)) continue;
       links++;
-      const [p, hash] = u.split('#');
+      const hash = u.split('#')[1], p = u.split('#')[0].split('?')[0];   // ?настройка сочи към същата страница
       if (p === '') { if (hash && !ids.has(decodeURIComponent(hash))) { W(`${f}: котва #${hash} не съществува`); } continue; }
       let t = u.startsWith('/') ? (p + '/').startsWith(BASE + '/') ? p.slice(BASE.length + 1) : '!извън-сайта' + p : path.posix.normalize(path.posix.join(path.posix.dirname(f), p));
       t = t.replace(/^\.\/?/, '');
