@@ -8,5 +8,6 @@ dist-drafts/
 masters/
 dist-statstest/
 dist-live/
-stats/wrangler.toml
+stats/.dev.vars
+stats/.wrangler/
 stats-dev.sqlite

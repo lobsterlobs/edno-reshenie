@@ -51,7 +51,7 @@ src/
   scripts/*.min.js    JavaScript на страниците (готов, минифициран)
 tools/              build, validate, compare, pdf, visuals-png, serve; recover/ - скриптовете за възстановяване
 docs/               ръководства (виж по-долу)
-stats/              услугата за статистика (Cloudflare Worker + D1): worker.js, admin-page.js, schema.sql
+stats/              услугата за статистика (Cloudflare Worker + D1): worker.js, admin-page.js, migrations/
 public/og/          изображения за споделяне 1200x630 (tools/og.mjs)
 ```
 

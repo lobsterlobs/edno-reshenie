@@ -1,4 +1,4 @@
-# Cloudflare Worker за статистиката. Копирай като stats/wrangler.toml и попълни database_id.
+# Cloudflare Worker за статистиката. При инсталиране с бутона (docs/STATISTIKA.md) Cloudflare сам създава базата и попълва database_id.
 # Безплатният план Workers Free е достатъчен за начало (виж docs/STATISTIKA.md за лимитите).
 name = "ednoreshenie-stats"
 main = "worker.js"
@@ -24,7 +24,8 @@ SITE_URL = "https://lobsterlobs.github.io/edno-reshenie"
 [[d1_databases]]
 binding = "DB"
 database_name = "ednoreshenie-stats"
-database_id = "ПОПЪЛНИ-СЛЕД-wrangler-d1-create"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
 
 # Тайни (не се пишат тук):
 #   npx wrangler secret put ADMIN_PASSWORD

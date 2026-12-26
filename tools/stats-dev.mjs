@@ -11,7 +11,7 @@ import worker from '../stats/worker.js';
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')));
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const db = new DatabaseSync(args.db || ':memory:');
-db.exec(fs.readFileSync(path.join(ROOT, 'stats/schema.sql'), 'utf8'));
+db.exec(fs.readFileSync(path.join(ROOT, 'stats/migrations/0001_init.sql'), 'utf8'));
 
 // Минимален D1 интерфейс: prepare().bind().run()/all()/first(), batch().
 class Stmt {

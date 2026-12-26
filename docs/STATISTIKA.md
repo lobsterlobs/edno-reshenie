@@ -33,22 +33,19 @@
 `https://<адрес на услугата>/admin` - вход с парола (сесията е само за администратора, 8 часа). Периоди: 7 дни, 30 дни, месец, предходен месец, целият период или свободни дати; разбивка по дни, седмици и месеци. Експорт в CSV (отваря се директно в Excel): по дни, обобщение по показатели, всички броячи.
 
 ## Публичен брояч
-Във футъра: „Посещения на сайта: N“. Показва се само когато услугата върне реално число (иначе е скрит). Обновява се до 5 минути.
+Във футъра: „Общо посещения: N“. Показва се само когато услугата върне реално число (иначе е скрит). Обновява се до 5 минути.
 
-## Инсталиране (Cloudflare, безплатен план Workers Free)
-1. Профил в Cloudflare (безплатен). Не е нужен платен план.
-2. В папка `stats/`:
-   ```
-   npx wrangler login
-   npx wrangler d1 create ednoreshenie-stats          # копирай database_id в wrangler.toml
-   cp wrangler.toml.example wrangler.toml
-   npx wrangler d1 execute ednoreshenie-stats --remote --file=schema.sql
-   npx wrangler secret put ADMIN_PASSWORD
-   npx wrangler secret put SESSION_SECRET             # дълъг случаен низ
-   npx wrangler deploy
-   ```
-3. В `site.config.json`: `analytics.enabled: true`, `analytics.endpoint: "<адресът от deploy>"`. CSP-то се допълва автоматично.
-4. `npm run build` и публикуване на сайта.
+## Включване (Cloudflare, безплатен план Workers Free)
+1. Безплатен профил в Cloudflare. Не е нужен платен план.
+2. Отвори https://deploy.workers.cloudflare.com/?url=https://github.com/lobsterlobs/edno-reshenie/tree/main/stats и потвърди. Cloudflare прави копие на папка `stats/` като ново хранилище в GitHub профила, създава базата и таблиците (`migrations/`) и иска две тайни:
+   - `ADMIN_PASSWORD` - паролата за админ панела;
+   - `SESSION_SECRET` - дълъг случаен низ, поне 32 знака.
+   Стойностите се пишат само в Cloudflare. Без тях панелът не работи.
+3. Провери в таблото на Cloudflare, че журналите (Observability / Logs) са изключени.
+4. В `site.config.json`: `analytics.enabled: true`, `analytics.endpoint: "<адресът от Cloudflare>"`. CSP и „Правна информация“ се сменят сами. После `npm run build` и публикуване.
+5. Преди официалния старт: броячът да тръгне от 0 (`DELETE FROM counts;` в конзолата на D1), ако има пробни посещения.
+
+От компютър, вместо стъпка 2: в `stats/` `npm install`, `npx wrangler login`, `npx wrangler d1 create ednoreshenie-stats` (полученият `database_id` се записва в `wrangler.toml`), `npm run deploy`, после `npx wrangler secret put ADMIN_PASSWORD` и `npx wrangler secret put SESSION_SECRET`.
 
 Лимити на безплатния план (проверени на 21.12.2026 в документацията на Cloudflare): 100 000 заявки към Worker и 100 000 записани реда в D1 на ден. Едно посещение с 2-3 страници е около 15 записани реда, т.е. приблизително 6 000 посещения на ден. Ако лимитът се надхвърли, събитията за остатъка от деня се губят (не се таксува автоматично). При нужда - платен план след съгласуване.
 
@@ -57,7 +54,7 @@
 node tools/build.mjs --stats-test=http://localhost:8788 --out=dist-statstest
 node tools/serve.mjs dist-statstest 8080
 node tools/stats-dev.mjs                 # същият код, базата е в паметта (node:sqlite)
-CHROME=/usr/bin/google-chrome node tools/stats-e2e.mjs     # 26 автоматични проверки
+CHROME=/usr/bin/google-chrome node tools/stats-e2e.mjs     # автоматични проверки
 ```
 
 ## Текст за „Правна информация“

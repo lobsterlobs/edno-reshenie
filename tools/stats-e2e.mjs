@@ -136,6 +136,19 @@ const counter = await cp.evaluate(() => { const c = document.querySelector('[dat
 ok('броячът във футъра показва реалния брой посещения', !!counter && [t.visit, t.visit - 1].some((n) => counter.endsWith(' ' + n.toLocaleString('bg-BG'))), counter);
 await cp.screenshot({ path: '/tmp/footer.png', clip: await cp.evaluate(() => { const r = document.querySelector('.site-footer__legal').getBoundingClientRect(); return { x: 0, y: r.top + scrollY - 10, width: innerWidth, height: r.height + 30 }; }), fullPage: true });
 
+// 5б) Едно идване = едно посещение; вътрешните страници и презареждането не го увеличават; ново идване = +1
+const vc = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: UAM }), vp = await vc.newPage();
+const v0 = (await totals()).t.visit;
+await vp.goto(SITE + '/'); await wait(500);
+for (const q of ['a[href*="/situacii/"], a[href="situacii/"]', 'a[href*="narachnik/"]']) { await Promise.all([vp.waitForNavigation(), vp.evaluate((s) => document.querySelector(s).click(), q)]); await wait(500); }
+await vp.reload(); await wait(500);
+const v1 = (await totals()).t.visit;
+await vp.close(); const vp2 = await vc.newPage(); await vp2.goto(SITE + '/video/'); await wait(500);
+const v2 = (await totals()).t.visit;
+ok('„Общо посещения“: идване с 2 вътрешни страници и презареждане = 1, повторно идване = още 1', v1 - v0 === 1 && v2 - v1 === 1, [v0, v1, v2].join(' > '));
+ok('надписът е „Общо посещения“', /^Общо посещения: \d/.test(counter || ''), counter);
+await vc.close(); ({ t } = await totals());
+
 // 6) Ботове и чужди сайтове
 r = await fetch(`${ST}/e`, { method: 'POST', headers: { Origin: SITE, 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)' }, body: JSON.stringify({ t: 'pv', p: '/', e: 1, d: 'desktop' }) });
 r = await fetch(`${ST}/e`, { method: 'POST', headers: { Origin: 'https://spam.example', 'User-Agent': 'Mozilla/5.0 Chrome/120' }, body: JSON.stringify({ t: 'pv', p: '/', e: 1, d: 'desktop' }) });
