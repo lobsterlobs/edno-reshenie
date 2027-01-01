@@ -21,6 +21,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wrapx{overflow-x:auto}.note{font-size:13px;color:var(--slate)}.empty{color:var(--slate);padding:8px 0}
 svg text{font:11px system-ui;fill:var(--slate)}.legend{display:flex;gap:14px;font-size:13px;color:var(--slate)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .reach{border-left:4px solid var(--signal)}
+.dt{position:relative;display:block}.dt input[type=text]{width:136px;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2312172B' stroke-width='1.6'%3E%3Crect x='2' y='3' width='12' height='11' rx='1'/%3E%3Cpath d='M2 6.5h12M5 1v3M11 1v3'/%3E%3C/svg%3E") no-repeat right 10px center}
+.dt input[type=date]{position:absolute;right:0;top:0;width:34px;height:100%;padding:0;border:0;opacity:0;cursor:pointer}.dt input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.gen{flex-basis:100%;margin:0;font-size:14px}
 `;
 export function loginPage(msg) {
   return `<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Статистика - вход</title><style>${CSS}
@@ -40,9 +43,10 @@ export function adminPage({ siteUrl }) {
     <button type="button" data-preset="month">Този месец</button><button type="button" data-preset="prev">Предходен месец</button>
     <button type="button" data-preset="all">Целият период</button>
   </div>
-  <label>От<input type="date" id="from"></label><label>До<input type="date" id="to"></label>
+  <label for="from-t">От<span class="dt"><input type="text" id="from-t" inputmode="numeric" maxlength="10" placeholder="ДД.ММ.ГГГГ" autocomplete="off"><input type="date" id="from" tabindex="-1" aria-hidden="true"></span></label><label for="to-t">До<span class="dt"><input type="text" id="to-t" inputmode="numeric" maxlength="10" placeholder="ДД.ММ.ГГГГ" autocomplete="off"><input type="date" id="to" tabindex="-1" aria-hidden="true"></span></label>
   <label>Разбивка<select id="gran"><option value="day">по дни</option><option value="week">по седмици</option><option value="month">по месеци</option></select></label>
   <button class="p" type="button" id="go">Покажи</button>
+  <p class="gen" id="gen" aria-live="polite"></p>
 </section>
 <section class="kpis" id="kpis" aria-live="polite"></section>
 <section class="card"><h2>Във времето</h2><div class="legend"><span><i style="background:#F2542D"></i>Посещения</span><span><i style="background:#3D4BA8"></i>Преглеждания</span><span><i style="background:#B9C0D9"></i>Ангажирани преглеждания</span></div><div class="wrapx" id="chart"></div><div class="wrapx" id="ttable"></div></section>
@@ -69,6 +73,17 @@ const fmt=(n)=>Number(n||0).toLocaleString('bg-BG');
 const pct=(a,b)=>b?Math.round(a*100/b)+'%':'-';
 const esc=(s)=>String(s).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const iso=(d)=>d.toISOString().slice(0,10);
+// Дати: вътре ГГГГ-ММ-ДД, на екрана ДД.ММ.ГГГГ (без значение какъв е езикът на браузъра).
+const bg=(s)=>s.split('-').reverse().join('.');
+const bgKey=(k)=>k.startsWith('седм. от ')?'седм. от '+bg(k.slice(9)):bg(k);
+const stamp=(t)=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sofia',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));return p.day+'.'+p.month+'.'+p.year+'&nbsp;г., '+p.hour+':'+p.minute+'&nbsp;ч.';};
+const syncDates=()=>{for(const k of ['from','to'])$('#'+k+'-t').value=bg($('#'+k).value);};
+for(const k of ['from','to']){
+ $('#'+k).addEventListener('change',()=>{if(!$('#'+k).value)$('#'+k).value=today();syncDates();});
+ $('#'+k+'-t').addEventListener('change',()=>{const m=$('#'+k+'-t').value.trim().match(/^([0-9]{1,2})[.]([0-9]{1,2})[.]([0-9]{4})$/);
+  if(m){const v=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'),d=new Date(v+'T12:00:00Z');if(!isNaN(d)&&iso(d)===v)$('#'+k).value=v;}syncDates();});
+ $('#'+k+'-t').addEventListener('keydown',(e)=>{if(e.key==='Enter'){e.target.blur();$('#go').click();}});
+}
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Sofia'}).format(new Date());
 let titles={};
 fetch('/admin/titles').then(r=>r.ok?r.json():{}).then(j=>{titles=j||{};if(last)render(last)}).catch(()=>{});
@@ -81,7 +96,7 @@ function bucket(day,g){if(g==='day')return day;if(g==='month')return day.slice(0
 function preset(p){const t=today();const d=new Date(t+'T12:00:00Z');let f=t,to=t;
  if(p==='7'){d.setUTCDate(d.getUTCDate()-6);f=iso(d);} else if(p==='30'){d.setUTCDate(d.getUTCDate()-29);f=iso(d);}
  else if(p==='month'){f=t.slice(0,8)+'01';} else if(p==='prev'){d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-1);f=iso(d);const e=new Date(d);e.setUTCMonth(e.getUTCMonth()+1);e.setUTCDate(0);to=iso(e);} else if(p==='all'){f='2000-01-01';}
- $('#from').value=f;$('#to').value=to;document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.preset===p));load();}
+ $('#from').value=f;$('#to').value=to;syncDates();document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.preset===p));load();}
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>preset(b.dataset.preset));
 $('#go').onclick=()=>{document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));load();};
 $('#gran').onchange=()=>last&&render(last);
@@ -94,7 +109,8 @@ function table(head,rows,empty){if(!rows.length)return '<p class="empty">'+(empt
 const title=(p)=>titles[p]?esc(titles[p])+'<br><small>'+esc(p)+'</small>':esc(p);
 function render(d){
  const tot={};for(const r of d.daily)tot[r.metric]=(tot[r.metric]||0)+r.n;
- if(d.from==='2000-01-01'&&d.firstDay)$('#from').value=d.firstDay;
+ if(d.from==='2000-01-01'&&d.firstDay){$('#from').value=d.firstDay;syncDates();}
+ $('#gen').innerHTML='Справката е генерирана на <b>'+stamp(d.generated)+'</b>';
  const K=[['visit','Посещения','main'],['pv','Преглеждания на страници'],['engaged','Ангажирани преглеждания'],['sstart','Започнати ситуации'],['sdone','Завършени ситуации'],['next','Преминавания към друг материал'],['vstart','Стартирани видеа'],['vdone','Видеа, гледани докрай'],['filtered','Филтриран автоматичен трафик']];
  $('#kpis').innerHTML=K.map(([m,l,c])=>'<div class="kpi '+(c||'')+'"><span>'+l+'</span><b>'+fmt(tot[m])+'</b></div>').join('');
  // време
@@ -103,13 +119,13 @@ function render(d){
  const bw=Math.max(14,Math.min(48,Math.floor(900/Math.max(1,keys.length)))),H=180,W=Math.max(600,keys.length*bw+40);
  let svg='<svg width="'+W+'" height="'+(H+40)+'" role="img" aria-label="Посещения и преглеждания във времето">';
  keys.forEach((k,i)=>{const x=30+i*bw,v=B[k],h=(n)=>Math.round((n||0)/max*H);
-  svg+='<rect x="'+x+'" y="'+(H-h(v.pv))+'" width="'+(bw*.42)+'" height="'+h(v.pv)+'" fill="#3D4BA8"><title>'+k+': '+fmt(v.pv)+' преглеждания</title></rect>';
-  svg+='<rect x="'+(x+bw*.42)+'" y="'+(H-h(v.visit))+'" width="'+(bw*.42)+'" height="'+h(v.visit)+'" fill="#F2542D"><title>'+k+': '+fmt(v.visit)+' посещения</title></rect>';
-  svg+='<rect x="'+x+'" y="'+(H-h(v.engaged))+'" width="'+(bw*.42)+'" height="2" fill="#B9C0D9"><title>'+k+': '+fmt(v.engaged)+' ангажирани</title></rect>';
-  if(keys.length<=16||i%Math.ceil(keys.length/12)===0)svg+='<text x="'+x+'" y="'+(H+16)+'">'+esc(k.replace('седм. от ','').slice(g==='month'?0:5))+'</text>';});
+  svg+='<rect x="'+x+'" y="'+(H-h(v.pv))+'" width="'+(bw*.42)+'" height="'+h(v.pv)+'" fill="#3D4BA8"><title>'+bgKey(k)+': '+fmt(v.pv)+' преглеждания</title></rect>';
+  svg+='<rect x="'+(x+bw*.42)+'" y="'+(H-h(v.visit))+'" width="'+(bw*.42)+'" height="'+h(v.visit)+'" fill="#F2542D"><title>'+bgKey(k)+': '+fmt(v.visit)+' посещения</title></rect>';
+  svg+='<rect x="'+x+'" y="'+(H-h(v.engaged))+'" width="'+(bw*.42)+'" height="2" fill="#B9C0D9"><title>'+bgKey(k)+': '+fmt(v.engaged)+' ангажирани</title></rect>';
+  if(keys.length<=16||i%Math.ceil(keys.length/12)===0){const s=bg(k.replace('седм. от ',''));svg+='<text x="'+x+'" y="'+(H+16)+'">'+esc(s.slice(0,-4))+'<tspan x="'+x+'" dy="13">'+s.slice(-4)+'</tspan></text>';}});
  svg+='<line x1="28" x2="'+W+'" y1="'+H+'" y2="'+H+'" stroke="#D9DFEA"/><text x="0" y="10">'+fmt(max)+'</text></svg>';
  $('#chart').innerHTML=keys.length?svg:'<p class="empty">Няма данни за периода.</p>';
- $('#ttable').innerHTML=keys.length?table(['Период','Посещения','Преглеждания','Ангажирани','Започнати ситуации','Завършени ситуации','Стартирани видеа','Видеа докрай'],keys.map(k=>[esc(k),fmt(B[k].visit),fmt(B[k].pv),fmt(B[k].engaged),fmt(B[k].sstart),fmt(B[k].sdone),fmt(B[k].vstart),fmt(B[k].vdone)])):'';
+ $('#ttable').innerHTML=keys.length?table(['Период','Посещения','Преглеждания','Ангажирани','Започнати ситуации','Завършени ситуации','Стартирани видеа','Видеа докрай'],keys.map(k=>[esc(bgKey(k)),fmt(B[k].visit),fmt(B[k].pv),fmt(B[k].engaged),fmt(B[k].sstart),fmt(B[k].sdone),fmt(B[k].vstart),fmt(B[k].vdone)])):'';
  // разрези
  const by=(m,dim)=>d.dims.filter(r=>r.metric===m&&r.dim===dim);
  const eng=Object.fromEntries(by('engaged','path').map(r=>[r.val,r.n]));

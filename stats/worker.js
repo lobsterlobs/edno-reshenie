@@ -167,9 +167,10 @@ async function data(env, from, to) {
   const daily = await env.DB.prepare("SELECT day, metric, n FROM counts WHERE dim = '' AND day BETWEEN ?1 AND ?2 ORDER BY day").bind(from, to).all();
   const dims = await env.DB.prepare("SELECT metric, dim, val, SUM(n) AS n FROM counts WHERE dim != '' AND day BETWEEN ?1 AND ?2 GROUP BY metric, dim, val ORDER BY n DESC").bind(from, to).all();
   const first = await env.DB.prepare("SELECT MIN(day) AS d FROM counts WHERE metric = 'visit'").first();
-  return { from, to, firstDay: first?.d || null, daily: daily.results, dims: dims.results };
+  return { from, to, generated: new Date().toISOString(), firstDay: first?.d || null, daily: daily.results, dims: dims.results };
 }
 const METRICS = [['visit', 'Посещения'], ['pv', 'Преглеждания на страници'], ['engaged', 'Ангажирани преглеждания'], ['sstart', 'Започнати ситуации'], ['sdone', 'Завършени ситуации'], ['next', 'Преминавания към друг материал'], ['vstart', 'Стартирани видеа'], ['vdone', 'Изгледани видеа (90%+)'], ['filtered', 'Филтриран автоматичен трафик']];
+const bg = (day) => day.split('-').reverse().join('.');   // ГГГГ-ММ-ДД -> ДД.ММ.ГГГГ
 function csv(rows) {
   const q = (v) => { const s = String(v ?? ''); return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   return '\ufeff' + rows.map((r) => r.map(q).join(';')).join('\r\n') + '\r\n';
@@ -178,20 +179,21 @@ async function exportCsv(env, url) {
   const [from, to] = range(url);
   const kind = url.searchParams.get('kind') || 'daily';
   const d = await data(env, from, to);
+  const first = bg(from === '2000-01-01' && d.firstDay ? d.firstDay : from), last = bg(to);   // както в панела
   let rows;
   if (kind === 'daily') {
     const by = {};
     for (const r of d.daily) (by[r.day] ||= {})[r.metric] = r.n;
-    rows = [['Дата', ...METRICS.map((m) => m[1])], ...Object.keys(by).sort().map((day) => [day, ...METRICS.map(([m]) => by[day][m] || 0)])];
+    rows = [['Дата', ...METRICS.map((m) => m[1])], ...Object.keys(by).sort().map((day) => [bg(day), ...METRICS.map(([m]) => by[day][m] || 0)])];
   } else if (kind === 'summary') {
     const tot = {}; for (const r of d.daily) tot[r.metric] = (tot[r.metric] || 0) + r.n;
-    rows = [['Период', `${from} - ${to}`], [], ['Показател', 'Стойност'], ...METRICS.map(([m, l]) => [l, tot[m] || 0]), [],
+    rows = [['Период', `${first} - ${last}`], [], ['Показател', 'Стойност'], ...METRICS.map(([m, l]) => [l, tot[m] || 0]), [],
       ['Показател', 'Разрез', 'Стойност', 'Брой'], ...d.dims.map((r) => [METRICS.find((m) => m[0] === r.metric)?.[1] || r.metric, r.dim, r.val, r.n])];
   } else {
     const all = await env.DB.prepare('SELECT day, metric, dim, val, n FROM counts WHERE day BETWEEN ?1 AND ?2 ORDER BY day, metric, dim, val').bind(from, to).all();
-    rows = [['day', 'metric', 'dim', 'val', 'n'], ...all.results.map((r) => [r.day, r.metric, r.dim, r.val, r.n])];
+    rows = [['day', 'metric', 'dim', 'val', 'n'], ...all.results.map((r) => [bg(r.day), r.metric, r.dim, r.val, r.n])];
   }
-  return new Response(csv(rows), { headers: { 'content-type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="ednoreshenie-statistika-${kind}-${from}-${to}.csv"`, 'Cache-Control': 'no-store' } });
+  return new Response(csv(rows), { headers: { 'content-type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="ednoreshenie-statistika-${kind}-${first}-${last}.csv"`, 'Cache-Control': 'no-store' } });
 }
 
 export default {
