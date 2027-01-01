@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-AucDPqWd3nEkwPfYwRy+Af9OntzkiGz5XBi1oaVnHDY='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-/g38MGceBlyNqmiN0C+kV3fstyJKzKl0RnJaVsYZVWQ='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -148,7 +148,8 @@ ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
   .sheet,.page{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 }
 .demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
-@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><style>.er-rel{margin:4px 0 0;color:inherit}.er-rel p{margin:0 0 4px;font-weight:700;font-size:15px}.er-rel ul{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li::before{content:none}.er-rel a{display:grid;gap:2px;align-content:center;min-height:52px;padding:8px 0;color:inherit;text-decoration:none}.er-rel a span{font-size:14px;line-height:1.2}.er-rel a strong{font-size:16px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}</style>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="От два месеца най-близкият ти приятел е различен. Отменя срещи, спи в час, иска пари назаем и се дразни от всичко. Вчера видя в раницата му неща, които те...">
 <link rel="canonical" href="https://lobsterlobs.github.io/edno-reshenie/situacii/s09-priyatel-v-risk/">
 <meta property="og:type" content="website">
@@ -355,7 +356,7 @@ const S={
    btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
  end:()=>{const left=OPTS.filter(o=>!seen.has(o.id));
    scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
-   html:`<ol class="path"><li><span>Спомни си два месеца с Мартин<small>${EV.length-1} промени в бележника</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Разбра, че признаците не са диагноза</span></li></ol>`+(left.length?'<p class="hint">Виж и другите пътища. Мартин реагира различно.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   html:`<ol class="path"><li><span>Спомни си два месеца с Мартин<small>${EV.length-1} промени в бележника</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Разбра, че признаците не са диагноза</span></li></ol>`+(left.length?'<p class="hint">Виж и другите пътища. Мартин реагира различно.</p>':'<p class="hint">Мина и през трите пътя.</p>')+'<nav class="er-rel" aria-label="Свързани материали"><p>Свързани материали</p><ul><li><a href="../../narachnik/podkrepa/#priyatel"><span>Наръчник</span><strong>Когато става дума за приятел</strong></a></li><li><a href="../../vaprosi-i-otgovori/priyatel/"><span>Въпрос</span><strong>Притеснявам се за приятел. Как да започна разговора?</strong></a></li><li><a href="../../video/qa-25-priyatel-vzima/"><span>Видео</span><strong>Какво да правя, ако най-добрият ми приятел започне да взима наркотици?</strong></a></li></ul></nav>',
    btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.choose();S.pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
 };
 S.s1();

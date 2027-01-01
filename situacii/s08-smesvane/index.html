@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-rLxKCON4dcIbEWTEglyRnicJtxpLA2ON2rcggTu0uxE='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-m/U07Js5lBfixpUEOqgvXUvLYmwTzAj80Q+4LUGPNFY='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -144,7 +144,8 @@ ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
   .rooms{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
 }
 .demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
-@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><style>.er-rel{margin:4px 0 0;color:inherit}.er-rel p{margin:0 0 4px;font-weight:700;font-size:15px}.er-rel ul{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li::before{content:none}.er-rel a{display:grid;gap:2px;align-content:center;min-height:52px;padding:8px 0;color:inherit;text-decoration:none}.er-rel a span{font-size:14px;line-height:1.2}.er-rel a strong{font-size:16px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}</style>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Купон в апартамент. Вече сте пийнали, когато някой вади пликче с хапчета и ги оставя на масата. Никой не знае какво точно има в тях. Приятелят ти взима...">
 <link rel="canonical" href="https://lobsterlobs.github.io/edno-reshenie/situacii/s08-smesvane/">
 <meta property="og:type" content="website">
@@ -385,7 +386,7 @@ const S={
    html:`<ol class="path"><li><span>Купон, хапчета на масата, всички гледат<small>„С алкохол хваща двойно“</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Помогна на Ники</span></li></ol>`+
      `<div><p class="hint">Къде беше през нощта (последния път):</p><div class="trail">${TRAIL.map(r=>`<i style="background:${col[r]}" title="${RN[r]}">${RN[r].slice(0,1)}</i>`).join('')}</div></div>`+
      (MISSED.length?`<p class="hint">Пропусна: ${MISSED.slice(0,3).map(m=>m[0]+', '+m[1].toLowerCase()+': „'+m[2].replace(/<[^>]+>/g,'')+'“').join('; ')}.</p>`:'<p class="hint">Не пропусна нищо тревожно.</p>')+
-     (left.length?'<p class="hint">Виж и другите пътища. Хората около теб реагират различно.</p>':''),
+     (left.length?'<p class="hint">Виж и другите пътища. Хората около теб реагират различно.</p>':'')+'<nav class="er-rel" aria-label="Свързани материали"><p>Свързани материали</p><ul><li><a href="../../narachnik/riskove/#smesvane"><span>Наръчник</span><strong>Защо смесването увеличава риска</strong></a></li><li><a href="../../vaprosi-i-otgovori/smesvane/"><span>Въпрос</span><strong>Защо смесването на вещества е по-опасно?</strong></a></li><li><a href="../../video/edno-reshenie-video-06-edno-plus-edno/"><span>Видео</span><strong>1 + 1 не е 2</strong></a></li></ul></nav>',
    btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.replay();S.pick(o.id);}})),{t:'Отначало',go:()=>{seenPaths.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
 };
 /* в път „б": ако сам провериш балкона навреме, намираш Ники по-рано */

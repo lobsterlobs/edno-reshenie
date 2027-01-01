@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-Ykf/MREton8HlU4bk4+K9xhd9tHV0cs3pIeEu2CNZSQ='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-0qmtpHVi0gUSusCJQCP2OBXAZKRPTvCUlFTPNQ1TGf0='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -117,7 +117,8 @@ kbd{font:600 12px var(--f-sans);border:1px solid var(--line);border-bottom-width
 .srcs li{display:grid;gap:1px}.srcs a{font-weight:700;color:inherit;text-underline-offset:3px}.srcs span{opacity:.7;font-size:12px}
 .rf{font-size:10px;font-weight:800;opacity:.65;margin-left:2px}
 .demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
-@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><style>.er-rel{margin:4px 0 0;color:inherit}.er-rel p{margin:0 0 4px;font-weight:700;font-size:15px}.er-rel ul{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li::before{content:none}.er-rel a{display:grid;gap:2px;align-content:center;min-height:52px;padding:8px 0;color:inherit;text-decoration:none}.er-rel a span{font-size:14px;line-height:1.2}.er-rel a strong{font-size:16px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}</style>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Събиране у приятел, родителите му ги няма. На масата има водка и сок. Някой предлага игра: който загуби, пие шот наведнъж. Чашите вече се пълнят.">
 <link rel="canonical" href="https://lobsterlobs.github.io/edno-reshenie/situacii/s03-vsichki-piyat/">
 <meta property="og:type" content="website">
@@ -312,7 +313,7 @@ const S={
    btns:[{t:'Виж своя път',go:()=>S.end(),cls:'btn--ink btn--wide'}]}),
  end:()=>{const N={a:['Играеш','risk','По-рисков път'],b:['Сок и оставаш','protective','По-защитен път'],c:['Само два','mixed','Смесен резултат']};
    frame({step:4,time:'',place:'Твоят път',sc:{late:1,gaze:'you',mood:{mira:'laugh',vlado:'laugh'},alt:'Компанията.'},h:'Твоят път',
-   html:`<div class="viz">${path.map(id=>`<div class="row"><span>${N[id][0]}</span><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p class="hint">${seen.size<3?`Не си пробвал още ${3-seen.size}.`:'Видя и трите пътя.'}</p><div class="help">Ако някой не може да бъде събуден или диша неравномерно: <strong>112</strong>. Не го оставяй сам.</div>`,
+   html:`<div class="viz">${path.map(id=>`<div class="row"><span>${N[id][0]}</span><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p class="hint">${seen.size<3?`Не си пробвал още ${3-seen.size}.`:'Видя и трите пътя.'}</p><div class="help">Ако някой не може да бъде събуден или диша неравномерно: <strong>112</strong>. Не го оставяй сам.</div><nav class="er-rel" aria-label="Свързани материали"><p>Свързани материали</p><ul><li><a href="../../narachnik/riskove/#otravyane"><span>Наръчник</span><strong>Алкохолно отравяне: как се разпознава</strong></a></li><li><a href="../../vaprosi-i-otgovori/alkohol-otravyane/"><span>Въпрос</span><strong>Как да разбера, че някой е с алкохолно отравяне?</strong></a></li><li><a href="../../video/edno-reshenie-video-02-vsichki-piyat/"><span>Видео</span><strong>Всички пият. А ти?</strong></a></li></ul></nav>`,
    btns:[{t:'Друг избор',go:()=>S.choose(),cls:'btn--go'},{t:'Отначало',go:()=>{seen.clear();path.length=0;S.i1();}}]});}
 };
 const OPTS=[{id:'a',b:'Играя',s:'„Няма да развалям купона."'},{id:'b',b:'Сок и оставам в играта',s:'„Сок. Давай нататък."'},{id:'c',b:'Само два и спирам',s:'„Добре, но само два."'}];

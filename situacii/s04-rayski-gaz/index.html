@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-wLeO1rRJ5DpgZ7T8c++b5ivXz4ZtnJuRibSi+SWQQTI='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-0iYbkE/eWUBwFyNwN6GmvA0BrUsG1pFLTmlXtCzNfqY='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -120,7 +120,8 @@ ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px;color:#DDE1
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.p.tilt{transform:none}}
 @media (min-width:700px){.strip{padding-top:24px}}
 .demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
-@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><style>.er-rel{margin:4px 0 0;color:inherit}.er-rel p{margin:0 0 4px;font-weight:700;font-size:15px}.er-rel ul{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li::before{content:none}.er-rel a{display:grid;gap:2px;align-content:center;min-height:52px;padding:8px 0;color:inherit;text-decoration:none}.er-rel a span{font-size:14px;line-height:1.2}.er-rel a strong{font-size:16px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}</style>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Вечер в парка. Един познат вади метална бутилка и започва да пълни балони. Двама вече вдишват и се смеят. Подава един балон и на теб.">
 <link rel="canonical" href="https://lobsterlobs.github.io/edno-reshenie/situacii/s04-rayski-gaz/">
 <meta property="og:type" content="website">
@@ -292,7 +293,7 @@ function showSources(hash){let d=document.getElementById('srcD');
   d.open=true;const t=document.querySelector(hash);t.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600);}
 function end(){
   const N={a:['Пробвам','risk','По-рисков път'],b:['Отказвам','protective','По-защитен път'],c:['Питам','mixed','Смесен резултат']};
-  const d=T(`<h2 tabindex="-1">Твоят път</h2><div class="end">${path.map(id=>`<span>${N[id][0]} <span class="pill ${N[id][1]}" style="font-size:12px;padding:2px 8px;border-radius:99px;border:1.5px solid">${N[id][2]}</span></span>`).join('')}</div><p class="note">${seen.size<3?`Остават ${3-seen.size} избора, които не си видял.`:'Видя и трите пътя.'}</p><div class="acts"><button type="button" class="btn go" id="again">Друг избор</button><button type="button" class="btn" id="top">Отначало</button></div>`);
+  const d=T(`<h2 tabindex="-1">Твоят път</h2><div class="end">${path.map(id=>`<span>${N[id][0]} <span class="pill ${N[id][1]}" style="font-size:12px;padding:2px 8px;border-radius:99px;border:1.5px solid">${N[id][2]}</span></span>`).join('')}</div><p class="note">${seen.size<3?`Остават ${3-seen.size} избора, които не си видял.`:'Видя и трите пътя.'}</p><nav class="er-rel" aria-label="Свързани материали"><p>Свързани материали</p><ul><li><a href="../../narachnik/vidove/#rayski-gaz"><span>Наръчник</span><strong>Райски газ (диазотен оксид)</strong></a></li><li><a href="../../vaprosi-i-otgovori/rayski-gaz/"><span>Въпрос</span><strong>Райският газ опасен ли е, щом се ползва в кухнята и при зъболекар?</strong></a></li><li><a href="../../video/qa-09-rayski-gaz/"><span>Видео</span><strong>Защо след райски газ ти се схващат ръцете и краката?</strong></a></li></ul></nav><div class="acts"><button type="button" class="btn go" id="again">Друг избор</button><button type="button" class="btn" id="top">Отначало</button></div>`);
   add([d],true);
   d.querySelector('#again').onclick=()=>{d.remove();choice(true);};
   d.querySelector('#top').onclick=()=>{seen.clear();path.length=0;const h=strip.querySelector('.head');clearAfter(h);panels.length=0;dots(0);intro();scrollTo({top:0,behavior:calm?'auto':'smooth'});};

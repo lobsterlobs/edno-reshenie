@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-d8E2L6fe5jhf4hsUCkfQjW5bpBN8jscQFp3vnuFrRAM='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-1SxW70jbzOc7Lx+4VYlLHr2F/obAD7YMrk8ywl606HU='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -193,7 +193,8 @@ ol.st{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
   .case{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 }
 .demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
-@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><style>.er-rel{margin:4px 0 0;color:inherit}.er-rel p{margin:0 0 4px;font-weight:700;font-size:15px}.er-rel ul{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li::before{content:none}.er-rel a{display:grid;gap:2px;align-content:center;min-height:52px;padding:8px 0;color:inherit;text-decoration:none}.er-rel a span{font-size:14px;line-height:1.2}.er-rel a strong{font-size:16px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}</style>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Приятелка ти праща скрийншот на реклама за „билкова смес“: „100% натурално, законно, без последствия“. Пита дали би пробвал. Преди да отговориш...">
 <link rel="canonical" href="https://lobsterlobs.github.io/edno-reshenie/situacii/s06-estestveno-e-bezopasno/">
 <meta property="og:type" content="website">
@@ -420,7 +421,7 @@ const S={
  end:()=>{const left=OPTS.filter(o=>!seen.has(o.id)),miss=KEYS.filter(k=>!FOUND.includes(k)).map(k=>CLUES[k].chip);
    scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
    html:`<ol class="path"><li><span>Разследва скрийншота<small>${FOUND.length} от ${KEYS.length} улики${miss.length?'. Пропусна: '+miss.join(', ').toLowerCase():''}</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Сравни рекламата с фактите<small>„Естествено“ не значи „безопасно“</small></span></li></ol>`+
-     (left.length?'<p class="hint">Виж и другите пътища. Всеки води до различна история.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+     (left.length?'<p class="hint">Виж и другите пътища. Всеки води до различна история.</p>':'<p class="hint">Мина и през трите пътя.</p>')+'<nav class="er-rel" aria-label="Свързани материали"><p>Свързани материали</p><ul><li><a href="../../narachnik/informiran-izbor/#pet-vaprosa"><span>Наръчник</span><strong>Пет въпроса към всяко твърдение</strong></a></li><li><a href="../../vaprosi-i-otgovori/estestveno/"><span>Въпрос</span><strong>Ако нещо е „натурално“ или „билково“, значи ли, че е безопасно?</strong></a></li><li><a href="../../video/edno-reshenie-video-05-estestveno-e/"><span>Видео</span><strong>Естествено е.</strong></a></li></ul></nav>',
    btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.choose();pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;FOUND.length=0;tSeen.clear();S.s1();},cls:left.length?'':'go wide'}]});}
 };
 function bindShot(){desk.querySelectorAll('.ck').forEach(b=>b.onclick=()=>mark(b.dataset.k,b));}

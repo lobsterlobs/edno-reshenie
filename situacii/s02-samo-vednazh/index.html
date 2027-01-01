@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="bg"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-cSkMrAodpSjnzkBRUKz6TKEdO2j3Cq6Ft3OijWIbJ4g='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-RLIGCPMDp+dKSHkGwh8p7xRG6S7GEHDIo0+DbnShckQ='; connect-src 'self' https://ednoreshenie-stats.ednoreshenie.workers.dev; base-uri 'self'; form-action 'none'">
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-sans-3-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v-91d0cc2ad8/fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/v-91d0cc2ad8/img/favicon.svg" type="image/svg+xml">
@@ -163,7 +163,8 @@ h1{font:700 34px/1.12 var(--f-serif);margin:4px 0 0;text-wrap:balance}
 .srcs li{display:grid;gap:1px}.srcs a{font-weight:700;color:inherit;text-underline-offset:3px}.srcs span{opacity:.7;font-size:12px}
 .rf{font-size:10px;font-weight:800;opacity:.65;margin-left:2px}
 .demo-bar{position:relative;z-index:50;display:flex;align-items:center;gap:16px;height:36px;padding:0 max(14px,env(safe-area-inset-left,0px));background:#0B0D18;font:700 13px/1 'ER Sans',system-ui,sans-serif}.demo-bar a{color:#fff}
-@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><meta name="robots" content="noindex, nofollow">
+@media (max-width:860px){.phone,.stage,.film{height:calc(100dvh - 36px)!important}}</style><style>.er-rel{margin:4px 0 0;color:inherit}.er-rel p{margin:0 0 4px;font-weight:700;font-size:15px}.er-rel ul{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li::before{content:none}.er-rel a{display:grid;gap:2px;align-content:center;min-height:52px;padding:8px 0;color:inherit;text-decoration:none}.er-rel a span{font-size:14px;line-height:1.2}.er-rel a strong{font-size:16px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}</style>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Голямото междучасие. Двама от класа пушат зад физкултурния салон и те викат при тях. Единият ти подава запалена цигара. Преди не си пушил.">
 <link rel="canonical" href="https://lobsterlobs.github.io/edno-reshenie/situacii/s02-samo-vednazh/">
 <meta property="og:type" content="website">
@@ -352,7 +353,7 @@ function end(my){
   const s=el('section','out');
   s.innerHTML=`<h3>Твоят път</h3><ol class="path">${path.map(id=>`<li>${names[id][0]} <span class="pill ${names[id][1]}">${names[id][2]}</span></li>`).join('')}</ol>
    <p class="small">${tried.size<3?`Остават ${3-tried.size} избора, които не си пробвал.`:'Видя и трите пътя.'}</p>
-   <div class="help">Ако ти трябва помощ, говори с човек, на когото имаш доверие. При спешен случай: <strong>112</strong>.</div>`;
+   <div class="help">Ако ти трябва помощ, говори с човек, на когото имаш доверие. При спешен случай: <strong>112</strong>.</div><nav class="er-rel" aria-label="Свързани материали"><p>Свързани материали</p><ul><li><a href="../../narachnik/sotsialen-natisk/#kak-da-otkazhesh"><span>Наръчник</span><strong>Как да откажеш</strong></a></li><li><a href="../../vaprosi-i-otgovori/edna-tsigara/"><span>Въпрос</span><strong>Може ли човек да се пристрасти от няколко цигари?</strong></a></li><li><a href="../../video/edno-reshenie-video-01-samo-vednazh/"><span>Видео</span><strong>Само веднъж. Какво толкова?</strong></a></li></ul></nav>`;
   const acts=el('div','acts'); const r=el('button','btn btn--go','Опитай друг избор');r.type='button';r.onclick=()=>{acts.remove();choose(my);};
   const z=el('button','btn','Отначало');z.type='button';z.onclick=()=>start();
   acts.append(r,z); s.appendChild(acts); add(s); focusIn(s);
