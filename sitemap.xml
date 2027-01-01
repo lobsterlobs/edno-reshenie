@@ -608,6 +608,32 @@
     </video:video>
   </url>
   <url>
+    <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-18-treva-rastenie/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://lobsterlobs.github.io/edno-reshenie/assets/v-91d0cc2ad8/img/posters/qa-18-treva-rastenie-2x.webp</video:thumbnail_loc>
+      <video:title>Тревата е растение. Защо да е опасна?</video:title>
+      <video:description>„Натурално“ е дума, с която се продава. Какво има в тревата и защо на око не личи колко е силна.</video:description>
+      <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-18-treva-rastenie.mp4</video:content_loc>
+      <video:duration>50</video:duration>
+      <video:publication_date>2027-01-01</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-19-alkohol-uspokoitelni/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://lobsterlobs.github.io/edno-reshenie/assets/v-91d0cc2ad8/img/posters/qa-19-alkohol-uspokoitelni-2x.webp</video:thumbnail_loc>
+      <video:title>Защо не бива да се смесват алкохол и успокоителни?</video:title>
+      <video:description>И двете забавят дишането, а заедно се усилват. Какво правиш, ако някой е смесвал и не реагира.</video:description>
+      <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-19-alkohol-uspokoitelni.mp4</video:content_loc>
+      <video:duration>55</video:duration>
+      <video:publication_date>2027-01-01</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-21-zavisim-li-sam/</loc>
     <lastmod>2026-12-25</lastmod>
     <video:video>
