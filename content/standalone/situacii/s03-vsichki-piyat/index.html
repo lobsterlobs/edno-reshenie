@@ -288,7 +288,7 @@ const S={
    btns:[{t:'Виж своя път',go:()=>S.end(),cls:'btn--ink btn--wide'}]}),
  end:()=>{const N={a:['Играеш','risk','По-рисков път'],b:['Сок и оставаш','protective','По-защитен път'],c:['Само два','mixed','Смесен резултат']};
    frame({step:4,time:'',place:'Твоят път',sc:{late:1,gaze:'you',mood:{mira:'laugh',vlado:'laugh'},alt:'Компанията.'},h:'Твоят път',
-   html:`<div class="viz">${path.map(id=>`<div class="row"><span>${N[id][0]}</span><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p class="hint">${seen.size<3?`Не си пробвал още ${3-seen.size}.`:'Видя и трите пътя.'}</p><div class="help">Ако някой не може да бъде събуден или диша неравномерно: <strong>112</strong>. Не го оставяй сам.</div>`,
+   html:`<div class="viz">${path.map(id=>`<div class="row"><span>${N[id][0]}</span><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p class="hint">${seen.size<3?`Не си пробвал още ${3-seen.size}.`:'Видя и трите пътя.'}</p><div class="help">Ако някой не може да бъде събуден или диша неравномерно: <strong>112</strong>. Не го оставяй сам.</div><!--er:related-->`,
    btns:[{t:'Друг избор',go:()=>S.choose(),cls:'btn--go'},{t:'Отначало',go:()=>{seen.clear();path.length=0;S.i1();}}]});}
 };
 const OPTS=[{id:'a',b:'Играя',s:'„Няма да развалям купона."'},{id:'b',b:'Сок и оставам в играта',s:'„Сок. Давай нататък."'},{id:'c',b:'Само два и спирам',s:'„Добре, но само два."'}];

@@ -328,7 +328,7 @@ function end(my){
   const s=el('section','out');
   s.innerHTML=`<h3>Твоят път</h3><ol class="path">${path.map(id=>`<li>${names[id][0]} <span class="pill ${names[id][1]}">${names[id][2]}</span></li>`).join('')}</ol>
    <p class="small">${tried.size<3?`Остават ${3-tried.size} избора, които не си пробвал.`:'Видя и трите пътя.'}</p>
-   <div class="help">Ако ти трябва помощ, говори с човек, на когото имаш доверие. При спешен случай: <strong>112</strong>.</div>`;
+   <div class="help">Ако ти трябва помощ, говори с човек, на когото имаш доверие. При спешен случай: <strong>112</strong>.</div><!--er:related-->`;
   const acts=el('div','acts'); const r=el('button','btn btn--go','Опитай друг избор');r.type='button';r.onclick=()=>{acts.remove();choose(my);};
   const z=el('button','btn','Отначало');z.type='button';z.onclick=()=>start();
   acts.append(r,z); s.appendChild(acts); add(s); focusIn(s);

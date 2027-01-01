@@ -303,7 +303,7 @@ const S={
    btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
  end:()=>{const N={a:['Вземам го','risk','По-рисков път'],b:['Твърдо „не"','protective','По-защитен път'],c:['„Може би по-късно"','mixed','Смесен резултат']};
    scene({step:4,now:4,when:'ТВОЯТ ПЪТ',pos:{me:[266,92],fr:[282,88],st:null,show:1,up:1,wide:240,alt:'Карта на фестивала.'},h:'Твоят път',
-   html:`<div style="display:grid;gap:6px">${path.map(id=>`<div class="row" style="align-items:center"><b>${N[id][0]}</b><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p style="font-size:14px;color:var(--muted)">${seen.size<3?`Остават ${3-seen.size} избора, които не си видял.`:'Видя и трите пътя.'}</p>`,
+   html:`<div style="display:grid;gap:6px">${path.map(id=>`<div class="row" style="align-items:center"><b>${N[id][0]}</b><span class="pill ${N[id][1]}">${N[id][2]}</span></div>`).join('')}</div><p style="font-size:14px;color:var(--muted)">${seen.size<3?`Остават ${3-seen.size} избора, които не си видял.`:'Видя и трите пътя.'}</p><!--er:related-->`,
    btns:[{t:'Друг избор',go:()=>S.choose(),cls:'go'},{t:'Отначало',go:()=>{seen.clear();path.length=0;S.s1();}}]});}
 };
 const A_=id=>[SOURCES[id].institution,SOURCES[id].title,SOURCES[id].year||'',SOURCES[id].url];

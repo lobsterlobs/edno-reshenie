@@ -268,7 +268,7 @@ const S={
    btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
  end:()=>{const left=OPTS.filter(o=>!seen.has(o.id));setRoom({door:'open',who:0,notes:1});
    scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
-   html:`<ol class="path"><li><span>Почукване: „Добре ли си?“</span></li>${path.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}<li><span>Видя какво помага</span></li></ol>`+(left.length?'<p class="hint">Виж и другите пътища.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   html:`<ol class="path"><li><span>Почукване: „Добре ли си?“</span></li>${path.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}<li><span>Видя какво помага</span></li></ol>`+(left.length?'<p class="hint">Виж и другите пътища.</p>':'<p class="hint">Мина и през трите пътя.</p>')+'<!--er:related-->',
    btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.choose();S.pick(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
 };
 S.s1();

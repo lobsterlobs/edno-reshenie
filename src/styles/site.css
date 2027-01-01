@@ -645,6 +645,8 @@ a.card__title:hover { text-decoration: underline; }
   .handbook__nav { order: 0; padding-top: 0; border-top: 0; position: sticky; top: 96px; align-self: start; }
   .friend__nav a { flex-direction: row; align-items: baseline; gap: 8px; font-size: 16px; }
 }
+/* Малък компютър и таблет настрани: по-сбито меню, за да не излиза „Помощ“ извън екрана. */
+@media (min-width: 1024px) and (max-width: 1119.98px) { .main-nav ul { gap: 2px; } .main-nav a { padding: 0 8px; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

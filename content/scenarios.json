@@ -21,7 +21,23 @@
       "pressure"
     ],
     "summary": "Голямото междучасие. Двама от класа пушат зад физкултурния салон и те викат при тях. Единият ти подава запалена цигара. Преди не си пушил.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "sotsialen-natisk",
+        "anchor": "kak-da-otkazhesh",
+        "title": "Как да откажеш"
+      },
+      {
+        "type": "qa",
+        "ref": "edna-tsigara"
+      },
+      {
+        "type": "video",
+        "ref": "edno-reshenie-video-01-samo-vednazh"
+      }
+    ]
   },
   {
     "id": "s03",
@@ -33,7 +49,23 @@
       "pressure"
     ],
     "summary": "Събиране у приятел, родителите му ги няма. На масата има водка и сок. Някой предлага игра: който загуби, пие шот наведнъж. Чашите вече се пълнят.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "riskove",
+        "anchor": "otravyane",
+        "title": "Алкохолно отравяне: как се разпознава"
+      },
+      {
+        "type": "qa",
+        "ref": "alkohol-otravyane"
+      },
+      {
+        "type": "video",
+        "ref": "edno-reshenie-video-02-vsichki-piyat"
+      }
+    ]
   },
   {
     "id": "s04",
@@ -44,7 +76,23 @@
       "n2o"
     ],
     "summary": "Вечер в парка. Един познат вади метална бутилка и започва да пълни балони. Двама вече вдишват и се смеят. Подава един балон и на теб.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "vidove",
+        "anchor": "rayski-gaz",
+        "title": "Райски газ (диазотен оксид)"
+      },
+      {
+        "type": "qa",
+        "ref": "rayski-gaz"
+      },
+      {
+        "type": "video",
+        "ref": "qa-09-rayski-gaz"
+      }
+    ]
   },
   {
     "id": "s05",
@@ -56,7 +104,23 @@
       "pressure"
     ],
     "summary": "Фестивал през лятото. Момче, което познаваш бегло от квартала, се приближава и отваря длан. Вътре има малко пликче. Приятелите ти са на няколко метра и не виждат.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "riskove",
+        "anchor": "nepoznat-sastav",
+        "title": "Непознатият състав"
+      },
+      {
+        "type": "qa",
+        "ref": "kak-da-otkazha"
+      },
+      {
+        "type": "video",
+        "ref": "edno-reshenie-video-07-ot-poznat-e"
+      }
+    ]
   },
   {
     "id": "s06",
@@ -67,7 +131,23 @@
       "drugs"
     ],
     "summary": "Приятелка ти праща скрийншот на реклама за „билкова смес“: „100% натурално, законно, без последствия“. Пита дали би пробвал. Преди да отговориш, разследваш поста.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "informiran-izbor",
+        "anchor": "pet-vaprosa",
+        "title": "Пет въпроса към всяко твърдение"
+      },
+      {
+        "type": "qa",
+        "ref": "estestveno"
+      },
+      {
+        "type": "video",
+        "ref": "edno-reshenie-video-05-estestveno-e"
+      }
+    ]
   },
   {
     "id": "s07",
@@ -79,7 +159,23 @@
       "alcohol"
     ],
     "summary": "Скарал си се жестоко вкъщи, а на контролното си получил оценка, която не си очаквал. Излизаш да се разходиш и срещаш позната компания на пейките. Имат бира и още нещо.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "zashtitni-faktori",
+        "anchor": "napregenie",
+        "title": "Когато напрежението се качи"
+      },
+      {
+        "type": "qa",
+        "ref": "stres"
+      },
+      {
+        "type": "video",
+        "ref": "edno-reshenie-video-08-sled-tezhak-den"
+      }
+    ]
   },
   {
     "id": "s08",
@@ -92,7 +188,23 @@
       "pressure"
     ],
     "summary": "Купон в апартамент. Вече сте пийнали, когато някой вади пликче с хапчета и ги оставя на масата. Никой не знае какво точно има в тях. Приятелят ти взима едно.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "riskove",
+        "anchor": "smesvane",
+        "title": "Защо смесването увеличава риска"
+      },
+      {
+        "type": "qa",
+        "ref": "smesvane"
+      },
+      {
+        "type": "video",
+        "ref": "edno-reshenie-video-06-edno-plus-edno"
+      }
+    ]
   },
   {
     "id": "s09",
@@ -103,7 +215,23 @@
       "support"
     ],
     "summary": "От два месеца най-близкият ти приятел е различен. Отменя срещи, спи в час, иска пари назаем и се дразни от всичко. Вчера видя в раницата му неща, които те притесниха.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "podkrepa",
+        "anchor": "priyatel",
+        "title": "Когато става дума за приятел"
+      },
+      {
+        "type": "qa",
+        "ref": "priyatel"
+      },
+      {
+        "type": "video",
+        "ref": "qa-25-priyatel-vzima"
+      }
+    ]
   },
   {
     "id": "s10",
@@ -115,6 +243,22 @@
       "emotions"
     ],
     "summary": "От няколко седмици нещо ти тежи. Опитал си неща, за които не си казвал на никого, и все по-често мислиш за това. Тази вечер майка ти пита защо си толкова мълчалив.",
-    "layout": "standalone"
+    "layout": "standalone",
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "podkrepa",
+        "anchor": "kak-da-zapochna",
+        "title": "Как да започнеш разговора"
+      },
+      {
+        "type": "qa",
+        "ref": "na-kogo-da-kazha"
+      },
+      {
+        "type": "video",
+        "ref": "edno-reshenie-video-13-na-kogo-da-kazha"
+      }
+    ]
   }
 ]

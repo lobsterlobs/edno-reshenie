@@ -28,7 +28,7 @@ function checkRelated(where, arr) { for (const r of arr || []) if (!ids[r.type] 
 function need(where, obj, fields) { for (const f of fields) if (obj[f] === undefined || obj[f] === null || obj[f] === '') E(`${where}: липсва поле "${f}"`); }
 
 uniq(scen, 'slug', 'ситуации'); uniq(videos, 'id', 'видеа'); uniq(qa, 'id', 'въпроси'); uniq(vis, 'id', 'визуализации');
-for (const s of scen) { checkThemes(`ситуация ${s.id}`, s.themes); if (!exists(`public/img/scenarios/${s.id}-preview.webp`)) E(`ситуация ${s.id}: липсва снимка за картата`); }
+for (const s of scen) { checkThemes(`ситуация ${s.id}`, s.themes); checkRelated(`ситуация ${s.id}`, s.related); if (!exists(`public/img/scenarios/${s.id}-preview.webp`)) E(`ситуация ${s.id}: липсва снимка за картата`); }
 
 for (const v of videos) {
   const w = `видео ${v.id}`;

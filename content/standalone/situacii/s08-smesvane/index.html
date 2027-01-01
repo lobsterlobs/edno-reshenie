@@ -361,7 +361,7 @@ const S={
    html:`<ol class="path"><li><span>Купон, хапчета на масата, всички гледат<small>„С алкохол хваща двойно“</small></span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Помогна на Ники</span></li></ol>`+
      `<div><p class="hint">Къде беше през нощта (последния път):</p><div class="trail">${TRAIL.map(r=>`<i style="background:${col[r]}" title="${RN[r]}">${RN[r].slice(0,1)}</i>`).join('')}</div></div>`+
      (MISSED.length?`<p class="hint">Пропусна: ${MISSED.slice(0,3).map(m=>m[0]+', '+m[1].toLowerCase()+': „'+m[2].replace(/<[^>]+>/g,'')+'“').join('; ')}.</p>`:'<p class="hint">Не пропусна нищо тревожно.</p>')+
-     (left.length?'<p class="hint">Виж и другите пътища. Хората около теб реагират различно.</p>':''),
+     (left.length?'<p class="hint">Виж и другите пътища. Хората около теб реагират различно.</p>':'')+'<!--er:related-->',
    btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.replay();S.pick(o.id);}})),{t:'Отначало',go:()=>{seenPaths.clear();path.length=0;S.s1();},cls:left.length?'':'go wide'}]});}
 };
 /* в път „б": ако сам провериш балкона навреме, намираш Ники по-рано */

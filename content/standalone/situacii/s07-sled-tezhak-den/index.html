@@ -368,7 +368,7 @@ const S={
    btns:[{t:'Твоят път',go:()=>S.end(),cls:'go wide'}]});},
  end:()=>{const left=OPTS.filter(o=>!seen.has(o.id));
    scene({step:5,when:'ТВОЯТ ПЪТ',h:'Това направи ти',
-   html:`<ol class="path"><li><span>Тежък ден, караница, излизаш</span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Сравни облекчението със справянето</span></li></ol>`+(left.length?'<p class="hint">Виж и другите пътища. Всеки води до различна вечер.</p>':'<p class="hint">Мина и през трите пътя.</p>'),
+   html:`<ol class="path"><li><span>Тежък ден, караница, излизаш</span></li>${path.map(p=>`<li><span>${p}</span></li>`).join('')}<li><span>Сравни облекчението със справянето</span></li></ol>`+(left.length?'<p class="hint">Виж и другите пътища. Всеки води до различна вечер.</p>':'<p class="hint">Мина и през трите пътя.</p>')+'<!--er:related-->',
    btns:[...left.map(o=>({t:'Виж какво става, ако: '+o.t,go:()=>{S.choose();S.go(o.id);}})),{t:'Отначало',go:()=>{seen.clear();path.length=0;for(const k in curves)delete curves[k];S._ended=null;S.s1();},cls:left.length?'':'go wide'}]});}
 };
 setCalm(calm);S.s1();

@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderPage } from '../src/templates/layout.mjs';
 import { collectPages } from '../src/templates/pages.mjs';
+import { resolveRelated } from '../src/templates/families.mjs';
 import { sitemap, robots, llms, standaloneHead, enrichLd } from '../src/templates/seo.mjs';
 import { statsSetup } from '../src/templates/stats.mjs';
 import { registryFiles } from '../src/templates/registry.mjs';
@@ -128,6 +129,25 @@ function rawHeadSeo(page, html) {
   return standaloneBase(page, html.replace(/<\/head>/, () => block + '</head>'));
 }
 
+// „Свързани материали“ на последния екран („Твоят път“) на ситуации 2-10. Мястото е отбелязано с <!--er:related-->
+// вътре в скрипта на ситуацията, а връзките идват от content/scenarios.json -> related.
+function situationLinks(page, html) {
+  const MARK = '<!--er:related-->';
+  const s = ctx.data.scenarios.find((x) => `situacii/${x.slug}/` === page.route);
+  if (!s || s.layout !== 'standalone') return html;
+  if (html.split(MARK).length !== 2 || !(s.related || []).length) throw new Error(`${page.route}: няма място или връзки за „Свързани материали“`);
+  const items = s.related.map((r) => resolveRelated(ctx, ctx.data, r)).map((x) => {
+    const [dir, hash] = x.route.split('#');
+    return `<li><a href="../../${dir}${mode === 'preview' ? 'index.html' : ''}${hash ? '#' + hash : ''}"><span>${x.label}</span><strong>${x.title}</strong></a></li>`;
+  }).join('');
+  const nav = `<nav class="er-rel" aria-label="Свързани материали"><p>Свързани материали</p><ul>${items}</ul></nav>`;
+  if (/['`\\]|\$\{/.test(nav)) throw new Error(`${page.route}: знак в „Свързани материали“, който би счупил скрипта`);
+  const css = '<style>.er-rel{margin:4px 0 0;color:inherit}.er-rel p{margin:0 0 4px;font-weight:700;font-size:15px}.er-rel ul{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}'
+    + '.er-rel li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,currentColor 24%,transparent)}.er-rel li::before{content:none}.er-rel a{display:grid;gap:2px;align-content:center;min-height:52px;padding:8px 0;color:inherit;text-decoration:none}'
+    + '.er-rel a span{font-size:14px;line-height:1.2}.er-rel a strong{font-size:16px;line-height:1.25;text-decoration:underline;text-underline-offset:3px}</style>\n';
+  return html.replace(MARK, () => nav).replace('</head>', () => css + '</head>');
+}
+
 // Общата основа, която останалите страници получават от шаблона: CSP, икона, общи кеширани шрифтове,
 // връзка „Към съдържанието“, <main> и по-голяма зона за докосване на горните връзки (без видима промяна).
 function standaloneBase(page, html) {
@@ -173,7 +193,7 @@ function finish(html) {
 let count = 0;
 for (const page of pages) {
   let html = page.raw ?? renderPage(ctx, page);
-  html = page.raw ? cleanLinks(html) : html;
+  html = page.raw ? situationLinks(page, cleanLinks(html)) : html;
   if (page.raw && mode === 'production') html = rawHeadSeo(page, html);
   html = finish(html);
   const file = page.outFile || page.route + 'index.html';

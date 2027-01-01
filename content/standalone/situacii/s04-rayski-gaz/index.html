@@ -268,7 +268,7 @@ function showSources(hash){let d=document.getElementById('srcD');
   d.open=true;const t=document.querySelector(hash);t.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600);}
 function end(){
   const N={a:['Пробвам','risk','По-рисков път'],b:['Отказвам','protective','По-защитен път'],c:['Питам','mixed','Смесен резултат']};
-  const d=T(`<h2 tabindex="-1">Твоят път</h2><div class="end">${path.map(id=>`<span>${N[id][0]} <span class="pill ${N[id][1]}" style="font-size:12px;padding:2px 8px;border-radius:99px;border:1.5px solid">${N[id][2]}</span></span>`).join('')}</div><p class="note">${seen.size<3?`Остават ${3-seen.size} избора, които не си видял.`:'Видя и трите пътя.'}</p><div class="acts"><button type="button" class="btn go" id="again">Друг избор</button><button type="button" class="btn" id="top">Отначало</button></div>`);
+  const d=T(`<h2 tabindex="-1">Твоят път</h2><div class="end">${path.map(id=>`<span>${N[id][0]} <span class="pill ${N[id][1]}" style="font-size:12px;padding:2px 8px;border-radius:99px;border:1.5px solid">${N[id][2]}</span></span>`).join('')}</div><p class="note">${seen.size<3?`Остават ${3-seen.size} избора, които не си видял.`:'Видя и трите пътя.'}</p><!--er:related--><div class="acts"><button type="button" class="btn go" id="again">Друг избор</button><button type="button" class="btn" id="top">Отначало</button></div>`);
   add([d],true);
   d.querySelector('#again').onclick=()=>{d.remove();choice(true);};
   d.querySelector('#top').onclick=()=>{seen.clear();path.length=0;const h=strip.querySelector('.head');clearAfter(h);panels.length=0;dots(0);intro();scrollTo({top:0,behavior:calm?'auto':'smooth'});};
