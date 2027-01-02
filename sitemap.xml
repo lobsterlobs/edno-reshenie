@@ -634,6 +634,19 @@
     </video:video>
   </url>
   <url>
+    <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-20-veyp-ili-tsigari/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://lobsterlobs.github.io/edno-reshenie/assets/v-91d0cc2ad8/img/posters/qa-20-veyp-ili-tsigari-2x.webp</video:thumbnail_loc>
+      <video:title>Вейпът не е ли по-добър от цигарите?</video:title>
+      <video:description>Вейпът не е водна пара. Защо младите, които го ползват, по-често започват и цигари.</video:description>
+      <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-20-veyp-ili-tsigari.mp4</video:content_loc>
+      <video:duration>53</video:duration>
+      <video:publication_date>2027-01-02</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-21-zavisim-li-sam/</loc>
     <lastmod>2026-12-25</lastmod>
     <video:video>
@@ -695,6 +708,58 @@
       <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-25-priyatel-vzima.mp4</video:content_loc>
       <video:duration>56</video:duration>
       <video:publication_date>2026-12-25</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-27-tiktok-lazhi/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://lobsterlobs.github.io/edno-reshenie/assets/v-91d0cc2ad8/img/posters/qa-27-tiktok-lazhi-2x.webp</video:thumbnail_loc>
+      <video:title>Как да позная дали в TikTok ме лъжат за наркотиците?</video:title>
+      <video:description>Пет въпроса, с които да провериш всеки клип за наркотици, вейп или алкохол.</video:description>
+      <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-27-tiktok-lazhi.mp4</video:content_loc>
+      <video:duration>58</video:duration>
+      <video:publication_date>2027-01-02</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-28-kak-da-kazha-na-nashite/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://lobsterlobs.github.io/edno-reshenie/assets/v-91d0cc2ad8/img/posters/qa-28-kak-da-kazha-na-nashite-2x.webp</video:thumbnail_loc>
+      <video:title>Как да кажа на нашите, че имам проблем?</video:title>
+      <video:description>Не трябва да кажеш всичко. Трябва да кажеш първото изречение.</video:description>
+      <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-28-kak-da-kazha-na-nashite.mp4</video:content_loc>
+      <video:duration>59</video:duration>
+      <video:publication_date>2027-01-02</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-29-veyp-uspokoyava/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://lobsterlobs.github.io/edno-reshenie/assets/v-91d0cc2ad8/img/posters/qa-29-veyp-uspokoyava-2x.webp</video:thumbnail_loc>
+      <video:title>С вейпа се успокоявам. Защо после съм по-напрегнат?</video:title>
+      <video:description>Успокоението трае малко, а после никотинът те вика пак. Как се излиза от този кръг.</video:description>
+      <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-29-veyp-uspokoyava.mp4</video:content_loc>
+      <video:duration>57</video:duration>
+      <video:publication_date>2027-01-02</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-30-vsichki-go-pravyat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://lobsterlobs.github.io/edno-reshenie/assets/v-91d0cc2ad8/img/posters/qa-30-vsichki-go-pravyat-2x.webp</video:thumbnail_loc>
+      <video:title>Наистина ли всички го правят?</video:title>
+      <video:description>Числата за учениците на 15-16 години в България показват друго. Ти не си единственият, който казва „не“.</video:description>
+      <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-30-vsichki-go-pravyat.mp4</video:content_loc>
+      <video:duration>52</video:duration>
+      <video:publication_date>2027-01-02</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
