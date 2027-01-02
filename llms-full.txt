@@ -248,7 +248,7 @@
 9. Recreational nitrous oxide use in Europe: situation, risks, responses. EUDA. https://www.euda.europa.eu/publications/topic-overviews/recreational-nitrous-oxide-use-europe-situation-risks-responses_en
 
 ### Рискове и негативни последствия
-Адрес: https://lobsterlobs.github.io/edno-reshenie/narachnik/riskove/ (обновено 2026-12-26)
+Адрес: https://lobsterlobs.github.io/edno-reshenie/narachnik/riskove/ (обновено 2027-01-02)
 
 Рисковете са два вида. Едните могат да се случат още същата вечер. Другите се натрупват тихо и се забелязват късно. Този раздел описва и двата вида без преувеличение: какво е известно, какво зависи от ситуацията и кога става спешно.
 
@@ -405,7 +405,7 @@
 
 ### Законът
 
-Освен здравни, употребата може да има и правни последици, които продължават дълго след купона. Притежанието на наркотични вещества без разрешение е забранено от закона. Продажбата на райски газ на непълнолетни също е забранена, а за еднократните вейпове има нови ограничения от 2025 г. Ако имаш конкретен въпрос, попитай възрастен, на когото вярваш.
+Освен здравни, употребата може да има и правни последици, които продължават дълго след купона. Притежанието на наркотични вещества без разрешение е забранено от закона. Продажбата на райски газ на физически лица също е забранена, и то независимо от възрастта, включително онлайн. Продажбата му на непълнолетни вече е и престъпление. Законът забранява и продажбата на вейпове за еднократна употреба. Ако имаш конкретен въпрос, попитай възрастен, на когото вярваш.
 
 ### Накратко
 
@@ -441,6 +441,8 @@
 16. Mixing alcohol with other drugs. nidirect (правителствен портал на Северна Ирландия). https://www.nidirect.gov.uk/articles/mixing-alcohol-other-drugs
 17. Drinking Alcohol While Using Other Drugs Can Be Deadly (31.01.2025). Centers for Disease Control and Prevention (CDC), САЩ. https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html
 18. Understanding the Dangers of Alcohol Overdose. National Institute on Alcohol Abuse and Alcoholism (NIAAA), САЩ. https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/understanding-dangers-of-alcohol-overdose
+19. Забрана за продажба на райски газ на физически лица: промени в Закона за здравето, приети на 25.09.2024 г.. Национално издателство „Аз-буки“. https://strategies.azbuki.bg/?p=133907
+20. България получи одобрение от ЕС за забраната на вейповете (16.03.2026). Actualno.com. https://www.actualno.com/society/bylgarija-poluchi-odobrenie-ot-es-za-zabranata-na-vejpovete-news_2568937.html
 
 ### Защитни фактори
 Адрес: https://lobsterlobs.github.io/edno-reshenie/narachnik/zashtitni-faktori/ (обновено 2026-12-26)
@@ -598,7 +600,7 @@
 9. What Counts for Children and Teens. Centers for Disease Control and Prevention (CDC), САЩ. https://www.cdc.gov/physical-activity-basics/adding-children-adolescents/what-counts.html
 
 ### Социален натиск
-Адрес: https://lobsterlobs.github.io/edno-reshenie/narachnik/sotsialen-natisk/ (обновено 2026-11-13)
+Адрес: https://lobsterlobs.github.io/edno-reshenie/narachnik/sotsialen-natisk/ (обновено 2027-01-02)
 
 Натискът рядко изглежда като във филмите. Никой не те притиска до стената. По-често е поглед, шега, подадена ръка или просто усещането, че всички чакат да видят какво ще направиш. Този раздел показва как да го разпознаеш и как да откажеш, без да губиш приятели.
 
@@ -635,6 +637,8 @@
 - 78% не са употребявали вейп през последния месец.
  
 - 58% не са пили алкохол през последния месец.
+
+Това е средното за 37 държави. В България числата са близки: 89% никога не са опитвали канабис, 71% не са пушили цигари, 75% не са употребявали вейп и 54% не са пили алкохол през последния месец. 
 
 Защо тогава изглежда, че са всички? Защото тези, които употребяват, се виждат и чуват повече. Никой не качва стори „тази вечер се прибрах рано и си легнах“. Мнозинството е тихо и затова изглежда по-малко, отколкото е.
 
@@ -747,9 +751,10 @@
 1. Key findings from the 2024 European School Survey Project on Alcohol and Other Drugs (ESPAD). EUDA и ESPAD. https://www.euda.europa.eu/publications/data-factsheets/espad-2024-key-findings_en
 2. The Teen Brain: 7 Things to Know. National Institute of Mental Health (NIMH), САЩ. https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know
 3. International Standards for Drug Use Prevention, Second Edition. UNODC и Световна здравна организация. https://www.who.int/publications/i/item/international-standards-for-drug-use-prevention-second-edition-2018
+4. ESPAD Report 2024: Results from the European School Survey Project on Alcohol and Other Drugs. ESPAD Group. https://www.espad.org/sites/default/files/espad-report-2024.pdf
 
 ### Информиран избор
-Адрес: https://lobsterlobs.github.io/edno-reshenie/narachnik/informiran-izbor/ (обновено 2026-11-13)
+Адрес: https://lobsterlobs.github.io/edno-reshenie/narachnik/informiran-izbor/ (обновено 2027-01-02)
 
 Информираният избор не означава да знаеш всичко. Означава да умееш да провериш това, което чуваш, и да решиш сам, на спокойствие, а не под влиянието на момента, рекламата или най-шумния в компанията.
 
@@ -801,7 +806,7 @@
 
  „Всички го правят.“
 
- 88% от 15-16-годишните в Европа никога не са опитвали канабис, а 78% не са употребявали вейп през последния месец. Повече в раздела Социален натиск.
+ 88% от 15-16-годишните в Европа никога не са опитвали канабис, а 78% не са употребявали вейп през последния месец. В България са съответно 89% и 75%. Повече в раздела Социален натиск.
 
 ### Как да четеш числата
 
@@ -892,6 +897,7 @@
 5. No laughing matter: new report shows rise in recreational use of nitrous oxide. EUDA (тогава EMCDDA). https://euda.europa.eu/news/2022/11/no-laughing-matter-new-report-shows-rise-recreational-use-nitrous-oxide_en
 6. Tobacco and nicotine (информационен лист). Световна здравна организация. https://www.who.int/News-Room/Fact-Sheets/Detail/Tobacco
 7. The Teen Brain: 7 Things to Know. National Institute of Mental Health (NIMH), САЩ. https://www.nimh.nih.gov/health/publications/the-teen-brain-7-things-to-know
+8. ESPAD Report 2024: Results from the European School Survey Project on Alcohol and Other Drugs. ESPAD Group. https://www.espad.org/sites/default/files/espad-report-2024.pdf
 
 ### Търсене на подкрепа
 Адрес: https://lobsterlobs.github.io/edno-reshenie/narachnik/podkrepa/ (обновено 2026-11-13)
@@ -1093,7 +1099,7 @@
 - Не знам…
 - Тогава решава друг.
 - „Всички го правят.“
-- 78%
+- 75%
 - от връстниците ти не са употребявали вейп през последния месец.
 - Не, мерси.
 - „Не, мерси.“
@@ -1148,7 +1154,7 @@
 ### Това е балон.
 Адрес: https://lobsterlobs.github.io/edno-reshenie/video/edno-reshenie-video-04-tova-e-balon/
 
-Азотният оксид се продава като „законен“ и безобиден балон. Видеото насочва към информиран избор и напомня, че „законен“ не значи „безопасен“.
+Диазотният оксид (райски газ) се представя като „законен“ и безобиден балон. Видеото насочва към информиран избор и напомня, че „законен“ не значи „безопасен“.
 
 Текст от видеото:
 - „Това е балон, не е дрога.“
