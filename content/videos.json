@@ -2264,6 +2264,48 @@
     }
   },
   {
+    "id": "qa-26-ne-se-sabuzhda",
+    "n": 26,
+    "format": "qa",
+    "kicker": "Видео-отговор 26",
+    "status": "published",
+    "title": "Напи се и не се събужда. Да го оставя ли да спи?",
+    "description": "Ако не можеш да го събудиш, това е спешно. Звънни на 112, остани до него и слушай оператора.",
+    "themes": [
+      "alcohol",
+      "support"
+    ],
+    "file": "media/video/qa-26-ne-se-sabuzhda.mp4",
+    "captionsInPicture": true,
+    "width": 720,
+    "height": 1280,
+    "poster": "img/posters/qa-26-ne-se-sabuzhda",
+    "uploadDate": "2027-01-02",
+    "duration": "PT35S",
+    "transcript": [
+      "Напи се и не се събужда. Да го оставя ли да спи?",
+      "Не. Ако не можеш да го събудиш, това е спешно.",
+      "Звънни веднага на 112, включи високоговорителя и остани до него.",
+      "Ако не диша нормално, кажи го на оператора. Той ще ти каже какво да правиш стъпка по стъпка.",
+      "ЕДНО РЕШЕНИЕ",
+      "Твоят избор има значение."
+    ],
+    "related": [
+      {
+        "type": "handbook",
+        "ref": "riskove"
+      },
+      {
+        "type": "scenario",
+        "ref": "s08-smesvane"
+      }
+    ],
+    "download": {
+      "file": "qa-26-ne-se-sabuzhda-1080x1920.mp4",
+      "size": "8 MB"
+    }
+  },
+  {
     "id": "qa-27-tiktok-lazhi",
     "n": 27,
     "format": "qa",
