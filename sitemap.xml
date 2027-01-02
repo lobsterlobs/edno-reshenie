@@ -712,6 +712,19 @@
     </video:video>
   </url>
   <url>
+    <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-26-ne-se-sabuzhda/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://lobsterlobs.github.io/edno-reshenie/assets/v-91d0cc2ad8/img/posters/qa-26-ne-se-sabuzhda-2x.webp</video:thumbnail_loc>
+      <video:title>Напи се и не се събужда. Да го оставя ли да спи?</video:title>
+      <video:description>Ако не можеш да го събудиш, това е спешно. Звънни на 112, остани до него и слушай оператора.</video:description>
+      <video:content_loc>https://lobsterlobs.github.io/edno-reshenie/media/video/qa-26-ne-se-sabuzhda.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2027-01-02</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://lobsterlobs.github.io/edno-reshenie/video/qa-27-tiktok-lazhi/</loc>
     <lastmod>2027-01-02</lastmod>
     <video:video>
